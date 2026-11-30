@@ -3,6 +3,8 @@
    Target: Firefox Profile chrome/userContent.css
    ========================================================================== */
 
+@import url("proton-content-icons.css");
+
 /* --------------------------------------------------------------------------
    0. GLOBAL PROTON TOKENS & ACCENT COLORS (Targeted internal pages only,
       preserving about:blank, about:reader and chrome://devtools/)
@@ -86,7 +88,8 @@
     --border-radius-large: 16px !important;
     --border-radius-xlarge: 16px !important;
     --button-border-radius: var(--border-radius-medium, 8px) !important;
-    --card-border-radius: var(--border-radius-medium, 8px) !important;
+    --card-border-radius: var(--border-radius-large, 16px) !important;
+    --card-border-radius-compact: var(--border-radius-medium, 8px) !important;
     --input-border-radius: var(--border-radius-medium, 8px) !important;
     --popup-border-radius: var(--border-radius-medium, 8px) !important;
     --badge-border-radius: var(--border-radius-small, 4px) !important;
@@ -149,7 +152,7 @@
       --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
       --button-background-color-primary-active: var(--color-accent-primary-active) !important;
       --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
-      --button-text-color-primary: light-dark(#ffffff, rgb(43, 42, 51)) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
       --button-border-color-primary: transparent !important;
       --button-border-color: transparent !important;
       --link-color: var(--color-accent-primary) !important;
@@ -211,11 +214,13 @@
 
     moz-message-bar,
     .discopane-notice {
-      --message-bar-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      --message-bar-background-color: var(--background-color-information) !important;
+      --message-bar-background-color-critical: var(--background-color-critical) !important;
+      --message-bar-background-color-success: var(--background-color-success) !important;
+      --message-bar-background-color-warning: var(--background-color-warning) !important;
       --message-bar-icon-color: light-dark(#0061e0, #00cadb) !important;
-      --message-bar-icon-background-color: light-dark(#edf5ff, #1c2438) !important;
+      --message-bar-icon-background-color: var(--background-color-information) !important;
       --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
-      background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
     }
   }
 
@@ -259,13 +264,47 @@
     --page-nav-button-border-radius: var(--border-radius-medium, 8px) !important;
     --page-nav-button-border-radius-focused: var(--border-radius-small, 4px) !important;
     --segmented-control-border-radius: calc(var(--button-border-radius, 8px) + var(--focus-outline-width, 2px) + var(--focus-outline-offset, 2px) + var(--border-width, 1px)) !important;
-    --card-border-radius: var(--border-radius-medium, 8px) !important;
+    --card-border-radius: var(--border-radius-large, 16px) !important;
+    --card-border-radius-compact: var(--border-radius-medium, 8px) !important;
     --input-border-radius: var(--border-radius-medium, 8px) !important;
     --input-search-border-radius: var(--border-radius-medium, 8px) !important;
     --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
     --badge-border-radius: var(--border-radius-small, 4px) !important;
     --promo-border-radius: var(--border-radius-medium, 8px) !important;
     --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  panel-list {
+    --panel-list-padding-block: var(--panel-padding-block, 4px) !important;
+  }
+
+  panel-item {
+    --panel-item-badge-inset-block-start: 4px !important;
+    --panel-item-badge-inset-inline-start: 24px !important;
+    --panel-item-button-border-radius: 0 !important;
+    --panel-item-button-margin: 0 !important;
+    --panel-item-button-padding: var(--space-xsmall, 4px) var(--space-small, 8px) !important;
+    --panel-item-button-padding-inline-start: var(--space-xxlarge, 32px) !important;
+    --panel-item-button-padding-inline-start-offset: 0px !important;
+  }
+
+  moz-message-bar {
+    --message-bar-close-margin-block-start: 0px !important;
+    --message-bar-close-margin-inline-end: 0px !important;
+    --message-bar-container-padding-block: var(--space-small, 8px) !important;
+    --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+    --message-bar-content-padding-block: 0 !important;
+    --message-bar-content-padding-inline: 0 !important;
+    --message-bar-icon-container-align-items: center !important;
+    --message-bar-icon-container-border: none !important;
+    --message-bar-icon-container-border-color: transparent !important;
+    --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+    --message-bar-icon-container-height: min-content !important;
+    --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
+    --message-bar-icon-container-margin-block-start-offset: 2px !important;
+    --message-bar-icon-container-padding: 0px !important;
+    --message-bar-icon-container-padding-block-start: 0px !important;
+    --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height, 32px) - var(--message-bar-icon-size, 16px)) / 2) !important;
   }
 
   /* Restore Proton page-nav geometry (always active) & colors (guarded against native/forced-colors) */
@@ -322,28 +361,10 @@
       --color-violet-0: rgb(251, 251, 254) !important;
     }
 
-    moz-card::part(summary) {
-      background-color: transparent !important;
+    panel-list {
+      --panel-list-border-color: var(--border-color-deemphasized) !important;
+      --panel-list-box-shadow: var(--popup-box-shadow) !important;
     }
-
-    moz-card::part(summary):hover {
-      background-color: var(--button-background-color-hover) !important;
-    }
-  }
-
-  /* Shadow DOM parts for Web Components exposing them */
-  :is(moz-button, moz-segmented-control-item, panel-item)::part(button),
-  :is(moz-button, moz-segmented-control-item, panel-item)::part(chevron-button) {
-    border-radius: var(--button-border-radius, 8px) !important;
-  }
-
-  moz-card::part(summary) {
-    border-radius: var(--card-border-radius, 8px) !important;
-  }
-
-  moz-card[expanded]::part(summary) {
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
   }
 
   /* All native buttons, controls, and cards across the interface */

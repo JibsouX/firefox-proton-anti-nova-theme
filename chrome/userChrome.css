@@ -160,9 +160,38 @@ panel[type="arrow"] {
   --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
 }
 
-:is(moz-button, panel-item)::part(button),
-:is(moz-button, panel-item)::part(chevron-button) {
-  border-radius: var(--button-border-radius, 8px) !important;
+panel-list {
+  --panel-list-padding-block: var(--panel-padding-block, 4px) !important;
+}
+
+panel-item {
+  --panel-item-badge-inset-block-start: 4px !important;
+  --panel-item-badge-inset-inline-start: 24px !important;
+  --panel-item-button-border-radius: 0 !important;
+  --panel-item-button-margin: 0 !important;
+  --panel-item-button-padding: var(--space-xsmall, 4px) var(--space-small, 8px) !important;
+  --panel-item-button-padding-inline-start: var(--space-xxlarge, 32px) !important;
+  --panel-item-button-padding-inline-start-offset: 0px !important;
+}
+
+moz-message-bar {
+  --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+  --message-bar-close-margin-block-start: 0px !important;
+  --message-bar-close-margin-inline-end: 0px !important;
+  --message-bar-container-padding-block: var(--space-small, 8px) !important;
+  --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+  --message-bar-content-padding-block: 0 !important;
+  --message-bar-content-padding-inline: 0 !important;
+  --message-bar-icon-container-align-items: center !important;
+  --message-bar-icon-container-border: none !important;
+  --message-bar-icon-container-border-color: transparent !important;
+  --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-height: min-content !important;
+  --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
+  --message-bar-icon-container-margin-block-start-offset: 2px !important;
+  --message-bar-icon-container-padding: 0px !important;
+  --message-bar-icon-container-padding-block-start: 0px !important;
+  --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height, 32px) - var(--message-bar-icon-size, 16px)) / 2) !important;
 }
 
 /* UI Density overrides (Proton values from tabs.css & variables.css) */
@@ -470,10 +499,18 @@ panel[type="arrow"] {
     panel-item,
     panel-list
   ) {
-    --message-bar-background-color: var(--background-color-box, light-dark(#ffffff, #2b2a33)) !important;
+    --message-bar-background-color: var(--background-color-information) !important;
+    --message-bar-background-color-critical: var(--background-color-critical) !important;
+    --message-bar-background-color-success: var(--background-color-success) !important;
+    --message-bar-background-color-warning: var(--background-color-warning) !important;
     --message-bar-icon-color: var(--color-accent-primary) !important;
-    --message-bar-icon-background-color: light-dark(#edf5ff, #1c2438) !important;
+    --message-bar-icon-background-color: var(--background-color-information) !important;
     --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])) panel-list {
+    --panel-list-border-color: var(--border-color-deemphasized) !important;
+    --panel-list-box-shadow: var(--popup-box-shadow) !important;
   }
 
   /* Nova promos in menus (Help: moz-promo, History/Bookmarks: sync-promo -> Shadow DOM moz-promo) */
@@ -574,7 +611,7 @@ panel[type="arrow"] {
     :is(.toolbarbutton-icon, .urlbar-icon, #downloads-indicator-icon):not(#urlbar-revert-button):not(#star-button[starred]),
   :root:is([theme-in-app], :not([lwtheme])) #page-action-buttons :is(.urlbar-page-action:not([readeractive]):not([translationsactive]), #star-button-box) image:not([starred]):not(#translations-button-circle-arrows),
   :root:is([theme-in-app], :not([lwtheme])) #tracking-protection-icon-container image,
-  :root:is([theme-in-app], :not([lwtheme])) #identity-box:not(.notSecure):not(.mixedActiveContent):not(.httpsOnlyErrorPage):not(.weakCipher):not(.certErrorPage) image,
+  :root:is([theme-in-app], :not([lwtheme])) #identity-box:not(.notSecure):not(.mixedActiveContent):not(.httpsOnlyErrorPage):not(.weakCipher):not(.certErrorPage):not(.mixedDisplayContent):not(.mixedDisplayContentLoadedActiveBlocked):not(.certUserOverridden) image:not(.sharing-icon[sharing]):not(#password-notification-icon[extraAttr="attention"]),
   :root:is([theme-in-app], :not([lwtheme])) .searchmode-switcher-dropmarker {
     -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
     fill: var(--toolbarbutton-icon-fill, #5b5b66) !important;
@@ -652,6 +689,12 @@ panel[type="arrow"] {
   transition: background-color 150ms ease !important;
 }
 
+/* Split-view wrapper already applies its own outer margin/padding; keep inner tab background flush */
+#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab .tab-background {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
 @media not (forced-colors) {
   .tabbrowser-tab .tab-background {
     border: none !important;
@@ -713,6 +756,27 @@ panel[type="arrow"] {
   :root:is([theme-in-app], :not([lwtheme])) .tabbrowser-tab .tab-close-button:hover:active {
     fill: var(--toolbarbutton-icon-fill-active, #15141a) !important;
     color: var(--toolbarbutton-icon-fill-active, #15141a) !important;
+  }
+}
+
+/* Tab audio button: restore Proton 4px hover radius and 12px icon sizing */
+.tab-audio-button {
+  --button-border-radius: var(--border-radius-small, 4px) !important;
+  --icon-size: var(--icon-size-xsmall, 12px) !important;
+}
+
+/* Pinned / collapsed tab audio overlay: restore Proton top-end offset on horizontal tabs and remove Nova shadow */
+#tabbrowser-tabs[orient="horizontal"] .tab-icon-overlay {
+  top: -7px !important;
+}
+
+.tab-icon-overlay:not([crashed]) {
+  box-shadow: none !important;
+}
+
+@media not (forced-colors) {
+  .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]):is(:hover, :hover:active) {
+    border-color: transparent !important;
   }
 }
 
@@ -1337,6 +1401,15 @@ menupopup menu {
     overflow: clip !important;
   }
 
+  @media -moz-pref("sidebar.visibility", "expand-on-hover") {
+    #sidebar,
+    [panel-has-custom-header] + .sidebar-browser-stack > #sidebar {
+      box-shadow: none !important;
+      margin-block-start: 1px !important;
+      outline-offset: -0.1px !important;
+    }
+  }
+
   /* Restore Proton 12px gap (--space-medium) between #sidebar and content area
      (Nova shrinks #sidebar-splitter to 2px/4px and drops border-inline) */
   #sidebar-splitter {
@@ -1621,25 +1694,34 @@ findbar .findbar-closebutton {
    11. TAB HOVER PREVIEWS (Proton native tab preview tooltip)
    -------------------------------------------------------------------------- */
 /* Single tab thumbnail preview */
-#tab-preview-panel,
-#tab-note-preview-panel {
+#tab-preview-panel {
   --panel-border-radius: var(--popup-border-radius, 8px) !important;
   --panel-padding: 0 !important;
   border-radius: var(--popup-border-radius, 8px) !important;
 }
 
-#tab-preview-panel::part(content),
-#tab-note-preview-panel::part(content) {
+#tab-note-preview-panel {
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+  --panel-padding: var(--space-small, 8px) !important;
   border-radius: var(--popup-border-radius, 8px) !important;
-  padding: 0 !important;
 }
 
 .tab-preview-thumbnail-container > canvas {
-  border-radius: var(--border-radius-small, 4px) !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
 }
 
 .tab-preview-container-indicator {
   border-radius: var(--border-radius-small, 4px) !important;
+}
+
+.tab-preview-container-icon {
+  order: 0 !important;
+  fill: var(--identity-icon-color) !important;
+}
+
+.tab-preview-container-label {
+  order: 0 !important;
+  color: var(--identity-tab-color) !important;
 }
 
 /* Tab Group hover menu (tab list popup when hovering over a group label) */
@@ -1649,22 +1731,20 @@ findbar .findbar-closebutton {
   border-radius: var(--popup-border-radius, 8px) !important;
 }
 
-#tabgroup-preview-panel::part(content) {
-  border-radius: var(--popup-border-radius, 8px) !important;
-  padding: var(--panel-subview-body-padding-block, 4px) 0 !important;
+#tabgroup-panel-content {
+  --panel-padding: var(--panel-subview-body-padding-block, 4px) 0 !important;
 }
 
 #tabgroup-panel-content .group-preview-button {
   margin: var(--panel-menuitem-margin, 0 4px) !important;
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  border: none !important;
 }
 
 /* --------------------------------------------------------------------------
    12. BROWSER CONTENT AREA & SPLIT VIEWS (Proton viewport border, shadow & sidebar corner)
    -------------------------------------------------------------------------- */
-#tabbrowser-tabpanels .browserContainer,
-#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer,
-#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
+#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
   --content-area-start-radius: 0px !important;
   border-radius: 0px !important;
   border-start-start-radius: 0px !important;
@@ -1718,6 +1798,11 @@ findbar .findbar-closebutton {
 
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
   border: none !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+:root[inDOMFullscreen] #tabbrowser-tabpanels[splitview] > .split-view-panel-active.deck-selected > .browserContainer {
+  border-radius: 0px !important;
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer {

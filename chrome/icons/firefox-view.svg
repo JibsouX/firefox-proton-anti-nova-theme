@@ -1,46 +1,7 @@
 <!-- This Source Code Form is subject to the terms of the Mozilla Public
    - License, v. 2.0. If a copy of the MPL was not distributed with this
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="context-fill #5b5b66" fill-opacity="context-fill-opacity">
-<style>
-<![CDATA[
-  :root {
-    color: #5b5b66;
-    fill: context-fill #5b5b66;
-  }
-  path:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-  circle:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-  rect:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-  polygon:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]) {
-    fill: context-fill #5b5b66;
-  }
-  :root[stroke],
-  path[stroke]:not([stroke*="#"]):not([stroke="none"]),
-  circle[stroke]:not([stroke*="#"]):not([stroke="none"]),
-  rect[stroke]:not([stroke*="#"]):not([stroke="none"]) {
-    stroke: context-stroke #5b5b66;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color: #fbfbfe;
-      fill: context-fill #fbfbfe;
-    }
-    path:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-    circle:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-    rect:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]),
-    polygon:not([fill*="#"]):not([fill*="rgb"]):not([fill="none"]) {
-      fill: context-fill #fbfbfe;
-    }
-    :root[stroke],
-    path[stroke]:not([stroke*="#"]):not([stroke="none"]),
-    circle[stroke]:not([stroke*="#"]):not([stroke="none"]),
-    rect[stroke]:not([stroke*="#"]):not([stroke="none"]) {
-      stroke: context-stroke #fbfbfe;
-    }
-  }
-]]>
-</style>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="context-fill" fill-opacity="context-fill-opacity">
 <g class="proton">
   <g clip-path="url(#a)">
     <path d="M4 2a.5.5 0 0 0-.5.5H2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2h-1.5A.5.5 0 0 0 12 2H4Zm2 6h4v1.5H6V8Z"/>
