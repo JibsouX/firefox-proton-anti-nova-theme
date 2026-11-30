@@ -489,23 +489,17 @@ moz-message-bar {
   }
 
   /* Web Components Color Tokens in Chrome UI */
-  :root:is([theme-in-app], :not([lwtheme])) :is(
-    moz-button,
-    moz-button-group,
-    moz-box-button,
-    moz-box-item,
-    moz-card,
-    moz-message-bar,
-    panel-item,
-    panel-list
-  ) {
-    --message-bar-background-color: var(--background-color-information) !important;
+  :root:is([theme-in-app], :not([lwtheme])) moz-message-bar {
     --message-bar-background-color-critical: var(--background-color-critical) !important;
     --message-bar-background-color-success: var(--background-color-success) !important;
     --message-bar-background-color-warning: var(--background-color-warning) !important;
+    --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])) moz-message-bar:is(:not([type]), [type="info"]) {
+    --message-bar-background-color: var(--background-color-information) !important;
     --message-bar-icon-color: var(--color-accent-primary) !important;
     --message-bar-icon-background-color: var(--background-color-information) !important;
-    --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
   }
 
   :root:is([theme-in-app], :not([lwtheme])) panel-list {
@@ -1744,6 +1738,20 @@ findbar .findbar-closebutton {
 /* --------------------------------------------------------------------------
    12. BROWSER CONTENT AREA & SPLIT VIEWS (Proton viewport border, shadow & sidebar corner)
    -------------------------------------------------------------------------- */
+/* Restore Proton reserved 1px bottom border on #navigator-toolbox so .browserContainer's
+   outer outline does not overlap #PersonalToolbar bookmark bottom margin (content-area.css) */
+@media not -moz-pref("sidebar.verticalTabs") {
+  #navigator-toolbox {
+    border-bottom: 0.01px solid var(--chrome-content-separator-color) !important;
+  }
+
+  @media -moz-pref("sidebar.revamp") {
+    #navigator-toolbox {
+      border-bottom-color: var(--toolbar-background-color) !important;
+    }
+  }
+}
+
 #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
   --content-area-start-radius: 0px !important;
   border-radius: 0px !important;

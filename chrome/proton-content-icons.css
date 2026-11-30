@@ -924,13 +924,23 @@
     background-image: url("icons/arrow-up.svg") !important;
   }
 
-  /* moz-breadcrumb-group.css separators */
-  ol > li:not(:last-child)::after {
-    content: url("icons/arrow-right-12.svg") !important;
+  /* moz-breadcrumb-group.css separators (scoped via container query to protect regular <ol> lists) */
+  moz-breadcrumb-group {
+    --proton-breadcrumb-group: true;
   }
 
-  ol > li:dir(rtl):not(:last-child)::after {
-    content: url("icons/arrow-left-12.svg") !important;
+  moz-breadcrumb {
+    --proton-breadcrumb-group: false;
+  }
+
+  @container style(--proton-breadcrumb-group: true) {
+    ol > li:not(:last-child)::after {
+      content: url("icons/arrow-right-12.svg") !important;
+    }
+
+    ol > li:dir(rtl):not(:last-child)::after {
+      content: url("icons/arrow-left-12.svg") !important;
+    }
   }
 
   /* moz-message-bar.css close button (Shadow DOM ::part workaround) */
