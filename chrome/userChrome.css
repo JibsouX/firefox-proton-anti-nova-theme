@@ -210,6 +210,50 @@ moz-message-bar {
   --urlbar-container-padding-block: 5px !important;
 }
 
+/* Tab Groups Proton Native Palette (active across all themes including AMO & Linux native; from tabs.css) */
+@media not (forced-colors) {
+  :root,
+  #navigator-toolbox,
+  #TabsToolbar,
+  .urlbarView {
+    --tab-group-blue: light-dark(oklch(48% 0.2 260), oklch(83% 0.17 260)) !important;
+    --tab-group-blue-invert: light-dark(oklch(97% 0.05 260), oklch(48% 0.2 260)) !important;
+    --tab-group-blue-pale: oklch(97% 0.05 260) !important;
+
+    --tab-group-purple: light-dark(oklch(48% 0.2 315), oklch(83% 0.14 315)) !important;
+    --tab-group-purple-invert: light-dark(oklch(97% 0.05 315), oklch(48% 0.2 315)) !important;
+    --tab-group-purple-pale: oklch(97% 0.05 315) !important;
+
+    --tab-group-cyan: light-dark(oklch(48% 0.2 205), oklch(83% 0.11 205)) !important;
+    --tab-group-cyan-invert: light-dark(oklch(97% 0.05 205), oklch(48% 0.2 205)) !important;
+    --tab-group-cyan-pale: oklch(97% 0.05 205) !important;
+
+    --tab-group-orange: light-dark(oklch(48% 0.2 50), oklch(86% 0.14 50)) !important;
+    --tab-group-orange-invert: light-dark(oklch(97% 0.05 50), oklch(48% 0.2 50)) !important;
+    --tab-group-orange-pale: oklch(97% 0.05 50) !important;
+
+    --tab-group-yellow: light-dark(oklch(51% 0.23 90), oklch(86% 0.14 90)) !important;
+    --tab-group-yellow-invert: light-dark(oklch(97% 0.05 90), oklch(51% 0.23 90)) !important;
+    --tab-group-yellow-pale: oklch(97% 0.05 90) !important;
+
+    --tab-group-pink: light-dark(oklch(48% 0.2 360), oklch(83% 0.14 360)) !important;
+    --tab-group-pink-invert: light-dark(oklch(97% 0.05 360), oklch(48% 0.2 360)) !important;
+    --tab-group-pink-pale: oklch(97% 0.05 360) !important;
+
+    --tab-group-green: light-dark(oklch(48% 0.2 145), oklch(83% 0.14 145)) !important;
+    --tab-group-green-invert: light-dark(oklch(97% 0.05 145), oklch(48% 0.2 145)) !important;
+    --tab-group-green-pale: oklch(97% 0.05 145) !important;
+
+    --tab-group-red: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --tab-group-red-invert: light-dark(oklch(97% 0.05 15), oklch(48% 0.2 15)) !important;
+    --tab-group-red-pale: oklch(97% 0.05 15) !important;
+
+    --tab-group-gray: light-dark(#5e6a77, #99a6b4) !important;
+    --tab-group-gray-invert: light-dark(#f2f9ff, #5e6a77) !important;
+    --tab-group-gray-pale: #f2f9ff !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    2b. PROTON PALETTE, SURFACES & IMAGES (Built-in / Default Themes only;
        preserves custom AMO themes and Linux/macOS native system themes)
@@ -378,43 +422,6 @@ moz-message-bar {
     --color-red-0: oklch(97% 0.05 15) !important;
     --color-red-20: oklch(83% 0.14 15) !important;
     --color-red-70: oklch(48% 0.2 15) !important;
-
-    /* Tab Groups Proton Native Palette (from tabs.css) */
-    --tab-group-blue: light-dark(var(--color-blue-70), var(--color-blue-20)) !important;
-    --tab-group-blue-invert: light-dark(var(--color-blue-0), var(--color-blue-70)) !important;
-    --tab-group-blue-pale: var(--color-blue-0) !important;
-
-    --tab-group-purple: light-dark(var(--color-purple-70), var(--color-purple-20)) !important;
-    --tab-group-purple-invert: light-dark(var(--color-purple-0), var(--color-purple-70)) !important;
-    --tab-group-purple-pale: var(--color-purple-0) !important;
-
-    --tab-group-cyan: light-dark(var(--color-cyan-70), var(--color-cyan-20)) !important;
-    --tab-group-cyan-invert: light-dark(var(--color-cyan-0), var(--color-cyan-70)) !important;
-    --tab-group-cyan-pale: var(--color-cyan-0) !important;
-
-    --tab-group-orange: light-dark(var(--color-orange-70), var(--color-orange-20)) !important;
-    --tab-group-orange-invert: light-dark(var(--color-orange-0), var(--color-orange-70)) !important;
-    --tab-group-orange-pale: var(--color-orange-0) !important;
-
-    --tab-group-yellow: light-dark(var(--color-yellow-70), var(--color-yellow-20)) !important;
-    --tab-group-yellow-invert: light-dark(var(--color-yellow-0), var(--color-yellow-70)) !important;
-    --tab-group-yellow-pale: var(--color-yellow-0) !important;
-
-    --tab-group-pink: light-dark(var(--color-pink-70), var(--color-pink-20)) !important;
-    --tab-group-pink-invert: light-dark(var(--color-pink-0), var(--color-pink-70)) !important;
-    --tab-group-pink-pale: var(--color-pink-0) !important;
-
-    --tab-group-green: light-dark(var(--color-green-70), var(--color-green-20)) !important;
-    --tab-group-green-invert: light-dark(var(--color-green-0), var(--color-green-70)) !important;
-    --tab-group-green-pale: var(--color-green-0) !important;
-
-    --tab-group-red: light-dark(var(--color-red-70), var(--color-red-20)) !important;
-    --tab-group-red-invert: light-dark(var(--color-red-0), var(--color-red-70)) !important;
-    --tab-group-red-pale: var(--color-red-0) !important;
-
-    --tab-group-gray: light-dark(#5e6a77, #99a6b4) !important;
-    --tab-group-gray-invert: light-dark(#f2f9ff, #5e6a77) !important;
-    --tab-group-gray-pale: #f2f9ff !important;
 
     /* Neutral Grey Shadows & Urlbar / UrlbarView Colors */
     --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45)) !important;
@@ -842,8 +849,8 @@ moz-message-bar {
 /* 2. Collapsed group: Inverted pill with thin outline */
 tab-group[collapsed] > .tab-group-label-container .tab-group-label {
   background-color: var(--tab-group-color-invert) !important;
-  color: light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
-  outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
+  color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
+  outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
   outline-offset: -1px !important;
 }
 
@@ -889,7 +896,7 @@ tab-group {
 }
 
 tab-group[collapsed] {
-  --tab-group-line-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
+  --tab-group-line-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
 }
 
 /* Underline under the group label pill */
