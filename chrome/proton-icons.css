@@ -1322,17 +1322,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/add-circle-fill.svg") !important;
   }
 
-  img[src="chrome://global/skin/reader/align-center-20.svg"] {
-    content: url("icons/align-center-20.svg") !important;
-  }
-
-  img[src="chrome://global/skin/reader/align-left-20.svg"] {
-    content: url("icons/align-left-20.svg") !important;
-  }
-
-  img[src="chrome://global/skin/reader/align-right-20.svg"] {
-    content: url("icons/align-right-20.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/arrow-counterclockwise-16.svg"] {
     content: url("icons/arrow-counterclockwise-16.svg") !important;
@@ -1398,9 +1387,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/back.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/block.svg"] {
-    content: url("icons/block.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/blocked.svg"] {
     content: url("icons/blocked.svg") !important;
@@ -1434,8 +1420,7 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/canvas-blocked.svg") !important;
   }
 
-  img[src="chrome://browser/skin/canvas.svg"],
-  img[src="chrome://global/skin/icons/canvas.svg"] {
+  img[src="chrome://browser/skin/canvas.svg"] {
     content: url("icons/canvas.svg") !important;
   }
 
@@ -1443,25 +1428,11 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/cart.svg") !important;
   }
 
-  img[src="chrome://mozapps/skin/extensions/category-available.svg"] {
-    content: url("icons/category-available.svg") !important;
-  }
 
   img[src="chrome://mozapps/skin/extensions/category-extensions.svg"] {
     content: url("icons/category-extensions.svg") !important;
   }
 
-  img[src="chrome://mozapps/skin/extensions/category-plugins.svg"] {
-    content: url("icons/category-plugins.svg") !important;
-  }
-
-  img[src="chrome://mozapps/skin/extensions/category-sitepermission.svg"] {
-    content: url("icons/category-sitepermission.svg") !important;
-  }
-
-  img[src="chrome://global/skin/reader/character-spacing-20.svg"] {
-    content: url("icons/character-spacing-20.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/check-filled.svg"] {
     content: url("icons/check-filled.svg") !important;
@@ -1488,9 +1459,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/close-12.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/close-fill.svg"] {
-    content: url("icons/close-fill.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/close.svg"] {
     content: url("icons/close.svg") !important;
@@ -1500,21 +1468,11 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/closed-caption-settings-button.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/color-picker-20.svg"] {
-    content: url("icons/color-picker-20.svg") !important;
-  }
-
-  img[src="chrome://global/skin/reader/content-width-20.svg"] {
-    content: url("icons/content-width-20.svg") !important;
-  }
 
   img[src="chrome://browser/skin/controlcenter/cryptominers.svg"] {
     content: url("icons/cryptominers.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/cursor-arrow.svg"] {
-    content: url("icons/cursor-arrow.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/defaultFavicon.svg"] {
     content: url("icons/defaultFavicon.svg") !important;
@@ -1685,9 +1643,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/info.svg") !important;
   }
 
-  img[src="chrome://browser/skin/labs-16.svg"] {
-    content: url("icons/labs-16.svg") !important;
-  }
 
   img[src="chrome://browser/skin/library.svg"] {
     content: url("icons/library.svg") !important;
@@ -1701,9 +1656,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/lightning-bolt.svg") !important;
   }
 
-  img[src="chrome://global/skin/reader/line-spacing-20.svg"] {
-    content: url("icons/line-spacing-20.svg") !important;
-  }
 
   img[src="chrome://browser/skin/notification-icons/local-host-blocked.svg"] {
     content: url("icons/local-host-blocked.svg") !important;
@@ -1757,9 +1709,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/move-16.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/newsfeed.svg"] {
-    content: url("icons/newsfeed.svg") !important;
-  }
 
   img[src="chrome://browser/skin/notification-fill-12.svg"] {
     content: url("icons/notification-fill-12.svg") !important;
@@ -1833,9 +1782,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/plugin.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/plus-20.svg"] {
-    content: url("icons/plus-20.svg") !important;
-  }
 
   img[src="chrome://global/skin/icons/plus.svg"] {
     content: url("icons/plus.svg") !important;
@@ -1925,13 +1871,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/sidebar-expanded.svg") !important;
   }
 
-  img[src="chrome://global/skin/narrate/skip-backward-20.svg"] {
-    content: url("icons/skip-backward-20.svg") !important;
-  }
-
-  img[src="chrome://global/skin/narrate/skip-forward-20.svg"] {
-    content: url("icons/skip-forward-20.svg") !important;
-  }
 
   img[src="chrome://browser/skin/sort.svg"] {
     content: url("icons/sort.svg") !important;
@@ -2069,7 +2008,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/tracking-protection-disabled.svg") !important;
   }
 
-  img[src="chrome://browser/skin/controlcenter/tracking-protection.svg"],
   img[src="chrome://browser/skin/tracking-protection.svg"] {
     content: url("icons/tracking-protection.svg") !important;
   }
@@ -2082,9 +2020,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/trending.svg") !important;
   }
 
-  img[src="chrome://global/skin/icons/trophy.svg"] {
-    content: url("icons/trophy.svg") !important;
-  }
 
   img[src="chrome://browser/skin/trust-icon-active.svg"] {
     content: url("icons/trust-icon-active.svg") !important;
@@ -2118,17 +2053,11 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/warning.svg") !important;
   }
 
-  img[src="chrome://browser/skin/window-firefox.svg"] {
-    content: url("icons/window-firefox.svg") !important;
-  }
 
   img[src="chrome://browser/skin/window.svg"] {
     content: url("icons/window.svg") !important;
   }
 
-  img[src="chrome://global/skin/reader/word-spacing-20.svg"] {
-    content: url("icons/word-spacing-20.svg") !important;
-  }
 
   img[src="chrome://browser/skin/notification-icons/xr-blocked.svg"] {
     content: url("icons/xr-blocked.svg") !important;

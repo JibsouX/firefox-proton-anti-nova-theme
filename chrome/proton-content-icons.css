@@ -981,10 +981,12 @@
   input:-moz-revealed::-moz-reveal {
     background-image: url("icons/eye-slash.svg") !important;
   }
+}
 
-  /* ------------------------------------------------------------------------
-     3. about:addons (aboutaddons.css, mlmodel, shortcuts)
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   3. about:addons (aboutaddons.css, mlmodel, shortcuts)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:addons"), url-prefix("chrome://mozapps/content/extensions/") {
   .addon-badge-recommended {
     background-image: url("icons/trophy.svg") !important;
   }
@@ -1031,10 +1033,16 @@
   .shortcut-remove-button {
     background-image: url("icons/delete.svg") !important;
   }
+}
 
-  /* ------------------------------------------------------------------------
-     4. about:preferences & about:settings
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   4. about:preferences, about:settings & Backup Modals
+   -------------------------------------------------------------------------- */
+@-moz-document
+  url-prefix("about:preferences"),
+  url-prefix("about:settings"),
+  url-prefix("chrome://browser/content/preferences/"),
+  url-prefix("chrome://browser/content/backup/") {
   #blocklistsTree > treechildren::-moz-tree-image(selectionCol, checked) {
     list-style-image: url("icons/check.svg") !important;
   }
@@ -1166,17 +1174,19 @@
     content: url("icons/warning.svg") !important;
   }
 
-  .password-rules-tooltip li {
+  #password-rules-wrapper li {
     list-style-image: url("icons/check.svg") !important;
   }
 
-  .password-rules-tooltip .warning {
+  #password-rules-wrapper .warning {
     list-style-image: url("icons/warning.svg") !important;
   }
+}
 
-  /* ------------------------------------------------------------------------
-     5. about:firefoxview
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   5. about:firefoxview
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:firefoxview"), url-prefix("chrome://browser/content/firefoxview/") {
   .card-container .chevron-icon {
     background-image: url("icons/arrow-up.svg") !important;
   }
@@ -1214,10 +1224,12 @@
   .opentabs-tab-row[soundplaying="true"] .fxview-tab-row-button {
     background-image: url("icons/audio.svg") !important;
   }
+}
 
-  /* ------------------------------------------------------------------------
-     6. about:logins
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   6. about:logins
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:logins"), url-prefix("chrome://browser/content/aboutlogins/") {
   .filter[type="text"] {
     background-image: url("icons/search-glass.svg") !important;
   }
@@ -1258,10 +1270,16 @@
   .menuitem-preferences {
     background-image: url("icons/settings.svg") !important;
   }
+}
 
-  /* ------------------------------------------------------------------------
-     7. about:config, about:processes, about:memory, Error, PDF, Translations
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   7a. about:config
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:config"), url-prefix("chrome://global/content/aboutconfig/") {
+  .title {
+    background-image: url("icons/warning.svg") !important;
+  }
+
   #about-config-search {
     background-image: url("icons/search-glass.svg") !important;
   }
@@ -1281,7 +1299,12 @@
   .button-delete {
     background-image: url("icons/delete.svg") !important;
   }
+}
 
+/* --------------------------------------------------------------------------
+   7b. about:processes
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:processes"), url-prefix("chrome://global/content/aboutProcesses") {
   #bulk-cancel-button,
   .close-icon {
     background-image: url("icons/close.svg") !important;
@@ -1311,7 +1334,12 @@
   .reload-icon {
     background-image: url("icons/reload.svg") !important;
   }
+}
 
+/* --------------------------------------------------------------------------
+   7c. about:memory
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:memory"), url-prefix("chrome://global/content/aboutMemory") {
   .navButton.inspectorBack {
     background-image: url("icons/arrow-left.svg") !important;
   }
@@ -1323,21 +1351,36 @@
   .navButton.inspectorInfo {
     background-image: url("icons/info-filled.svg") !important;
   }
+}
 
+/* --------------------------------------------------------------------------
+   7d. Error Pages (about:certerror, about:neterror, about:blocked, about:restricted, about:httpsonlyerror)
+   -------------------------------------------------------------------------- */
+@-moz-document
+  url-prefix("about:certerror"),
+  url-prefix("about:neterror"),
+  url-prefix("about:blocked"),
+  url-prefix("about:restricted") {
   body.certerror .title,
-  body.restricted .title,
-  body.aboutconfig .title {
+  body.restricted .title {
     background-image: url("icons/warning.svg") !important;
   }
 
   body.blocked .title {
     background-image: url("icons/blocked.svg") !important;
   }
+}
 
+@-moz-document url-prefix("about:httpsonlyerror"), url-prefix("chrome://global/content/httpsonlyerror/") {
   .suggestion-box {
     background-image: url("icons/lightbulb.svg") !important;
   }
+}
 
+/* --------------------------------------------------------------------------
+   7e. about:pdf
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:pdf"), url-prefix("chrome://global/content/aboutPDF") {
   .feature-icon-organize {
     background-image: url("icons/page-portrait.svg") !important;
   }
@@ -1345,7 +1388,12 @@
   .feature-icon-images {
     background-image: url("icons/canvas.svg") !important;
   }
+}
 
+/* --------------------------------------------------------------------------
+   7f. about:translations
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:translations"), url-prefix("chrome://global/content/translations/") {
   #about-translations-swap-languages-button[type~="icon"] {
     --proton-at-btn: swap;
   }
@@ -1365,10 +1413,12 @@
       background-image: url("icons/close.svg") !important;
     }
   }
+}
 
-  /* ------------------------------------------------------------------------
-     8. about:home, about:newtab & about:welcome
-     ------------------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   8. about:home, about:newtab & about:welcome
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:home"), url-prefix("about:newtab"), url-prefix("about:welcome") {
   .icon.icon-bookmark-added {
     background-image: url("icons/bookmark.svg") !important;
   }

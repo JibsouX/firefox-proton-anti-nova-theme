@@ -217,12 +217,12 @@
       --message-bar-background-color-critical: var(--background-color-critical) !important;
       --message-bar-background-color-success: var(--background-color-success) !important;
       --message-bar-background-color-warning: var(--background-color-warning) !important;
-      --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
     }
 
     moz-message-bar:is(:not([type]), [type="info"]),
     .discopane-notice:is(:not([type]), [type="info"]) {
       --message-bar-background-color: var(--background-color-information) !important;
+      --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
       --message-bar-icon-color: light-dark(#0061e0, #00cadb) !important;
       --message-bar-icon-background-color: var(--background-color-information) !important;
     }
@@ -371,8 +371,7 @@
     }
   }
 
-  /* All native buttons, controls, and cards across the interface */
-  button,
+  /* Native input controls and legacy cards (excludes bare <button> so Shadow DOM panel-item & circular buttons keep their radii) */
   input[type="button"],
   input[type="submit"],
   input[type="reset"],
