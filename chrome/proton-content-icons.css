@@ -1224,6 +1224,40 @@
   .opentabs-tab-row[soundplaying="true"] .fxview-tab-row-button {
     background-image: url("icons/audio.svg") !important;
   }
+
+  /* Inline style background-image favicons in fxview Shadow DOM & helpers.mjs */
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/defaultFavicon.svg"],
+  :is(.fxview-tab-row-favicon, .favicon)[style*="page-icon:about:"]:not(
+    [style*="page-icon:about:home"],
+    [style*="page-icon:about:newtab"],
+    [style*="page-icon:about:privatebrowsing"]
+  ) {
+    background-image: url("icons/defaultFavicon.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/settings.svg"] {
+    background-image: url("icons/settings.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://mozapps/skin/extensions/extension.svg"] {
+    background-image: url("icons/extension.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info.svg"] {
+    background-image: url("icons/info.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info-filled.svg"] {
+    background-image: url("icons/info-filled.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/warning.svg"] {
+    background-image: url("icons/warning.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/blocked.svg"] {
+    background-image: url("icons/blocked.svg") !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1628,5 +1662,28 @@
 
   .narrate-row.open > button.select-toggle::after {
     background-image: url("icons/arrow-up.svg") !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. about:sessionrestore, about:welcomeback & Embedded Migration Wizard
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:sessionrestore"), url-prefix("about:welcomeback") {
+  treechildren::-moz-tree-image(noicon) {
+    list-style-image: url("icons/defaultFavicon.svg") !important;
+  }
+
+  treechildren::-moz-tree-image(container, noicon) {
+    list-style-image: url("icons/window.svg") !important;
+  }
+}
+
+@-moz-document
+  url-prefix("about:preferences"),
+  url-prefix("about:settings"),
+  url-prefix("chrome://browser/content/preferences/"),
+  url-prefix("about:welcome") {
+  .migrator-icon:is(:not([style*="content"]), [style*="chrome://global/skin/icons/defaultFavicon.svg"]) {
+    content: url("icons/defaultFavicon.svg") !important;
   }
 }

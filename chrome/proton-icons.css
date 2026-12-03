@@ -338,6 +338,17 @@
   list-style-image: url("icons/firefox-view.svg") !important;
 }
 
+.tab-icon-image:not([src]),
+.tab-icon-image:-moz-broken {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+.all-tabs-button:not([image]),
+.PanelUI-tabitem-container > toolbarbutton[itemtype="tab"]:not([image]),
+#PanelUI-historyItems > toolbarbutton:not([image]) {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
 /* Propagate tab audio state into <moz-button> Shadow DOM because USER_SHEET ignores ::part() */
 #tabbrowser-tabs[orient="horizontal"] .tab-audio-button:not([pinned]):not([crashed])[soundplaying],
 :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] .tab-audio-button:not([pinned]):not([crashed])[soundplaying] {
@@ -641,6 +652,85 @@ menupopup > menu:-moz-locale-dir(rtl)::after {
 
 .toolbarbutton-combined-buttons-dropmarker {
   list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Bookmark items: override consuming properties directly (avoid relative custom properties) */
+toolbarbutton.bookmark-item:not([image]) {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
+toolbarbutton.bookmark-item:is([container], [hostContainer]) {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+toolbarbutton.bookmark-item[query] {
+  list-style-image: url("icons/folder-smart.svg") !important;
+}
+
+toolbarbutton.bookmark-item[tagContainer] {
+  list-style-image: url("icons/tag.svg") !important;
+}
+
+toolbarbutton.bookmark-item[dayContainer] {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+menuitem.bookmark-item:not([image]) > .menu-icon:not([srcset]) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+menu.bookmark-item:is([container], [hostContainer]) > .menu-icon:not([srcset]) {
+  content: url("icons/folder.svg") !important;
+}
+
+menu.bookmark-item[query] > .menu-icon:not([srcset]) {
+  content: url("icons/folder-smart.svg") !important;
+}
+
+menu.bookmark-item[tagContainer] > .menu-icon:not([srcset]) {
+  content: url("icons/tag.svg") !important;
+}
+
+menu.bookmark-item[dayContainer] > .menu-icon:not([srcset]) {
+  content: url("icons/history.svg") !important;
+}
+
+/* Bookmark about: fallback via page-icon: (excludes home, newtab, privatebrowsing and web favicons) */
+:is(toolbarbutton, menuitem).bookmark-item[image^="page-icon:about:"]:not(
+  [image^="page-icon:about:home"],
+  [image^="page-icon:about:newtab"],
+  [image^="page-icon:about:privatebrowsing"]
+) > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+/* Chrome button/menuitem items with explicit chrome:// SVG [image] attributes */
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/defaultFavicon.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/settings.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/settings.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://mozapps/skin/extensions/extension.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/extension.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/info.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/info.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/info-filled.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/info-filled.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/warning.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/warning.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/blocked.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/blocked.svg") !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1132,6 +1222,10 @@ treechildren::-moz-tree-image(title, query, folder) {
 }
 
 /* Autonomous selectors match inside migration-wizard Shadow DOM */
+.migrator-icon:is(:not([style*="content"]), [style*="chrome://global/skin/icons/defaultFavicon.svg"]) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
 .progress-icon:is([state="success"], [state="info"]) {
   content: url("icons/success.svg") !important;
 }
@@ -1319,6 +1413,11 @@ treechildren::-moz-tree-image(title, query, folder) {
 
 .item.client[clientType="vr"] > .item-title-container > .item-icon-container {
   background-image: url("icons/device-vr.svg") !important;
+}
+
+/* Preserve real site favicons injected inline by Synced Tabs JS */
+.item.tab > .item-title-container > .item-icon-container:not([style*="background-image"]) {
+  background-image: url("icons/defaultFavicon.svg") !important;
 }
 
 .address-capture-img-address {
@@ -2154,5 +2253,72 @@ treechildren::-moz-tree-image(title, query, folder) {
 
   input:-moz-revealed::-moz-reveal {
     background-image: url("icons/eye-slash.svg") !important;
+  }
+}
+
+/* Inline style background-image favicons in fxview / sidebar Shadow DOM (sidebar/* & browser.xhtml) */
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://browser/content/browser.xhtml") {
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/defaultFavicon.svg"],
+  :is(.fxview-tab-row-favicon, .favicon)[style*="page-icon:about:"]:not(
+    [style*="page-icon:about:home"],
+    [style*="page-icon:about:newtab"],
+    [style*="page-icon:about:privatebrowsing"]
+  ) {
+    background-image: url("icons/defaultFavicon.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/settings.svg"] {
+    background-image: url("icons/settings.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://mozapps/skin/extensions/extension.svg"] {
+    background-image: url("icons/extension.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info.svg"] {
+    background-image: url("icons/info.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info-filled.svg"] {
+    background-image: url("icons/info-filled.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/warning.svg"] {
+    background-image: url("icons/warning.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/blocked.svg"] {
+    background-image: url("icons/blocked.svg") !important;
+  }
+}
+
+/* Sidebar Bookmarks list Shadow DOM (sidebar-bookmark-list.css; avoid leaking to moz-card accordions) */
+@-moz-document url-prefix("chrome://browser/content/sidebar/sidebar-bookmarks.html") {
+  .fxview-tab-list details summary::before,
+  .fxview-tab-list .bookmark-folder-label::before,
+  .fxview-tab-list details[data-folder-kind="place-container"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="place-container"]::before,
+  .fxview-tab-list details[data-folder-kind="tags-root"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="tags-root"]::before {
+    background-image: url("icons/folder.svg") !important;
+  }
+
+  .fxview-tab-list details[data-folder-kind="tag-container"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="tag-container"]::before {
+    background-image: url("icons/tag.svg") !important;
+  }
+
+  .fxview-tab-list details > summary {
+    background-image: url("icons/arrow-right-12.svg") !important;
+  }
+
+  .fxview-tab-list details > summary:dir(rtl) {
+    background-image: url("icons/arrow-left-12.svg") !important;
+  }
+
+  .fxview-tab-list details[open] > summary {
+    background-image: url("icons/arrow-down-12.svg") !important;
   }
 }
