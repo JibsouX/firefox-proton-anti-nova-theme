@@ -215,6 +215,7 @@
 }
 
 #PanelUI-menu-button:is(
+  [badge-status="update-available"],
   [badge-status="update-downloading"],
   [badge-status="update-manual"],
   [badge-status="update-other-instance"],
@@ -222,7 +223,17 @@
   [badge-status="update-unsupported"],
   [badge-status="addon-alert"],
   [badge-status="fxa-needs-authentication"]
-) {
+),
+#PanelUI-menu-button:is(
+  [badge-status="update-available"],
+  [badge-status="update-downloading"],
+  [badge-status="update-manual"],
+  [badge-status="update-other-instance"],
+  [badge-status="update-restart"],
+  [badge-status="update-unsupported"],
+  [badge-status="addon-alert"],
+  [badge-status="fxa-needs-authentication"]
+) .toolbarbutton-icon {
   list-style-image: url("icons/menu-badged.svg") !important;
 }
 
@@ -591,8 +602,12 @@ menupopup menuitem[checked="true"]:not([type="radio"]) > .menu-iconic-left > .me
   list-style-image: url("icons/check.svg") !important;
 }
 
-menupopup menu > .menu-right {
-  list-style-image: url("icons/arrow-right-12.svg") !important;
+menupopup > menu::after {
+  background-image: url("icons/arrow-right.svg") !important;
+}
+
+menupopup > menu:-moz-locale-dir(rtl)::after {
+  background-image: url("icons/arrow-left.svg") !important;
 }
 
 .PanelUI-subView .subviewbutton-nav::after,
@@ -618,6 +633,10 @@ menupopup menu > .menu-right {
 
 .subviewbutton-back {
   list-style-image: url("icons/arrow-left.svg") !important;
+}
+
+.subviewbutton-back:-moz-locale-dir(rtl) {
+  list-style-image: url("icons/arrow-right.svg") !important;
 }
 
 .toolbarbutton-combined-buttons-dropmarker {
@@ -1311,9 +1330,13 @@ treechildren::-moz-tree-image(title, query, folder) {
 }
 
 /* --------------------------------------------------------------------------
-   14. Chrome Sidebars & Lit Web Components (sidebar/* and browser.xhtml)
+   14. Chrome Sidebars & Lit Web Components (sidebar/*, megalist/*, genai/*, browser.xhtml)
    -------------------------------------------------------------------------- */
-@-moz-document url-prefix("chrome://browser/content/sidebar/"), url-prefix("chrome://browser/content/browser.xhtml") {
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://browser/content/browser.xhtml"),
+  url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/genai/") {
   img[src="chrome://browser/skin/controlcenter/3rdpartycookies.svg"] {
     content: url("icons/3rdpartycookies.svg") !important;
   }
@@ -2053,7 +2076,10 @@ treechildren::-moz-tree-image(title, query, folder) {
   }
 }
 
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/genai/") {
   #input[type="search"].with-icon {
     background-image: url("icons/search-textbox.svg") !important;
   }
@@ -2108,5 +2134,25 @@ treechildren::-moz-tree-image(title, query, folder) {
 
   .submenu-icon:dir(rtl) {
     background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  /* moz-message-bar.css close button (Shadow DOM ::part workaround) */
+  moz-button.close {
+    --proton-msgbar-close: true;
+  }
+
+  @container style(--proton-msgbar-close: true) {
+    .button-background[part="button"] {
+      background-image: url("icons/close.svg") !important;
+    }
+  }
+
+  /* forms.css password reveal toggle */
+  input::-moz-reveal {
+    background-image: url("icons/eye.svg") !important;
+  }
+
+  input:-moz-revealed::-moz-reveal {
+    background-image: url("icons/eye-slash.svg") !important;
   }
 }

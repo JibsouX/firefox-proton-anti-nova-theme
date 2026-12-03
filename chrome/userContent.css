@@ -98,6 +98,7 @@
     --input-search-border-radius: var(--border-radius-medium, 8px) !important;
     --input-icon-size: var(--icon-size-xsmall, 12px) !important;
     --input-search-icon-size: var(--icon-size-xsmall, 12px) !important;
+    --card-gap: var(--card-padding) !important;
   }
 
   /* Color Tokens & Backgrounds (excludes forced-colors / native system theme) */
@@ -114,6 +115,22 @@
       --color-gray-80: #23222b !important;
       --color-gray-90: #1c1b22 !important;
       --color-gray-100: #15141a !important;
+      --color-red-10: oklch(90% 0.1 15) !important;
+      --color-red-20: oklch(83% 0.14 15) !important;
+      --color-red-30: oklch(76% 0.17 15) !important;
+      --color-red-60: oklch(55% 0.21 15) !important;
+      --color-red-70: oklch(48% 0.2 15) !important;
+      --color-red-80: oklch(41% 0.17 15) !important;
+      --color-green-20: oklch(83% 0.14 145) !important;
+      --color-green-30: oklch(76% 0.17 145) !important;
+      --color-green-40: oklch(69% 0.19 145) !important;
+      --color-green-50: oklch(62% 0.21 145) !important;
+      --color-green-60: oklch(55% 0.21 145) !important;
+      --color-green-70: oklch(48% 0.2 145) !important;
+      --color-yellow-20: oklch(86% 0.14 90) !important;
+      --color-yellow-60: oklch(58% 0.24 90) !important;
+      --color-violet-30: oklch(76% 0.2 290) !important;
+      --color-violet-70: oklch(48% 0.2 290) !important;
 
       /* Proton Canvas, Box, and Border Tokens:
          - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
@@ -126,10 +143,17 @@
       --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
       --border-color: light-dark(#bfbfc9, #5b5b66) !important;
       --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+      --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
       --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
       --table-border-color: color-mix(in srgb, currentColor 41%, transparent) !important;
       --table-row-background-color-alternate: light-dark(#f0f0f4, #23222b) !important;
       --input-background-color: light-dark(#ffffff, #42414d) !important;
+      --input-background-color-disabled: var(--button-background-color-disabled) !important;
 
       /* Neutralize Nova gradient tokens across native pages (keeps custom New Tab wallpapers working) */
       --toolbox-background-gradient: none !important;
@@ -161,26 +185,54 @@
 
       /* Neutral text & buttons (in-content Proton tokens-brand.css & tokens-shared.css values) */
       --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
       --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
       --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
       --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
       --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
       --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+      --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+      --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+      --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
       --button-background-color-ghost: transparent !important;
       --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
       --button-background-color-ghost-active: var(--button-background-color-active) !important;
       --button-background-color-ghost-disabled: transparent !important;
       --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+      --button-text-color-ghost: currentColor !important;
+      --button-text-color-ghost-hover: currentColor !important;
+      --button-text-color-ghost-active: currentColor !important;
+      --button-text-color-ghost-disabled: currentColor !important;
+      --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
 
       /* Toggles */
       --toggle-background-color-pressed: var(--color-accent-primary) !important;
       --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
       --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
-      --toggle-dot-background-color: #ffffff !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
 
-      /* Proton Information & Promo Tokens (Neutralizes Nova Violet -> Proton Blue) */
-      --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+      /* Proton Icons, Status & Information Tokens (Neutralizes Nova Violet & Status Colors) */
+      --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+      --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
       --icon-color-information: light-dark(#0061e0, #00cadb) !important;
+      --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+      --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+      --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+      --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+      --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+      --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
       --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
       --icon-color-accent-primary-desaturated: light-dark(#0061e0, #00cadb) !important;
 
@@ -251,6 +303,7 @@
     moz-message-bar,
     moz-promo,
     moz-badge,
+    moz-toggle,
     panel-item,
     panel-list,
     theme-picker,
@@ -323,7 +376,7 @@
     --page-nav-focus-padding: 0px !important;
   }
 
-  /* Restore Proton moz-select sizing (always active) */
+  /* Restore Proton moz-select, moz-badge & moz-input-color sizing (always active) */
   moz-select {
     --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
     --select-padding-block: var(--space-small) !important;
@@ -331,7 +384,41 @@
     --select-space-inline-small: var(--space-large) !important;
   }
 
+  moz-badge {
+    --badge-padding-block: 0 !important;
+    --badge-padding-inline: var(--space-xsmall) !important;
+  }
+
+  moz-input-color {
+    --input-color-space-padding-inline: var(--space-medium) !important;
+  }
+
   @media not ((forced-colors) or (-moz-native-theme)) {
+    moz-toggle {
+      --toggle-background-color-pressed: var(--color-accent-primary) !important;
+      --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+      --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+    }
+
+    moz-badge {
+      --badge-background-color-filled: light-dark(var(--color-green-70), var(--color-green-40)) !important;
+      --badge-border-color: var(--border-color) !important;
+      --badge-text-color: var(--text-color-deemphasized) !important;
+      --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
+    }
+
+    moz-input-color {
+      --input-color-background-color: var(--button-background-color-ghost) !important;
+      --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
+      --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
+    }
     moz-page-nav,
     moz-page-nav-button {
       --page-nav-button-background-color: var(--button-background-color-ghost, transparent) !important;
@@ -499,7 +586,10 @@
 /* --------------------------------------------------------------------------
    2. ABOUT:PREFERENCES (Firefox Settings)
    -------------------------------------------------------------------------- */
-@-moz-document url-prefix("about:preferences") {
+@-moz-document
+  url-prefix("about:preferences"),
+  url-prefix("about:settings"),
+  url-prefix("chrome://browser/content/preferences/") {
   /* AI Controls Card (about:preferences#ai) - Neutralizes violet card & Nova illustration */
   .ai-controls-description,
   moz-card.ai-controls-description {
