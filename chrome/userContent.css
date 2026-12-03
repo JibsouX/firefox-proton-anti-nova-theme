@@ -68,10 +68,10 @@
   url-prefix("about:webrtc"),
   url-prefix("about:welcome"),
   url-prefix("about:welcomeback"),
-  url-prefix("chrome://mozapps/content/extensions/aboutaddons.html"),
-  url-prefix("chrome://browser/content/firefoxview/firefoxview.html"),
+  url-prefix("chrome://mozapps/content/extensions/"),
+  url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("chrome://browser/content/customkeys/customkeys.html"),
-  url-prefix("chrome://browser/content/preferences/preferences.xhtml"),
+  url-prefix("chrome://browser/content/preferences/"),
   url-prefix("chrome://browser/content/profiles/"),
   url-prefix("chrome://browser/content/backup/"),
   url-prefix("chrome://browser/content/policies/"),
@@ -440,7 +440,7 @@
   url-prefix("about:webrtc"),
   url-prefix("about:welcome"),
   url-prefix("about:welcomeback"),
-  url-prefix("chrome://mozapps/content/extensions/aboutaddons.html"),
+  url-prefix("chrome://mozapps/content/extensions/"),
   url-prefix("chrome://browser/content/customkeys/customkeys.html"),
   url-prefix("chrome://browser/content/preferences/preferences.xhtml"),
   url-prefix("chrome://browser/content/profiles/"),
@@ -449,8 +449,8 @@
   url-prefix("chrome://browser/content/aboutlogins/") {
 
   @media not ((forced-colors) or (-moz-native-theme)) {
-    html,
-    body {
+    html:not([dialogroot], [subdialog]),
+    html:not([dialogroot], [subdialog]) > body {
       background-color: light-dark(#ffffff, #1c1b22) !important;
       background-image: none !important;
     }

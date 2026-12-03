@@ -1322,7 +1322,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/add-circle-fill.svg") !important;
   }
 
-
   img[src="chrome://global/skin/icons/arrow-counterclockwise-16.svg"] {
     content: url("icons/arrow-counterclockwise-16.svg") !important;
   }
@@ -1387,7 +1386,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/back.svg") !important;
   }
 
-
   img[src="chrome://global/skin/icons/blocked.svg"] {
     content: url("icons/blocked.svg") !important;
   }
@@ -1428,11 +1426,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/cart.svg") !important;
   }
 
-
   img[src="chrome://mozapps/skin/extensions/category-extensions.svg"] {
     content: url("icons/category-extensions.svg") !important;
   }
-
 
   img[src="chrome://global/skin/icons/check-filled.svg"] {
     content: url("icons/check-filled.svg") !important;
@@ -1459,7 +1455,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/close-12.svg") !important;
   }
 
-
   img[src="chrome://global/skin/icons/close.svg"] {
     content: url("icons/close.svg") !important;
   }
@@ -1468,11 +1463,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/closed-caption-settings-button.svg") !important;
   }
 
-
   img[src="chrome://browser/skin/controlcenter/cryptominers.svg"] {
     content: url("icons/cryptominers.svg") !important;
   }
-
 
   img[src="chrome://global/skin/icons/defaultFavicon.svg"] {
     content: url("icons/defaultFavicon.svg") !important;
@@ -1643,7 +1636,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/info.svg") !important;
   }
 
-
   img[src="chrome://browser/skin/library.svg"] {
     content: url("icons/library.svg") !important;
   }
@@ -1655,7 +1647,6 @@ treechildren::-moz-tree-image(title, query, folder) {
   img[src="chrome://browser/skin/lightning-bolt.svg"] {
     content: url("icons/lightning-bolt.svg") !important;
   }
-
 
   img[src="chrome://browser/skin/notification-icons/local-host-blocked.svg"] {
     content: url("icons/local-host-blocked.svg") !important;
@@ -1708,7 +1699,6 @@ treechildren::-moz-tree-image(title, query, folder) {
   img[src="chrome://global/skin/icons/move-16.svg"] {
     content: url("icons/move-16.svg") !important;
   }
-
 
   img[src="chrome://browser/skin/notification-fill-12.svg"] {
     content: url("icons/notification-fill-12.svg") !important;
@@ -1781,7 +1771,6 @@ treechildren::-moz-tree-image(title, query, folder) {
   img[src="chrome://global/skin/icons/plugin.svg"] {
     content: url("icons/plugin.svg") !important;
   }
-
 
   img[src="chrome://global/skin/icons/plus.svg"] {
     content: url("icons/plus.svg") !important;
@@ -1870,7 +1859,6 @@ treechildren::-moz-tree-image(title, query, folder) {
   img[src="chrome://browser/skin/sidebar-expanded.svg"] {
     content: url("icons/sidebar-expanded.svg") !important;
   }
-
 
   img[src="chrome://browser/skin/sort.svg"] {
     content: url("icons/sort.svg") !important;
@@ -2020,7 +2008,6 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/trending.svg") !important;
   }
 
-
   img[src="chrome://browser/skin/trust-icon-active.svg"] {
     content: url("icons/trust-icon-active.svg") !important;
   }
@@ -2053,11 +2040,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/warning.svg") !important;
   }
 
-
   img[src="chrome://browser/skin/window.svg"] {
     content: url("icons/window.svg") !important;
   }
-
 
   img[src="chrome://browser/skin/notification-icons/xr-blocked.svg"] {
     content: url("icons/xr-blocked.svg") !important;

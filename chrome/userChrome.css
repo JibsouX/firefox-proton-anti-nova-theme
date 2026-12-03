@@ -79,7 +79,6 @@ panel,
   --tab-group-label-padding: 4px !important;
   --tab-group-line-thickness: 2px !important;
   --tab-group-line-toolbar-border-distance: 1px !important;
-  --tabstrip-inner-border: none !important;
   --tab-border-color-accent: none !important;
   --tab-border-color-selected-leading: transparent !important;
   --tab-border-color-selected-trailing: transparent !important;
@@ -250,6 +249,10 @@ moz-message-bar {
   #navigator-toolbox,
   #TabsToolbar,
   .urlbarView {
+    --tab-background-color: transparent !important;
+    --tab-background-color-hover: color-mix(in srgb, currentColor 11%, transparent) !important;
+    --tab-box-shadow-selected: var(--box-shadow-level-1, 0 1px 4px rgba(0, 0, 0, 0.1)) !important;
+
     --tab-group-blue: light-dark(oklch(48% 0.2 260), oklch(83% 0.17 260)) !important;
     --tab-group-blue-invert: light-dark(oklch(97% 0.05 260), oklch(48% 0.2 260)) !important;
     --tab-group-blue-pale: oklch(97% 0.05 260) !important;
@@ -715,12 +718,11 @@ moz-message-bar {
 /* --------------------------------------------------------------------------
    5. TABS BAR & FLOATING TABS (Proton Floating Pill Appearance)
    -------------------------------------------------------------------------- */
-/* Tab Background & Detached Floating Pill: Pure White (#ffffff) in Light Mode */
+/* Tab Background & Detached Floating Pill */
 .tabbrowser-tab .tab-background {
   border-radius: var(--tab-border-radius, 8px) !important;
   margin-block: var(--tab-margin-block, 4px) !important;
   background-clip: border-box !important;
-  background-color: transparent !important;
   transition: background-color 150ms ease !important;
 }
 
@@ -736,20 +738,19 @@ moz-message-bar {
   }
 }
 
-.tabbrowser-tab:hover:not([selected]) .tab-background {
-  background-color: var(--tab-background-color-hover) !important;
-}
-
-/* Restore Proton inactive split-view hover (single background on wrapper, not stacked on inner tabs) */
-#tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:not([multiselected]):hover .tab-background {
-  background-color: transparent !important;
-  outline-color: transparent !important;
-}
-
-.tabbrowser-tab[selected] .tab-background {
-  background: var(--tab-background-color-selected) !important;
+/* Preserve selected & multiselected tab background/shadow while neutralizing Nova [theme-in-app] gradient */
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected]) {
   background-color: var(--tab-background-color-selected) !important;
   box-shadow: var(--tab-box-shadow-selected) !important;
+}
+
+@media not (forced-colors) {
+  :root[theme-in-app] .tabbrowser-tab > .tab-stack > .tab-background:is([selected]:not([multiselected])),
+  :root[theme-in-app] #TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon {
+    border: none !important;
+    background-image: none !important;
+    background-color: var(--tab-background-color-selected) !important;
+  }
 }
 
 /* Close Button in Tabs (Proton sizing, shrinking, collapsed 15px badge, and currentColor cross) */
@@ -1031,9 +1032,70 @@ tab-group[collapsed] {
   border-end-end-radius: 1px !important;
 }
 
-/* 5. Group editor swatches: Proton native style (omni tabs.css) */
+/* 5. Group editor panel & swatches: Proton native layout and colors (tabs.css, panelUI-shared.css, global-shared.css) */
+.tab-group-editor-panel {
+  --panel-padding: 0 !important;
+  --input-background-color: unset !important;
+  --panel-separator-padding: unset !important;
+  --panel-menuitem-padding-block: unset !important;
+}
+
+.tab-group-editor-panel:not(.tab-group-editor-panel-expanded) {
+  --panel-width: 22em !important;
+}
+
+.tab-group-editor-panel > .panel-header {
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: var(--panel-header-min-height) !important;
+  padding: var(--panel-menuitem-margin-inline) !important;
+}
+
+.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header,
+.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label {
+  position: static !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: auto !important;
+}
+
+.tab-group-editor-panel toolbarseparator:not(#tab-group-suggestions-separator) {
+  display: flex !important;
+}
+
+.tab-group-editor-panel .tab-group-editor-name {
+  padding-top: var(--panel-menuitem-padding-block, 8px) !important;
+}
+
+.tab-group-editor-panel .panel-footer {
+  margin: var(--space-small, 8px) var(--space-large, 16px) var(--space-large, 16px) !important;
+}
+
 .tab-group-editor-swatches {
-  padding-block: var(--panel-menuitem-padding-block, 4px) !important;
+  padding-block: var(--panel-menuitem-padding-block, 8px) !important;
+}
+
+/* Restore Proton Name-above-Swatches visual order and spacing when Nova JS moves swatches before .tab-group-editor-name */
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .panel-header {
+  order: -3 !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .panel-header + toolbarseparator {
+  order: -2 !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .tab-group-editor-name {
+  order: -1 !important;
+}
+
+.tab-group-editor-panel > .tab-group-editor-swatches {
+  padding-block-start: calc(var(--panel-menuitem-padding-block, 8px) + var(--panel-subview-body-padding-block, 8px)) !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > #tab-group-main {
+  padding-top: 0 !important;
 }
 
 .tab-group-editor-swatch {
@@ -1056,7 +1118,7 @@ tab-group[collapsed] {
   outline-offset: 1px !important;
 }
 
-/* 6. Tab group chiclets in menus (Search & manage tabs, recent menus, etc.): colored Proton rounded square */
+/* 6. Tab group chiclets in menus & tab-groups-list: colored Proton 16px rounded square */
 .tab-group-icon.tab-group-icon,
 .all-tabs-group-item .tab-group-icon,
 toolbarbutton.tab-group-icon {
@@ -1074,13 +1136,13 @@ toolbarbutton.tab-group-icon > .toolbarbutton-icon {
   min-height: 16px !important;
   box-sizing: border-box !important;
   border-radius: var(--border-radius-small, 4px) !important;
-  background-color: var(--tab-group-color, var(--tab-group-background-color, #0061e0)) !important;
-  border: 1px solid var(--tab-group-color, var(--tab-group-background-color, #0061e0)) !important;
+  background-color: light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+  border: 1px solid light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
 }
 
 .tab-group-icon.tab-group-icon-collapsed > .toolbarbutton-icon {
-  background-color: light-dark(var(--tab-group-color-pale), var(--tab-group-color)) !important;
-  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale)) !important;
+  background-color: light-dark(var(--tab-group-color-pale, #ffffff), var(--tab-group-color)) !important;
+  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
 }
 
 .tab-group-icon.tab-group-icon-closed > .toolbarbutton-icon {
@@ -1098,8 +1160,25 @@ menuitem.tab-group-icon .menu-iconic-icon {
   min-height: 16px !important;
   box-sizing: border-box !important;
   border-radius: var(--border-radius-small, 4px) !important;
-  background-color: var(--tab-group-color, var(--tab-group-background-color, #0061e0)) !important;
-  border: 1px solid var(--tab-group-color, var(--tab-group-background-color, #0061e0)) !important;
+  background-color: light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+  border: 1px solid light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+}
+
+menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon,
+menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
+  background-color: transparent !important;
+  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+}
+
+.tab-group-row-icon {
+  width: var(--icon-size-small, 16px) !important;
+  height: var(--icon-size-small, 16px) !important;
+  fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+  stroke: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+}
+
+.tab-group-row-icon.tab-group-icon-closed {
+  fill: transparent !important;
 }
 
 /* 7. Container tab indicators (menus & panels): pure Proton icon without Nova pastel background */
