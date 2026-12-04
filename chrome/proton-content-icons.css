@@ -1574,8 +1574,56 @@
     background-image: url("icons/more.svg") !important;
   }
 
+  .external-link:not(.themes-mgmt-panel .external-link) {
+    background-image: url("icons/settings.svg") !important;
+  }
+
   .themes-mgmt-panel .external-link {
     background-image: url("icons/themeGeneric.svg") !important;
+  }
+
+  .widgets-add-button .widgets-add-button-icon {
+    mask-image: url("icons/plus.svg") !important;
+  }
+
+  button.arrow-button {
+    background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  button.arrow-button:dir(rtl) {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .lists .completed-task-wrapper summary .completed-title::after {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .lists .completed-task-wrapper summary .completed-title:dir(rtl)::after {
+    background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  .lists .completed-task-wrapper[open] summary .completed-title::after,
+  .lists .completed-task-wrapper[open] .completed-title::after {
+    background-image: url("icons/arrow-down.svg") !important;
+  }
+
+  .weather-widget .forecast-footer .full-forecast {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .weather-widget .forecast-footer .full-forecast:dir(rtl) {
+    background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  .topsite-form [type="checkbox"]:not(:checked) + label::after,
+  .topsite-form [type="checkbox"]:checked + label::after,
+  .topic-list .topic-item input[type="checkbox"]:checked ~ .topic-custom-checkbox .topic-checked {
+    background-image: url("icons/check.svg") !important;
+  }
+
+  .download-firefox-feature-highlight .icon.icon-dismiss,
+  .topic-selection-container .dismiss-button {
+    background-image: url("icons/close.svg") !important;
   }
 
   .wallpaper-input.theme-custom-wallpaper::after {
@@ -1685,5 +1733,28 @@
   url-prefix("about:welcome") {
   .migrator-icon:is(:not([style*="content"]), [style*="chrome://global/skin/icons/defaultFavicon.svg"]) {
     content: url("icons/defaultFavicon.svg") !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. about:downloads (Standalone Downloads View)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:downloads") {
+  .downloadIconCancel > .button-box > .button-icon {
+    list-style-image: url("icons/close.svg") !important;
+  }
+
+  .downloadIconShow > .button-box > .button-icon {
+    list-style-image: url("icons/folder.svg") !important;
+  }
+
+  @media (-moz-platform: macos) {
+    .downloadIconShow > .button-box > .button-icon {
+      list-style-image: url("icons/search-glass.svg") !important;
+    }
+  }
+
+  .downloadIconRetry > .button-box > .button-icon {
+    list-style-image: url("icons/reload.svg") !important;
   }
 }

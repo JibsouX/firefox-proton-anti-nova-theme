@@ -189,6 +189,8 @@
   list-style-image: url("icons/plus.svg") !important;
 }
 
+#PlacesChevron,
+#PlacesChevron .toolbarbutton-icon,
 #nav-bar-overflow-button,
 #nav-bar-overflow-button .toolbarbutton-icon {
   list-style-image: url("icons/chevron.svg") !important;
@@ -209,6 +211,8 @@
   list-style-image: url("icons/forget.svg") !important;
 }
 
+#reset-pbm-toolbar-button,
+#reset-pbm-toolbar-button .toolbarbutton-icon,
 #fire-button,
 #fire-button .toolbarbutton-icon {
   list-style-image: url("icons/flame.svg") !important;
@@ -251,6 +255,23 @@
 
 #mini-window-restore-button {
   list-style-image: url("icons/open-in-new.svg") !important;
+}
+
+#mini-window-close-button,
+#mini-window-close-button .toolbarbutton-icon,
+#smartwindow-ask-button-inner[aria-expanded="true"],
+#smartwindow-ask-button-inner[aria-expanded="true"] .toolbarbutton-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+#mini-window-audio-button[soundplaying],
+#mini-window-audio-button[soundplaying] .toolbarbutton-icon {
+  list-style-image: url("icons/audio.svg") !important;
+}
+
+#mini-window-audio-button[muted],
+#mini-window-audio-button[muted] .toolbarbutton-icon {
+  list-style-image: url("icons/audio-muted.svg") !important;
 }
 
 #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-network-error {
@@ -559,6 +580,14 @@
   list-style-image: url("icons/taskbar-tabs-move-tab.svg") !important;
 }
 
+#taskbar-tabs-audio[soundplaying] {
+  list-style-image: url("icons/audio.svg") !important;
+}
+
+#taskbar-tabs-audio[muted] {
+  list-style-image: url("icons/audio-muted.svg") !important;
+}
+
 .urlbarView-realtime-item[sport-category="baseball"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
   background-image: url("icons/sports-baseball.svg") !important;
 }
@@ -611,6 +640,24 @@
    -------------------------------------------------------------------------- */
 menupopup menuitem[checked="true"]:not([type="radio"]) > .menu-iconic-left > .menu-iconic-icon {
   list-style-image: url("icons/check.svg") !important;
+}
+
+toolbarbutton.subviewbutton[checked]:not([checked="false"], [image], [type="radio"]) {
+  list-style-image: url("icons/check.svg") !important;
+}
+
+#menu_newProfile > .menu-icon {
+  content: url("icons/plus.svg") !important;
+}
+
+.unified-nav-back[_moz-menuactive]:-moz-locale-dir(ltr) > .menu-icon,
+.unified-nav-forward[_moz-menuactive]:-moz-locale-dir(rtl) > .menu-icon {
+  content: url("icons/back.svg") !important;
+}
+
+.unified-nav-forward[_moz-menuactive]:-moz-locale-dir(ltr) > .menu-icon,
+.unified-nav-back[_moz-menuactive]:-moz-locale-dir(rtl) > .menu-icon {
+  content: url("icons/forward.svg") !important;
 }
 
 menupopup > menu::after {
@@ -1109,6 +1156,14 @@ treechildren::-moz-tree-image(title, query, folder) {
   list-style-image: url("icons/popup.svg") !important;
 }
 
+.permission-popup-permission-remove-button > .button-box > .button-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+.ac-dropmarker {
+  content: url("icons/arrow-down-12.svg") !important;
+}
+
 .popup-notification-icon:is([popupid="update-available"], [popupid="update-manual"], [popupid="update-other-instance"], [popupid="update-restart"]) {
   background-image: url("icons/update-badge.svg") !important;
 }
@@ -1167,9 +1222,13 @@ treechildren::-moz-tree-image(title, query, folder) {
   list-style-image: url("icons/sync.svg") !important;
 }
 
-/* Keep signed-in Mozilla account profile photo intact; only theme signed-out cutout circle */
+/* Keep signed-in Mozilla account profile photo intact; only theme signed-out cutout circle and signed-in fallback avatar */
 :root[fxastatus="not_configured"][fxa-avatar-icon-variant$="-circle"] #fxa-toolbar-menu-button:not([showing-callout]) .avatar-container::after {
   background-image: url("icons/circle.svg") !important;
+}
+
+:root[fxastatus="signedin"]:not([style*="--avatar-image-url"]) :is(#fxa-avatar-image, #fxa-menu-account-fxa-avatar, .fxa-menu-manage-account-avatar) {
+  list-style-image: url("icons/avatar.svg") !important;
 }
 
 :is(.sendToDevice-device, .PanelUI-fxa-menu-device-entry)[clientType="desktop"] {
@@ -1202,6 +1261,22 @@ treechildren::-moz-tree-image(title, query, folder) {
   list-style-image: url("icons/check-filled.svg") !important;
 }
 
+.report-broken-site-view button.arrow-button {
+  background-image: url("icons/arrow-right.svg") !important;
+}
+
+.report-broken-site-view button.arrow-button:dir(rtl) {
+  background-image: url("icons/arrow-left.svg") !important;
+}
+
+#report-broken-site-panel-preview-items details > summary {
+  background-image: url("icons/arrow-down.svg") !important;
+}
+
+#report-broken-site-panel-preview-items details[open] > summary {
+  background-image: url("icons/arrow-up.svg") !important;
+}
+
 #downloadsPanel-blockedSubview:is([verdict="Insecure"], [verdict="Malware"]) .downloadsPanel-blockedSubview-image,
 #downloadsListBox > richlistitem:is([verdict="Insecure"], [verdict="Malware"]) .downloadBlockedBadge {
   background-image: url("icons/error.svg") !important;
@@ -1215,6 +1290,32 @@ treechildren::-moz-tree-image(title, query, folder) {
 #downloadsPanel-blockedSubview:is([verdict="PotentiallyUnwanted"], [verdict="DownloadSpam"]) .downloadsPanel-blockedSubview-image,
 #downloadsListBox > richlistitem:is([verdict="PotentiallyUnwanted"], [verdict="DownloadSpam"]) .downloadBlockedBadge {
   background-image: url("icons/warning.svg") !important;
+}
+
+.downloadIconCancel > .button-box > .button-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+.downloadIconShow > .button-box > .button-icon {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+@media (-moz-platform: macos) {
+  .downloadIconShow > .button-box > .button-icon {
+    list-style-image: url("icons/search-glass.svg") !important;
+  }
+}
+
+.downloadIconRetry > .button-box > .button-icon {
+  list-style-image: url("icons/reload.svg") !important;
+}
+
+.downloadIconSubviewArrow > .button-box > .button-icon {
+  list-style-image: url("icons/arrow-left.svg") !important;
+}
+
+.downloadIconSubviewArrow > .button-box > .button-icon:-moz-locale-dir(ltr) {
+  list-style-image: url("icons/arrow-right.svg") !important;
 }
 
 .site-container-editor .site-container-error::before {
@@ -1240,6 +1341,23 @@ treechildren::-moz-tree-image(title, query, folder) {
 
 .page-portrait-icon {
   content: url("icons/page-portrait.svg") !important;
+}
+
+#ai-window-switch-classic::after,
+#ai-window-switch-ai::after {
+  content: url("icons/check.svg") !important;
+}
+
+.copy-action-confirmation-icon {
+  background-image: url("icons/check.svg") !important;
+}
+
+.more-actions-notice-chevron {
+  mask-image: url("icons/arrow-right-12.svg") !important;
+}
+
+.selection-callout-more-link::after {
+  mask-image: url("icons/more.svg") !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2320,5 +2438,79 @@ treechildren::-moz-tree-image(title, query, folder) {
 
   .fxview-tab-list details[open] > summary {
     background-image: url("icons/arrow-down-12.svg") !important;
+  }
+}
+
+/* Browser chrome Shadow DOM elements (search mode switcher, moz-button, panel-item) */
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  panel-item[type="checkbox"][checked] {
+    --proton-panel-item-icon: checked;
+  }
+
+  .searchmode-switcher-panel-list > panel-item:not(.searchmode-switcher-panel-search-settings-button):is(
+    :not([style*="--icon-url"]),
+    [style*="chrome://global/skin/icons/search-glass.svg"]
+  ) {
+    --proton-panel-item-icon: search-glass;
+  }
+
+  .searchmode-switcher-panel-list > .searchmode-switcher-panel-search-settings-button {
+    --proton-panel-item-icon: settings;
+  }
+
+  @container style(--proton-panel-item-icon: checked) {
+    button[part="button"] {
+      background-image: url("icons/check.svg") !important;
+    }
+  }
+
+  @container style(--proton-panel-item-icon: search-glass) {
+    button[part="button"] {
+      background-image: url("icons/search-glass.svg") !important;
+    }
+  }
+
+  @container style(--proton-panel-item-icon: settings) {
+    button[part="button"] {
+      background-image: url("icons/settings.svg") !important;
+    }
+  }
+
+  #ai-action-button {
+    --proton-moz-button-after: arrow-down-12;
+  }
+
+  @container style(--proton-moz-button-after: arrow-down-12) {
+    .button-background[part="button"]::after {
+      background-image: url("icons/arrow-down-12.svg") !important;
+    }
+  }
+
+  .moz-button-subviewbutton-nav {
+    --proton-moz-button-nav: ltr;
+  }
+
+  .moz-button-subviewbutton-nav:-moz-locale-dir(rtl) {
+    --proton-moz-button-nav: rtl;
+  }
+
+  @container style(--proton-moz-button-nav: ltr) {
+    .button-background[part="button"] {
+      background-image: url("icons/arrow-right.svg") !important;
+    }
+  }
+
+  @container style(--proton-moz-button-nav: rtl) {
+    .button-background[part="button"] {
+      background-image: url("icons/arrow-left.svg") !important;
+    }
+  }
+
+  .submenu-icon {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .submenu-icon:dir(rtl) {
+    background-image: url("icons/arrow-left.svg") !important;
   }
 }

@@ -62,16 +62,27 @@ panel,
   --link-border-radius-focus: var(--border-radius-small, 4px) !important;
   --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
   --popup-border-radius: var(--border-radius-medium, 8px) !important;
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
   --badge-border-radius: var(--border-radius-small, 4px) !important;
+  --badge-padding-block: 0 !important;
+  --badge-padding-inline: var(--space-xsmall, 4px) !important;
   --page-nav-button-border-radius: var(--border-radius-medium, 8px) !important;
   --promo-border-radius: var(--border-radius-medium, 8px) !important;
   --toolbarbutton-border-radius: var(--border-radius-medium, 8px) !important;
   --focus-outline-width: 2px !important;
+  --toolbox-text-color-current: currentColor !important;
+  --toolbar-padding-inline: 8px !important;
+  --info-bar-margin: 4px !important;
+  --toolbarbutton-opacity-disabled: 0.5 !important;
+  --button-border-width-split: 1px !important;
+  --button-gap-split: var(--space-xxsmall, 2px) !important;
+  --button-padding-inline-small: var(--space-large, 1rem) !important;
 
   /* Tabs Dimensions & Close Button Sizing (Proton 6px padding for neat 12px close cross) */
   --tab-min-height: 36px !important;
   --tab-border-radius: 8px !important;
   --tab-margin-block: 4px !important;
+  --tab-container-margin-inline-pinned-expanded: var(--space-small, 8px) !important;
   --tab-group-label-size: 24px !important;
   --tab-content-button-size: 24px !important;
   --tab-content-button-padding: 6px !important;
@@ -138,12 +149,17 @@ panel[type="arrow"] {
   border-radius: var(--popup-border-radius, 8px) !important;
 }
 
+#notifications-toolbar {
+  --info-bar-margin: 4px !important;
+}
+
 /* Web Components & Custom Elements Geometry in Chrome UI */
 :is(
   moz-button,
   moz-button-group,
   moz-box-button,
   moz-box-item,
+  moz-badge,
   moz-card,
   moz-message-bar,
   panel-item,
@@ -155,8 +171,17 @@ panel[type="arrow"] {
   --border-radius-large: 16px !important;
   --border-radius-xlarge: 16px !important;
   --button-border-radius: var(--border-radius-medium, 8px) !important;
+  --button-border-width-split: 1px !important;
+  --button-gap-split: var(--space-xxsmall, 2px) !important;
+  --button-padding-inline-small: var(--space-large, 1rem) !important;
   --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
   --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+moz-badge {
+  --badge-border-radius: var(--border-radius-small, 4px) !important;
+  --badge-padding-block: 0 !important;
+  --badge-padding-inline: var(--space-xsmall, 4px) !important;
 }
 
 panel-list {
@@ -185,6 +210,8 @@ moz-message-bar {
   --message-bar-icon-container-border: none !important;
   --message-bar-icon-container-border-color: transparent !important;
   --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
   --message-bar-icon-container-height: min-content !important;
   --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
   --message-bar-icon-container-margin-block-start-offset: 2px !important;
@@ -501,9 +528,29 @@ moz-message-bar {
     --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
     --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
 
-    /* Information Banners & Alerts (Authentic Proton Blue Tokens) */
-    --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+    /* Information Banners, Status, Error & Destructive Tokens (Authentic Proton Palette) */
+    --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+    --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
     --icon-color-information: var(--color-accent-primary) !important;
+    --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+    --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+    --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+    --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+    --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+    --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+    --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+    --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+    --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+    --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+    --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+    --tab-icon-fill-loading: oklch(62% 0.24 260) !important;
+    --badge-background-color-filled: light-dark(oklch(48% 0.2 145), oklch(69% 0.19 145)) !important;
+    --badge-border-color: var(--border-color) !important;
+    --badge-text-color: var(--text-color-deemphasized) !important;
+    --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
     --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
     --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
     --swgt-note-background: light-dark(#edf5ff, rgba(0, 202, 219, 0.12)) !important;
@@ -545,10 +592,18 @@ moz-message-bar {
     --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
   }
 
+  :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) moz-badge {
+    --badge-background-color-filled: light-dark(oklch(48% 0.2 145), oklch(69% 0.19 145)) !important;
+    --badge-border-color: var(--border-color) !important;
+    --badge-text-color: var(--text-color-deemphasized) !important;
+    --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
+  }
+
   :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) moz-message-bar {
     --message-bar-background-color-critical: var(--background-color-critical) !important;
     --message-bar-background-color-success: var(--background-color-success) !important;
     --message-bar-background-color-warning: var(--background-color-warning) !important;
+    --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
   }
 
   :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) moz-message-bar:is(:not([type]), [type="info"]) {
@@ -673,6 +728,15 @@ moz-message-bar {
   :root:is([theme-in-app], :not([lwtheme])) #page-action-buttons :is(.urlbar-page-action:not([readeractive]):not([translationsactive]), #star-button-box):hover image:not([starred]):not(#translations-button-circle-arrows) {
     fill: var(--toolbarbutton-icon-fill-hover, #15141a) !important;
   }
+}
+
+/* Disable Nova flame hover animation box and keep static Proton icon fill on #fire-button */
+#fire-button > .toolbarbutton-animatable-box {
+  display: none !important;
+}
+
+#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-icon {
+  fill: var(--toolbarbutton-icon-fill-hover, currentColor) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -854,6 +918,20 @@ moz-message-bar {
   margin: calc(var(--tab-border-radius, 8px) / 2) 0 !important;
 }
 
+/* Neutralize Nova vertical split-view and compact pinned container tab spacing adjustments */
+#tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper[hascontainertab] {
+  padding-inline-end: var(--split-view-wrapper-padding) !important;
+}
+
+:root[uidensity="compact"] #pinned-tabs-container[orient="vertical"][hascontainertab] {
+  --tab-padding-block-start: 3px !important;
+  --tab-height-with-margin-padding: calc(var(--tab-padding-block-start) + var(--tab-padding-block-end) + var(--tab-min-height) + 2 * var(--tab-margin-block)) !important;
+}
+
+.all-tabs-close-button > .toolbarbutton-icon {
+  margin-inline: 2px !important;
+}
+
 @media not (forced-colors) {
   .tabbrowser-tab[usercontextid] {
     --tab-border-color-accent: none !important;
@@ -901,6 +979,12 @@ moz-message-bar {
   min-height: auto !important;
   min-width: var(--tab-group-label-size, 24px) !important;
   line-height: var(--tab-group-label-size, 24px) !important;
+}
+
+@media (-moz-platform: macos) {
+  #tabbrowser-tabs[orient="horizontal"] .tab-group-label {
+    margin-block: 1px 0 !important;
+  }
 }
 
 /* 2. Collapsed group: Inverted pill with thin outline */
@@ -1111,6 +1195,16 @@ tab-group[collapsed] {
   padding-top: 0 !important;
 }
 
+/* Neutralize Nova extra top spacing on tab group suggestions */
+#tab-group-suggestion-button {
+  padding-block-start: 0 !important;
+}
+
+#tab-group-suggestions-container,
+#tab-group-suggestions-optin-container {
+  margin-block-start: 0 !important;
+}
+
 .tab-group-editor-swatch {
   box-sizing: content-box !important;
   width: 16px !important;
@@ -1296,6 +1390,15 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   background-color: var(--urlbar-box-background-color-active) !important;
 }
 
+/* Restore Proton menu item padding, margin & radius in [ G v ] searchmode switcher dropdown */
+.searchmode-switcher-panel-list > panel-item {
+  --panel-item-button-padding: var(--panel-menuitem-padding-block, 4px) var(--panel-menuitem-padding-inline, 8px) !important;
+  --panel-item-button-padding-inline-start: calc(var(--panel-menuitem-padding-inline, 8px) + var(--icon-size, 16px) + var(--space-small, 8px)) !important;
+  --panel-item-button-padding-inline-start-offset: 0px !important;
+  --panel-item-button-border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  --panel-item-button-margin: var(--panel-menuitem-margin, 0 8px) !important;
+}
+
 /* Identity box pill on internal chromeUI pages (about:config, about:profiles, etc.) */
 #identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button,
 #urlbar-label-box {
@@ -1372,10 +1475,12 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   border-radius: 0 !important;
   gap: 0 !important;
   margin-inline: 6px !important;
+  cursor: default !important;
 }
 
 #userContext-icons:hover,
-#userContext-icons:hover:active {
+#userContext-icons:hover:active,
+#userContext-icons[open] {
   background: none !important;
   background-color: transparent !important;
 }
@@ -1484,6 +1589,19 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   border-radius: var(--border-radius-medium, 8px) !important;
 }
 
+/* Smartbar: restore 16px radius and neutral Proton hover/selection colors */
+.smartbar > .urlbar-background {
+  border-radius: var(--border-radius-large, 16px) !important;
+}
+
+@media not (forced-colors) {
+  .smartbar {
+    --urlbarview-background-color-hover: var(--button-background-color-ghost-hover) !important;
+    --urlbarview-background-color-selected: var(--button-background-color-ghost-active) !important;
+    --link-color: var(--color-accent-primary) !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    7. APP MENU & HAMBURGER POPUP
    -------------------------------------------------------------------------- */
@@ -1514,6 +1632,260 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
 /* Restore Proton colored zap separator in App Menu (neutralized by --tab-border-color-accent: none) */
 .PanelUI-subView toolbarseparator.proton-zap::before {
   border-image: var(--panel-separator-zap-gradient, none) 1 !important;
+}
+
+/* Neutralize Nova card layout, pulse ring, and 2-line text on AppMenu update/addon banners */
+#appMenu-popup :is(.panel-banner-item, .addon-banner-item) {
+  --panel-banner-item-color: var(--button-text-color) !important;
+  --panel-banner-item-background-color: var(--button-background-color) !important;
+  --panel-banner-item-hover-bgcolor: var(--button-background-color-hover) !important;
+  --panel-banner-item-active-bgcolor: var(--button-background-color-active) !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  border: none !important;
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  padding: var(--panel-menuitem-padding, 4px 8px) !important;
+  margin: var(--panel-menuitem-margin, 0 8px) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#appMenu-mainView > .panel-subview-body > :is(#appMenu-update-banner, #appMenu-menu-message, #appMenu-addon-banners > .addon-banner-item) {
+  margin: var(--panel-menuitem-margin, 0 8px) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#appMenu-popup .panel-banner-item > .toolbarbutton-icon {
+  order: 2 !important;
+  fill: currentColor !important;
+}
+
+#appMenu-popup .panel-banner-item:is([notificationid="update-available"], [notificationid="update-downloading"], [notificationid="update-manual"], [notificationid="update-other-instance"], [notificationid="update-restart"]) > .toolbarbutton-icon {
+  fill: var(--panel-banner-item-update-supported-bgcolor, var(--color-accent-attention)) !important;
+}
+
+#appMenu-popup .panel-banner-item[notificationid="update-unsupported"] > .toolbarbutton-icon {
+  fill: var(--icon-color-warning) !important;
+}
+
+#appMenu-popup .addon-banner-item::after {
+  order: unset !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] {
+  align-items: flex-start !important;
+  padding-block: var(--panel-menuitem-padding-block, 4px) !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring,
+#appMenu-update-banner[notificationid="update-restart"] .appMenu-update-banner-text {
+  display: none !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] > .toolbarbutton-text {
+  display: inline-block !important;
+}
+
+/* IP Protection panel & experiment badge Proton width/margin */
+#PanelUI-ipprotection {
+  width: 400px !important;
+}
+
+#ipprotection-header-content {
+  color: var(--text-color) !important;
+}
+
+#ipprotection-experiment-badge {
+  margin-inline-start: var(--space-xsmall, 4px) !important;
+}
+
+/* Downloads panel & blocked subview (downloads.inc.css & progressmeter.css) */
+#downloadsListBox > richlistitem,
+.downloadButton {
+  border-radius: var(--border-radius-small, 4px) !important;
+}
+
+.downloadProgress {
+  background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
+}
+
+#downloadsPanel-blockedSubview,
+#downloadsPanel-blockedSubview > .panel-view-body-unscrollable {
+  padding: 0 !important;
+}
+
+#downloadsPanel-blockedSubview .subviewbutton-back {
+  padding: var(--panel-header-back-icon-padding, 6px) !important;
+}
+
+.downloadsPanel-blockedSubview-image {
+  display: revert !important;
+}
+
+.downloadsPanel-blockedSubview-title-box {
+  margin-block: 0 !important;
+}
+
+#downloadsPanel-blockedSubview-title {
+  font-size: var(--font-size-small) !important;
+  font-weight: normal !important;
+  margin-block-end: var(--space-xlarge, 16px) !important;
+}
+
+#downloadsPanel-blockedSubview-details1,
+#downloadsPanel-blockedSubview-details2 {
+  font-size: var(--font-size-small) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#downloadsPanel-blockedSubview-buttons {
+  margin-block-start: var(--space-xlarge, 16px) !important;
+  justify-content: revert !important;
+}
+
+#downloadsPanel-blockedSubview-buttons .footer-button {
+  padding: revert !important;
+}
+
+/* Trust Panel: restore legacy Proton banner/illustration layout instead of Nova card */
+#trustpanel-graphic-section:not([hidden]) {
+  display: flex !important;
+}
+
+#trustpanel-graphic-section {
+  gap: 0 !important;
+  padding-block-start: var(--space-small, 8px) !important;
+  border: none !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+  background: var(--trustpanel-background, none) !important;
+}
+
+.trustpanel-card-main {
+  display: flex !important;
+  gap: 0 !important;
+  align-items: center !important;
+}
+
+.trustpanel-card-content {
+  gap: 0 !important;
+}
+
+.trustpanel-card-content > :is(label, description, .trustpanel-header) {
+  margin: revert !important;
+}
+
+.trustpanel-card-divided {
+  border-top: none !important;
+}
+
+#trustpanel-graphic-image-legacy {
+  display: block !important;
+}
+
+#trustpanel-graphic-image {
+  display: none !important;
+}
+
+#trustpanel-graphic-section-text {
+  align-self: center !important;
+  margin-inline-start: var(--space-medium, 12px) !important;
+}
+
+.trustpanel-graphic-inner {
+  margin: var(--space-xsmall, 4px) !important;
+  padding: var(--space-medium, 12px) !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+@media not (forced-colors) {
+  .trustpanel-graphic-inner {
+    background: light-dark(var(--color-white-alpha-60), color-mix(in srgb, white 12%, transparent)) !important;
+  }
+}
+
+#trustpanel-blocker-section:not([hidden]) {
+  display: revert !important;
+}
+
+#trustpanel-blocker-section {
+  border: var(--trustpanel-inner-border) !important;
+  padding-top: var(--space-medium, 12px) !important;
+}
+
+#trustpanel-insecure-section {
+  border: var(--trustpanel-inner-warning-border) !important;
+  padding-block-start: var(--space-medium, 12px) !important;
+}
+
+#trustpanel-insecure-section .trustpanel-header {
+  padding-inline-start: calc(var(--icon-size, 16px) + var(--space-small, 8px)) !important;
+}
+
+/* Relay reusable masks & Smart Window switcher Proton layout (browser-shared.css) */
+.reusable-relay-masks {
+  gap: 0 !important;
+}
+
+.reusable-relay-masks > button {
+  padding: revert !important;
+  margin: revert !important;
+  min-height: revert !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+  border: none !important;
+  background-color: transparent !important;
+}
+
+.reusable-relay-masks > button:hover {
+  background-color: var(--button-background-color-ghost-hover) !important;
+  border-color: transparent !important;
+}
+
+#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+  padding: var(--toolbarbutton-padding-inner) !important;
+}
+
+#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack::before {
+  display: none !important;
+}
+
+@media not (forced-colors) {
+  #ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+    box-shadow: 0 0 16px 4px var(--box-shadow-color-darker-layer-1) inset !important;
+  }
+
+  :root[ai-window] #ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+    box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset !important;
+  }
+
+  #ai-window-switch-classic,
+  #ai-window-switch-ai {
+    --button-background-color-ghost-hover: var(--button-background-color-menu-hover) !important;
+    --button-background-color-ghost-active: var(--button-background-color-menu-active) !important;
+  }
+}
+
+#ai-window-switch-classic,
+#ai-window-switch-ai {
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+}
+
+#ai-window-switch-classic .toolbarbutton-icon,
+#ai-window-switch-ai .toolbarbutton-icon {
+  width: var(--icon-size-medium, 20px) !important;
+  height: var(--icon-size-medium, 20px) !important;
+}
+
+#ai-window-switch-ai > .toolbarbutton-icon {
+  padding: var(--space-xxsmall, 2px) !important;
+}
+
+#ai-window-switch-classic .toolbarbutton-text,
+#ai-window-switch-ai .toolbarbutton-text {
+  padding-inline-start: 0 !important;
+}
+
+#ai-window-switch-classic .ai-window-switch-description,
+#ai-window-switch-ai .ai-window-switch-description {
+  display: none !important;
 }
 
 /* App menu items border radius */
@@ -2008,4 +2380,29 @@ findbar .findbar-closebutton {
 
 tab-split-view-wrapper {
   border-radius: var(--tab-border-radius, 8px) !important;
+}
+
+/* Selection action panel & split-view splitter / notification bar Proton restoration (content-area.css) */
+#selection-shortcut-action-panel moz-button {
+  --button-border-radius: 7px !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-splitter {
+  background-color: revert !important;
+  border-width: revert !important;
+  border-style: revert !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  min-width: revert !important;
+  min-height: revert !important;
+  width: revert !important;
+  margin-inline: 0 !important;
+  transition: none !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message {
+  margin: var(--info-bar-margin, 4px) !important;
+  border-block-start: revert !important;
+  border-block-end: revert !important;
+  --info-bar-background-color: revert !important;
 }

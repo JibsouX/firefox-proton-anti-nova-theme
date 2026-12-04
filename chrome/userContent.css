@@ -99,6 +99,11 @@
     --input-icon-size: var(--icon-size-xsmall, 12px) !important;
     --input-search-icon-size: var(--icon-size-xsmall, 12px) !important;
     --card-gap: var(--card-padding) !important;
+    --button-border-width-split: 1px !important;
+    --button-gap-split: var(--space-xxsmall, 2px) !important;
+    --button-padding-inline-small: var(--space-large, 1rem) !important;
+    --link-border-radius-focus: var(--border-radius-small, 4px) !important;
+    --info-bar-margin: 4px !important;
   }
 
   /* Color Tokens & Backgrounds (excludes forced-colors / native system theme) */
@@ -269,6 +274,7 @@
       --message-bar-background-color-critical: var(--background-color-critical) !important;
       --message-bar-background-color-success: var(--background-color-success) !important;
       --message-bar-background-color-warning: var(--background-color-warning) !important;
+      --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
     }
 
     moz-message-bar:is(:not([type]), [type="info"]),
@@ -356,6 +362,8 @@
     --message-bar-icon-container-border: none !important;
     --message-bar-icon-container-border-color: transparent !important;
     --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+    --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
     --message-bar-icon-container-height: min-content !important;
     --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
     --message-bar-icon-container-margin-block-start-offset: 2px !important;
@@ -379,6 +387,8 @@
   /* Restore Proton moz-select, moz-badge & moz-input-color sizing (always active) */
   moz-select {
     --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+    --select-font-size-small: var(--select-font-size) !important;
+    --select-min-height-small: var(--select-min-height) !important;
     --select-padding-block: var(--space-small) !important;
     --select-space-inline: var(--space-large) !important;
     --select-space-inline-small: var(--space-large) !important;
@@ -713,6 +723,15 @@
   .modalOverlay .modal {
     border-radius: 8px !important;
   }
+
+  /* Restore neutral text & Proton accent button on New Tab Lists widget */
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    .lists {
+      --lists-text-color: color-mix(in srgb, var(--text-color) 70%, transparent) !important;
+      --lists-button-background: var(--color-accent-primary) !important;
+      --widget-celebration-orbit-color: color-mix(in srgb, var(--color-accent-primary) 70%, transparent) !important;
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -729,6 +748,17 @@
     moz-card.category {
       background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
       border: 1px solid var(--card-border-color) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. ABOUT:DOWNLOADS (Standalone Downloads View)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:downloads") {
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    .downloadProgress {
+      background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
     }
   }
 }
