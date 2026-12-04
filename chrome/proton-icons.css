@@ -2573,4 +2573,9 @@ treechildren::-moz-tree-image(title, query, folder) {
       background-image: url("icons/close.svg") !important;
     }
   }
+
+  /* Tab groups list in AppMenu / All Tabs panel: restore Proton chiclet instead of Nova tab-group-label-22.svg */
+  img.tab-group-row-icon {
+    content: url("icons/tab-group-chicklet.svg") !important;
+  }
 }

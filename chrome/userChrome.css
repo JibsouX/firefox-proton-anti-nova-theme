@@ -162,6 +162,10 @@ panel[type="arrow"] {
   moz-badge,
   moz-card,
   moz-message-bar,
+  moz-toggle,
+  moz-select,
+  moz-promo,
+  moz-input-color,
   panel-item,
   panel-list
 ) {
@@ -182,6 +186,20 @@ moz-badge {
   --badge-border-radius: var(--border-radius-small, 4px) !important;
   --badge-padding-block: 0 !important;
   --badge-padding-inline: var(--space-xsmall, 4px) !important;
+}
+
+moz-select {
+  --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+  --select-font-size: var(--button-font-size) !important;
+  --select-font-size-small: var(--select-font-size) !important;
+  --select-min-height-small: var(--select-min-height) !important;
+  --select-padding-block: var(--space-small) !important;
+  --select-space-inline: var(--space-large) !important;
+  --select-space-inline-small: var(--space-large) !important;
+}
+
+moz-input-color {
+  --input-color-space-padding-inline: var(--space-medium) !important;
 }
 
 panel-list {
@@ -429,7 +447,8 @@ moz-message-bar {
     --toolbarbutton-icon-fill: light-dark(#5b5b66, #fbfbfe) !important;
     --toolbarbutton-icon-fill-hover: light-dark(#15141a, #ffffff) !important;
     --toolbarbutton-icon-fill-active: light-dark(#15141a, #ffffff) !important;
-    --toolbarbutton-icon-fill-attention: light-dark(#4886e6, #00cadb) !important;
+    --toolbarbutton-icon-fill-attention: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
+    --toolbarbutton-icon-fill-attention-text: light-dark(#f0f0f4, #1c1b22) !important;
 
     /* Toolbar Bottom Separator (suppresses Nova purple border, native Proton neutral) */
     --chrome-content-separator-color: light-dark(rgba(21, 20, 26, 0.1), rgba(251, 251, 254, 0.1)) !important;
@@ -641,6 +660,18 @@ moz-message-bar {
     --panel-list-box-shadow: var(--popup-box-shadow) !important;
   }
 
+  :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) moz-input-color {
+    --input-color-background-color: var(--button-background-color-ghost) !important;
+    --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
+    --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) moz-select {
+    --select-border-color: var(--button-border-color, transparent) !important;
+    --select-border-color-hover: var(--button-border-color-hover, transparent) !important;
+    --select-border-color-disabled: var(--button-border-color-disabled, transparent) !important;
+  }
+
   /* Nova promos in menus (Help: moz-promo, History/Bookmarks: sync-promo -> Shadow DOM moz-promo) */
   :root:is([theme-in-app], :not([lwtheme])):not([lwt-sidebar], [style*="--sidebar-background-color"]) :is(moz-promo, sync-promo) {
     --promo-background-color: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
@@ -655,6 +686,19 @@ moz-message-bar {
     --color-violet-desaturated-70: rgb(43, 42, 51) !important;
     --color-violet-80: rgb(21, 20, 26) !important;
     --color-violet-0: rgb(251, 251, 254) !important;
+  }
+
+  /* AMO Lightweight Themes: restore Proton blue/cyan links & focus outline (browser-colors.css) */
+  :root[lwtheme]:not([theme-in-app]) {
+    --link-color: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
+    --link-color-hover: light-dark(oklch(48% 0.2 260), oklch(83% 0.11 205)) !important;
+    --link-color-active: light-dark(oklch(41% 0.17 260), oklch(90% 0.07 205)) !important;
+  }
+
+  @media not (prefers-contrast) {
+    :root[lwtheme]:not([theme-in-app]) {
+      --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+    }
   }
 }
 
@@ -1507,6 +1551,10 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   transition: background-color 150ms ease !important;
 }
 
+#translations-button[translationsactive="true"] {
+  width: auto !important;
+}
+
 .urlbar-page-action + .urlbar-page-action,
 .urlbar-page-action + #star-button-box {
   margin-inline-start: 1px !important;
@@ -1606,6 +1654,31 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
 
 .urlbarView-row:not([selected]) .urlbarView-action {
   color: var(--urlbarview-text-color-action) !important;
+}
+
+/* Restore Proton unmasked favicons & 12px bookmark/pinned type badges (view-nova.css -> view-proton.css) */
+.urlbarView-row > .urlbarView-row-inner > .urlbarView-favicon {
+  mask-image: none !important;
+}
+
+.urlbarView-row > .urlbarView-row-inner > .urlbarView-type-icon {
+  width: var(--icon-size-xsmall, 12px) !important;
+  height: var(--icon-size-xsmall, 12px) !important;
+  margin-top: var(--urlbarview-favicon-size, 16px) !important;
+  margin-inline-start: calc(var(--urlbarview-icon-margin-start) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
+  background-size: contain !important;
+  stroke: var(--toolbar-field-background-color-focus) !important;
+  background-image: none !important;
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-type-icon {
+  background-image: url("chrome://browser/skin/bookmark-12.svg") !important;
+  fill: var(--toolbarbutton-icon-fill-attention) !important;
+}
+
+.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-type-icon {
+  background-image: url("chrome://browser/skin/pin-12.svg") !important;
+  fill: light-dark(rgb(91, 91, 102), rgb(251, 251, 254)) !important;
 }
 
 /* Tab group chiclets in urlbar suggestions: Proton palette instead of Nova */
