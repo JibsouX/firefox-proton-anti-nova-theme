@@ -348,9 +348,12 @@
     content: url("icons/fence.svg") !important;
   }
 
-  img[src="chrome://browser/skin/fingerprint.svg"],
-  img[src="resource://usercontext-content/fingerprint.svg"] {
+  img[src="chrome://browser/skin/fingerprint.svg"] {
     content: url("icons/fingerprint.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/fingerprint.svg"] {
+    content: url("icons/usercontext-fingerprint.svg") !important;
   }
 
   img[src="chrome://browser/skin/firefox-view.svg"] {
@@ -833,7 +836,10 @@
     content: url("icons/tracking-protection-disabled.svg") !important;
   }
 
-  img[src="chrome://browser/skin/controlcenter/tracking-protection.svg"],
+  img[src="chrome://browser/skin/controlcenter/tracking-protection.svg"] {
+    content: url("icons/controlcenter-tracking-protection.svg") !important;
+  }
+
   img[src="chrome://browser/skin/tracking-protection.svg"] {
     content: url("icons/tracking-protection.svg") !important;
   }
@@ -1033,6 +1039,10 @@
   .shortcut-remove-button {
     background-image: url("icons/delete.svg") !important;
   }
+
+  .addon-badge-private-browsing-allowed {
+    background-image: url("icons/indicator-private-browsing.svg") !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1180,6 +1190,59 @@
 
   #password-rules-wrapper .warning {
     list-style-image: url("icons/warning.svg") !important;
+  }
+
+  /* Container editor dialog icons (mirrors proton-icons.css Section 12, preserving native color swatches) */
+  .identity-icon-fence.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/fence.svg") !important;
+  }
+
+  .identity-icon-fingerprint.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/usercontext-fingerprint.svg") !important;
+  }
+
+  .identity-icon-briefcase.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/briefcase.svg") !important;
+  }
+
+  .identity-icon-dollar.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/dollar.svg") !important;
+  }
+
+  .identity-icon-cart.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/cart.svg") !important;
+  }
+
+  .identity-icon-circle.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/circle.svg") !important;
+  }
+
+  .identity-icon-vacation.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/vacation.svg") !important;
+  }
+
+  .identity-icon-gift.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/gift.svg") !important;
+  }
+
+  .identity-icon-food.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/food.svg") !important;
+  }
+
+  .identity-icon-fruit.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/fruit.svg") !important;
+  }
+
+  .identity-icon-pet.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/pet.svg") !important;
+  }
+
+  .identity-icon-tree.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/tree.svg") !important;
+  }
+
+  .identity-icon-chill.userContext-icon:not(.color-swatches *) {
+    background-image: url("icons/chill.svg") !important;
   }
 }
 
@@ -1602,9 +1665,12 @@
     background-image: url("icons/arrow-left.svg") !important;
   }
 
-  .lists .completed-task-wrapper[open] summary .completed-title::after,
   .lists .completed-task-wrapper[open] .completed-title::after {
     background-image: url("icons/arrow-down.svg") !important;
+  }
+
+  .split-button-container .submenu-button {
+    background-image: url("icons/arrow-down-tiny.svg") !important;
   }
 
   .weather-widget .forecast-footer .full-forecast {

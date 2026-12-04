@@ -210,6 +210,8 @@ moz-message-bar {
   --message-bar-icon-container-border: none !important;
   --message-bar-icon-container-border-color: transparent !important;
   --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
   --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
   --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
   --message-bar-icon-container-height: min-content !important;
@@ -345,13 +347,29 @@ moz-message-bar {
     --link-color-hover: var(--color-accent-primary-hover) !important;
     --link-color-active: var(--color-accent-primary-active) !important;
 
-    /* Global Neutral Typography (Proton neutral dark/light - NOT Nova violet-desaturated) */
+    /* Global Neutral Typography, Grays & Interactive Borders (Proton - NOT Nova violet-desaturated) */
+    --color-gray-0: #fbfbfe !important;
+    --color-gray-20: #f0f0f4 !important;
+    --color-gray-50: #bfbfc9 !important;
+    --color-gray-60: #8f8f9d !important;
+    --color-gray-70: #5b5b66 !important;
+    --color-gray-80: #23222b !important;
+    --color-gray-90: #1c1b22 !important;
+    --color-gray-100: #15141a !important;
     --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --text-color-deemphasized: light-dark(#5b5b66, #bfbfc9) !important;
+    --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
+    --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+    --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+    --border-color-interactive-hover: var(--border-color-interactive) !important;
+    --border-color-interactive-active: var(--border-color-interactive) !important;
+    --border-color-interactive-disabled: var(--border-color-interactive) !important;
 
+    --card-gap: var(--card-padding) !important;
     --card-header-background-color: transparent !important;
     --card-header-background-color-hover: var(--button-background-color-hover) !important;
     --card-header-background-color-active: var(--button-background-color-active) !important;
+    --card-header-border-color: transparent !important;
     --trustpanel-highlight-bg: light-dark(rgba(0, 97, 224, 0.08), rgba(0, 202, 219, 0.12)) !important;
 
     /* Canvas, Box & Sidebar Backdrops:
@@ -437,6 +455,9 @@ moz-message-bar {
     --button-background-color-active: light-dark(rgb(207, 207, 216), rgba(207, 207, 216, 0.4)) !important;
     --button-border-color: transparent !important;
     --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+    --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
+    --input-background-color-disabled: var(--button-background-color-disabled) !important;
 
     /* Toolbar & Ghost Buttons Hovers (Neutral in both light & dark) */
     --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
@@ -447,6 +468,9 @@ moz-message-bar {
     --button-background-color-ghost-active: color-mix(in srgb, currentColor 18%, transparent) !important;
     --button-background-color-ghost-disabled: transparent !important;
     --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+    --button-text-color-ghost-hover: currentColor !important;
+    --button-text-color-ghost-active: currentColor !important;
+    --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
 
     /* Menus & Subviews (.subviewbutton & panelUI items neutral hover) */
     --button-background-color-menu-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
@@ -516,7 +540,6 @@ moz-message-bar {
     --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), rgba(255, 255, 255, 0.1)) !important;
 
     /* Menu Promos & Banners (Suppresses Nova vibrant purple banners) */
-    --panel-banner-item-background-color: light-dark(rgba(0, 97, 224, 0.08), rgba(0, 202, 219, 0.12)) !important;
     --panel-banner-item-icon-color: var(--color-accent-primary) !important;
     --panel-item-badge-background-color: var(--color-accent-primary) !important;
     --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
@@ -700,6 +723,14 @@ moz-message-bar {
 
   :root#main-window:is([theme-in-app], :not([lwtheme])) #tabbrowser-tabpanels .browserContainer {
     background: var(--tabpanel-background-color, light-dark(#ffffff, #2b2a33)) padding-box !important;
+  }
+}
+
+/* Restore Proton private browsing backdrop gradient after Section 2b so it is never overwritten */
+@media not (forced-colors) {
+  :root[privatebrowsingmode="temporary"],
+  :root#main-window[privatebrowsingmode="temporary"]:is([theme-in-app], :not([lwtheme])) {
+    --tabpanel-background-color: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
   }
 }
 
@@ -1257,8 +1288,7 @@ toolbarbutton.tab-group-icon > .toolbarbutton-icon {
   border-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
 }
 
-menuitem.tab-group-icon > .menu-icon,
-menuitem.tab-group-icon .menu-iconic-icon {
+menuitem.tab-group-icon > .menu-icon {
   content: "" !important;
   display: inline-block !important;
   width: 16px !important;
@@ -1271,8 +1301,7 @@ menuitem.tab-group-icon .menu-iconic-icon {
   border: 1px solid light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
 }
 
-menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon,
-menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
+menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   background-color: transparent !important;
   border-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
 }
@@ -1288,9 +1317,26 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   fill: transparent !important;
 }
 
-/* 7. Container tab indicators (menus & panels): pure Proton icon without Nova pastel background */
+/* 7. Container tab indicators (menus, panels & editor): pure Proton colors & icons */
+@media not (forced-colors) {
+  :is(
+    .identity-color-blue,
+    .identity-color-cyan,
+    .identity-color-green,
+    .identity-color-yellow,
+    .identity-color-orange,
+    .identity-color-red,
+    .identity-color-pink,
+    .identity-color-purple,
+    .identity-color-violet,
+    .identity-color-gray
+  ) {
+    --identity-color: var(--identity-icon-color) !important;
+  }
+}
+
 .all-tabs-item > toolbarbutton.all-tabs-container-indicator {
-  padding-inline-end: revert !important;
+  padding-inline-end: var(--panel-menuitem-padding-inline, 8px) !important;
 }
 
 .all-tabs-item > toolbarbutton.all-tabs-container-indicator::before {
@@ -1649,9 +1695,15 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   margin-block-end: var(--space-small, 8px) !important;
 }
 
-#appMenu-mainView > .panel-subview-body > :is(#appMenu-update-banner, #appMenu-menu-message, #appMenu-addon-banners > .addon-banner-item) {
+#appMenu-mainView > .panel-subview-body > :is(#appMenu-update-banner, #appMenu-menu-message),
+#appMenu-mainView > .panel-subview-body > #appMenu-addon-banners > .addon-banner-item {
   margin: var(--panel-menuitem-margin, 0 8px) !important;
   margin-block-end: var(--space-small, 8px) !important;
+}
+
+#appMenu-menu-message menu-message {
+  margin: var(--space-xsmall, 4px) var(--panel-menuitem-margin-inline, 4px) !important;
+  width: auto !important;
 }
 
 #appMenu-popup .panel-banner-item > .toolbarbutton-icon {
@@ -1718,7 +1770,7 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
 }
 
 .downloadsPanel-blockedSubview-image {
-  display: revert !important;
+  display: inline-flex !important;
 }
 
 .downloadsPanel-blockedSubview-title-box {
@@ -1739,11 +1791,11 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
 
 #downloadsPanel-blockedSubview-buttons {
   margin-block-start: var(--space-xlarge, 16px) !important;
-  justify-content: revert !important;
+  justify-content: flex-end !important;
 }
 
 #downloadsPanel-blockedSubview-buttons .footer-button {
-  padding: revert !important;
+  padding: var(--space-small, 8px) var(--space-large, 16px) !important;
 }
 
 /* Trust Panel: restore legacy Proton banner/illustration layout instead of Nova card */
@@ -1769,8 +1821,13 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
   gap: 0 !important;
 }
 
-.trustpanel-card-content > :is(label, description, .trustpanel-header) {
-  margin: revert !important;
+.trustpanel-card-content > :is(label, description) {
+  margin: 0 !important;
+}
+
+.trustpanel-card-content > .trustpanel-header {
+  margin-block: 0 var(--space-medium, 12px) !important;
+  margin-inline: 0 !important;
 }
 
 .trustpanel-card-divided {
@@ -1803,7 +1860,7 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
 }
 
 #trustpanel-blocker-section:not([hidden]) {
-  display: revert !important;
+  display: flex !important;
 }
 
 #trustpanel-blocker-section {
@@ -1826,9 +1883,9 @@ menuitem.tab-group-icon.tab-group-icon-closed .menu-iconic-icon {
 }
 
 .reusable-relay-masks > button {
-  padding: revert !important;
-  margin: revert !important;
-  min-height: revert !important;
+  padding: var(--space-xsmall, 4px) !important;
+  margin: var(--space-xsmall, 4px) !important;
+  min-height: auto !important;
   border-radius: var(--border-radius-medium, 8px) !important;
   border: none !important;
   background-color: transparent !important;
@@ -1984,9 +2041,95 @@ menupopup menu {
   }
 }
 
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root {
+    --sidebar-launcher-button-padding-inline: var(--space-medium, 12px) !important;
+  }
+}
+
 #sidebar-splitter,
 #sidebar-launcher-splitter {
   border-radius: 0 !important;
+}
+
+/* Browser chrome Shadow DOM elements (menu-message, breach-alert-panel, sidebar-main) */
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  menu-message {
+    --proton-menu-message: true;
+  }
+
+  @container style(--proton-menu-message: true) {
+    #container {
+      border-radius: var(--border-radius-small, 4px) !important;
+      border: none !important;
+      padding-block: var(--panel-menuitem-padding-block, 4px) !important;
+      padding-inline: var(--panel-menuitem-padding-inline, 8px) !important;
+      padding-block-end: var(--container-padding-block-end, var(--panel-menuitem-padding-block, 4px)) !important;
+      margin-block-start: var(--space-small, 8px) !important;
+    }
+
+    #secondary,
+    #close-button {
+      color: inherit !important;
+    }
+  }
+
+  breach-alert-panel {
+    --proton-breach-alert: true;
+    --card-background-color: var(--background-color-warning) !important;
+    --card-border: none !important;
+  }
+
+  @container style(--proton-breach-alert: true) {
+    .container {
+      --card-background-color: var(--background-color-warning) !important;
+      --card-border: none !important;
+    }
+
+    .card {
+      gap: var(--space-small, 8px) !important;
+    }
+
+    .main {
+      align-items: center !important;
+    }
+
+    .fox-icon-legacy {
+      display: block !important;
+    }
+
+    .shield-icon {
+      display: none !important;
+    }
+
+    .action-buttons {
+      align-self: auto !important;
+    }
+  }
+
+  sidebar-main {
+    --proton-sidebar-main: true;
+  }
+
+  @container style(--proton-sidebar-main: true) {
+    #sidebar-tools-and-extensions-splitter {
+      min-height: 2px !important;
+    }
+
+    .tools-and-extensions[orientation="horizontal"] {
+      gap: var(--space-xxsmall, 2px) !important;
+    }
+
+    @media not -moz-pref("sidebar.verticalTabs") {
+      .actions-list > moz-button:not(.tools-overflow):first-of-type {
+        --button-outer-padding-block-start: var(--space-small, 8px) !important;
+      }
+
+      .actions-list > moz-button:not(.tools-overflow):last-of-type {
+        --button-outer-padding-block-end: var(--space-small, 8px) !important;
+      }
+    }
+  }
 }
 
 /* Open Tabs hover preview popup: inherit 8px row radius instead of Nova 9999px pill */
@@ -2036,6 +2179,48 @@ sidebar-opentabs-preview {
     /* Proton sidebar card geometry */
     --card-border-radius: var(--border-radius-medium, 8px) !important;
     --card-box-shadow: none !important;
+
+    /* Neutralize Nova gradient tab outline tokens in sidebar documents */
+    --tab-border-color-accent: none !important;
+    --tab-border-color-selected-leading: transparent !important;
+    --tab-border-color-selected-trailing: transparent !important;
+    --tab-border-color-selected: transparent !important;
+  }
+
+  @media not (forced-colors) {
+    :is(
+      .identity-color-blue,
+      .identity-color-cyan,
+      .identity-color-green,
+      .identity-color-yellow,
+      .identity-color-orange,
+      .identity-color-red,
+      .identity-color-pink,
+      .identity-color-purple,
+      .identity-color-violet,
+      .identity-color-gray
+    ) {
+      --identity-color: var(--identity-icon-color) !important;
+    }
+  }
+
+  /* Neutralize Nova gradient outline/border on active tab rows & pinned tabs in sidebar-opentabs / sidebar-history */
+  sidebar-tab-row[current] {
+    outline: none !important;
+    border: none !important;
+    background: var(--tab-background-color-selected) !important;
+  }
+
+  .pinned-tabs moz-button.selected {
+    --proton-sidebar-pinned-selected: true;
+  }
+
+  @container style(--proton-sidebar-pinned-selected: true) {
+    .button-background[part="button"] {
+      outline: none !important;
+      border: none !important;
+      background: var(--tab-background-color-selected) !important;
+    }
   }
 
   /* Override --border-radius-circle locally on list panel hosts so nested Shadow DOM rows
@@ -2234,10 +2419,30 @@ findbar .findbar-closebutton {
 }
 
 /* --------------------------------------------------------------------------
-   10. PICTURE-IN-PICTURE (PIP)
+   10. PICTURE-IN-PICTURE (PIP) & DOCKED DEVTOOLS
    -------------------------------------------------------------------------- */
 .pip-wrapper button {
   border-radius: var(--border-radius-small, 4px) !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] .playback-rate-preset {
+  border-radius: var(--border-radius-small, 4px) !important;
+  min-width: auto !important;
+  min-height: auto !important;
+  padding: var(--space-small, 8px) !important;
+}
+
+@media not (forced-colors) {
+  :root[windowtype="Toolkit:PictureInPicture"] .slider::-moz-range-track {
+    background-color: var(--color-gray-70, #5b5b66) !important;
+  }
+}
+
+.devtools-toolbox-iframe {
+  outline: 0.5px solid var(--sidebar-border-color) !important;
+  border-block-start: none !important;
+  border-left: none !important;
+  border-right: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2388,21 +2593,43 @@ tab-split-view-wrapper {
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-splitter {
-  background-color: revert !important;
-  border-width: revert !important;
-  border-style: revert !important;
-  border-color: transparent !important;
   border-radius: 0 !important;
-  min-width: revert !important;
-  min-height: revert !important;
-  width: revert !important;
   margin-inline: 0 !important;
   transition: none !important;
+  border-color: transparent !important;
+}
+
+@media (-moz-platform: macos) {
+  #tabbrowser-tabpanels[splitview] .split-view-splitter {
+    background-color: transparent !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    min-width: 9px !important;
+    min-height: 9px !important;
+    width: auto !important;
+  }
+}
+
+@media (-moz-platform: windows) or (-moz-platform: linux) {
+  #tabbrowser-tabpanels[splitview] .split-view-splitter {
+    background-color: ThreeDFace !important;
+    border-width: 0 1px !important;
+    border-style: solid !important;
+    border-inline-start-color: ThreeDHighlight !important;
+    border-inline-end-color: ThreeDShadow !important;
+    min-width: 6px !important;
+    min-height: auto !important;
+    width: auto !important;
+  }
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message {
-  margin: var(--info-bar-margin, 4px) !important;
-  border-block-start: revert !important;
-  border-block-end: revert !important;
-  --info-bar-background-color: revert !important;
+  margin: 0 var(--info-bar-margin, 4px) var(--info-bar-margin, 4px) !important;
+  border-block-start: var(--border-width, 1px) solid var(--message-bar-border-color) !important;
+  border-block-end: var(--border-width, 1px) solid var(--message-bar-border-color) !important;
+  --info-bar-background-color: light-dark(var(--color-white, #ffffff), rgb(66, 65, 77)) !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message:first-of-type {
+  margin-block-start: var(--info-bar-margin, 4px) !important;
 }

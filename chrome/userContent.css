@@ -362,6 +362,8 @@
     --message-bar-icon-container-border: none !important;
     --message-bar-icon-container-border-color: transparent !important;
     --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+    --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
     --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
     --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
     --message-bar-icon-container-height: min-content !important;
@@ -387,6 +389,7 @@
   /* Restore Proton moz-select, moz-badge & moz-input-color sizing (always active) */
   moz-select {
     --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+    --select-font-size: var(--button-font-size) !important;
     --select-font-size-small: var(--select-font-size) !important;
     --select-min-height-small: var(--select-min-height) !important;
     --select-padding-block: var(--space-small) !important;
@@ -572,7 +575,7 @@
     margin-bottom: 0 !important;
   }
 
-  /* Hide promo cards that only apply in Nova */
+  /* Hide Nova promo cards */
   addons-promo,
   .addons-promo-container {
     display: none !important;
@@ -619,6 +622,29 @@
       border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1)) !important;
     }
   }
+
+  /* Restore Proton container identity palette, list icon fill & color swatches in settings */
+  @media not (forced-colors) {
+    :is(
+      .identity-color-blue,
+      .identity-color-cyan,
+      .identity-color-green,
+      .identity-color-yellow,
+      .identity-color-orange,
+      .identity-color-red,
+      .identity-color-pink,
+      .identity-color-purple,
+      .identity-color-violet,
+      .identity-color-gray
+    ) {
+      --identity-color: var(--identity-icon-color) !important;
+    }
+  }
+
+  .containers-identity-item {
+    --box-icon-start-fill: var(--identity-icon-color) !important;
+    --box-icon-padding: 0 !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -658,13 +684,82 @@
     border-radius: 8px !important;
   }
 
-  @media not (forced-colors) {
+  /* Hide Nova fox-tail decoration and Nova onboarding copy/promo */
+  html.private body::before,
+  .nova-tagline,
+  .nova-subheader,
+  .nova-promo-wrapper {
+    display: none !important;
+  }
+
+  /* Restore Proton private logo + Firefox wordmark */
+  .logo-and-wordmark {
+    margin-block: 0 50px !important;
+  }
+
+  .logo {
+    background: image-set(
+      url("chrome://branding/content/about-logo-private.png"),
+      url("chrome://branding/content/about-logo-private@2x.png") 2x
+    ) no-repeat center center !important;
+    background-size: var(--size-image-xxlarge, 96px) !important;
+    height: var(--size-image-xxlarge, 96px) !important;
+    width: var(--size-image-xxlarge, 96px) !important;
+  }
+
+  .logo-and-wordmark .wordmark {
+    display: inline-block !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
     :root,
-    html.private,
-    body {
+    html.private {
       color-scheme: dark !important;
-      background: #2b2a33 !important;
+      --background-color-canvas: #25003e !important;
+      --link-color: #ffffff !important;
+      --link-color-hover: #ffffff !important;
+      --link-color-active: #ffffff !important;
+      background-color: #25003e !important;
+      background-image: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
+    }
+
+    html.private body {
+      background: transparent !important;
+      background-color: transparent !important;
       background-image: none !important;
+    }
+
+    content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: #321c64 !important;
+      --content-search-handoff-ui-border-width: 3px !important;
+      --content-search-handoff-ui-unfocused-border-color: rgb(149, 43, 185) !important;
+      --content-search-handoff-ui-fakefocus-border-color: #0060df !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-inner: #0060df !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-outer: rgba(0, 96, 223, 0.3) !important;
+    }
+
+    html.private .info-border {
+      border-radius: var(--border-radius-medium, 8px) !important;
+      margin-block: 64px 0 !important;
+      padding: 17px !important;
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
+      background: rgba(149, 43, 185, 0.5) !important;
+    }
+
+    html.private .info {
+      background-color: #321c64 !important;
+      background-image: none !important;
+      border: 1px solid transparent !important;
+      border-radius: var(--border-radius-small, 4px) !important;
+      padding: 20px 20px 25px !important;
+      text-align: start !important;
+      color: inherit !important;
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
+    }
+
+    #private-browsing-myths:link,
+    #private-browsing-myths:visited {
+      color: inherit !important;
     }
   }
 }
@@ -724,12 +819,16 @@
     border-radius: 8px !important;
   }
 
-  /* Restore neutral text & Proton accent button on New Tab Lists widget */
+  /* Restore neutral text, shadow & Proton accent button on New Tab widgets */
   @media not ((forced-colors) or (-moz-native-theme)) {
     .lists {
       --lists-text-color: color-mix(in srgb, var(--text-color) 70%, transparent) !important;
       --lists-button-background: var(--color-accent-primary) !important;
       --widget-celebration-orbit-color: color-mix(in srgb, var(--color-accent-primary) 70%, transparent) !important;
+    }
+
+    .customize-menu.nova-enabled {
+      box-shadow: 0 2px 14px var(--newtab-inner-box-shadow-color, rgba(0, 0, 0, 0.1)) !important;
     }
   }
 }

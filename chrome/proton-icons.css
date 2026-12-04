@@ -311,6 +311,40 @@
   list-style-image: url("icons/sidebar-expanded-right.svg") !important;
 }
 
+@media -moz-pref("sidebar.revamp") {
+  @media -moz-pref("sidebar.verticalTabs") {
+    #sidebar-button:hover,
+    #sidebar-button:hover .toolbarbutton-icon,
+    #sidebar-button:hover > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+      list-style-image: url("icons/sidebar-expanded.svg") !important;
+    }
+
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend],
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]),
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+      list-style-image: url("icons/sidebar-expanded-right.svg") !important;
+    }
+  }
+
+  #sidebar-button[expanded]:hover,
+  #sidebar-button[expanded]:hover .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    list-style-image: url("icons/sidebar-collapsed.svg") !important;
+  }
+
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend],
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]),
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    list-style-image: url("icons/sidebar-collapsed-right.svg") !important;
+  }
+}
+
 #sidebar-reverse-button,
 #sidebar-reverse-button .toolbarbutton-icon {
   list-style-image: url("icons/sidebar-expanded.svg") !important;
@@ -336,9 +370,9 @@
    3. Tabs & Tab Strip
    -------------------------------------------------------------------------- */
 #tabs-newtab-button,
-#new-tab-button,
+#TabsToolbar #new-tab-button,
 #tabs-newtab-button .toolbarbutton-icon,
-#new-tab-button .toolbarbutton-icon,
+#TabsToolbar #new-tab-button .toolbarbutton-icon,
 #vertical-tabs-newtab-button,
 #vertical-tabs-newtab-button .toolbarbutton-icon {
   list-style-image: url("icons/plus.svg") !important;
@@ -519,6 +553,18 @@
   list-style-image: url("icons/settings.svg") !important;
 }
 
+.searchbar-search-icon {
+  list-style-image: url("icons/search-glass.svg") !important;
+}
+
+.searchbar-search-button:hover:not([addengines="true"]) > .searchbar-search-icon-overlay {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+#PopupAutoComplete .ac-site-icon[src="chrome://browser/content/asrouter/assets/glyph-mail-mask-16.svg"] {
+  list-style-image: url("icons/glyph-mail-mask-16.svg") !important;
+}
+
 /* urlbar.css uses content for .searchmode-switcher-dropmarker */
 .searchmode-switcher-dropmarker {
   content: url("icons/arrow-down-12.svg") !important;
@@ -638,10 +684,6 @@
 /* --------------------------------------------------------------------------
    6. Menus, Popups & Context Menus
    -------------------------------------------------------------------------- */
-menupopup menuitem[checked="true"]:not([type="radio"]) > .menu-iconic-left > .menu-iconic-icon {
-  list-style-image: url("icons/check.svg") !important;
-}
-
 toolbarbutton.subviewbutton[checked]:not([checked="false"], [image], [type="radio"]) {
   list-style-image: url("icons/check.svg") !important;
 }
@@ -1363,7 +1405,7 @@ treechildren::-moz-tree-image(title, query, folder) {
 /* --------------------------------------------------------------------------
    12. Containers (Direct Consumers, Avoiding Custom Property URL Resolution)
    -------------------------------------------------------------------------- */
-.identity-icon-fence:is(.userContext-icon, #userContext-indicator),
+.identity-icon-fence:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-fence > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-fence > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-fence::before {
@@ -1374,18 +1416,18 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/fence.svg") !important;
 }
 
-.identity-icon-fingerprint:is(.userContext-icon, #userContext-indicator),
+.identity-icon-fingerprint:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-fingerprint > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-fingerprint > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-fingerprint::before {
-  background-image: url("icons/fingerprint.svg") !important;
+  background-image: url("icons/usercontext-fingerprint.svg") !important;
 }
 
 .menuitem-iconic[data-usercontextid].identity-icon-fingerprint > .menu-icon {
-  content: url("icons/fingerprint.svg") !important;
+  content: url("icons/usercontext-fingerprint.svg") !important;
 }
 
-.identity-icon-briefcase:is(.userContext-icon, #userContext-indicator),
+.identity-icon-briefcase:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-briefcase > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-briefcase > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-briefcase::before {
@@ -1396,7 +1438,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/briefcase.svg") !important;
 }
 
-.identity-icon-dollar:is(.userContext-icon, #userContext-indicator),
+.identity-icon-dollar:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-dollar > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-dollar > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-dollar::before {
@@ -1407,7 +1449,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/dollar.svg") !important;
 }
 
-.identity-icon-cart:is(.userContext-icon, #userContext-indicator),
+.identity-icon-cart:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-cart > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-cart > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-cart::before {
@@ -1418,7 +1460,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/cart.svg") !important;
 }
 
-.identity-icon-circle:is(.userContext-icon, #userContext-indicator),
+.identity-icon-circle:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-circle > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-circle > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-circle::before {
@@ -1429,7 +1471,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/circle.svg") !important;
 }
 
-.identity-icon-vacation:is(.userContext-icon, #userContext-indicator),
+.identity-icon-vacation:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-vacation > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-vacation > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-vacation::before {
@@ -1440,7 +1482,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/vacation.svg") !important;
 }
 
-.identity-icon-gift:is(.userContext-icon, #userContext-indicator),
+.identity-icon-gift:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-gift > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-gift > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-gift::before {
@@ -1451,7 +1493,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/gift.svg") !important;
 }
 
-.identity-icon-food:is(.userContext-icon, #userContext-indicator),
+.identity-icon-food:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-food > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-food > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-food::before {
@@ -1462,7 +1504,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/food.svg") !important;
 }
 
-.identity-icon-fruit:is(.userContext-icon, #userContext-indicator),
+.identity-icon-fruit:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-fruit > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-fruit > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-fruit::before {
@@ -1473,7 +1515,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/fruit.svg") !important;
 }
 
-.identity-icon-pet:is(.userContext-icon, #userContext-indicator),
+.identity-icon-pet:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-pet > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-pet > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-pet::before {
@@ -1484,7 +1526,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/pet.svg") !important;
 }
 
-.identity-icon-tree:is(.userContext-icon, #userContext-indicator),
+.identity-icon-tree:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-tree > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-tree > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-tree::before {
@@ -1495,7 +1537,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   content: url("icons/tree.svg") !important;
 }
 
-.identity-icon-chill:is(.userContext-icon, #userContext-indicator),
+.identity-icon-chill:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
 .tab-preview-container-indicator.identity-icon-chill > .tab-preview-container-icon,
 .subviewbutton[usercontextid].identity-icon-chill > .toolbarbutton-icon,
 .all-tabs-container-indicator.identity-icon-chill::before {
@@ -1616,6 +1658,10 @@ treechildren::-moz-tree-image(title, query, folder) {
 
   img[src="chrome://browser/skin/notification-icons/autoplay-media.svg"] {
     content: url("icons/autoplay-media.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fxa/avatar.svg"] {
+    content: url("icons/avatar.svg") !important;
   }
 
   img[src="chrome://browser/skin/fxa/avatar-empty.svg"] {
@@ -1775,9 +1821,12 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/fence.svg") !important;
   }
 
-  img[src="chrome://browser/skin/fingerprint.svg"],
-  img[src="resource://usercontext-content/fingerprint.svg"] {
+  img[src="chrome://browser/skin/fingerprint.svg"] {
     content: url("icons/fingerprint.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/fingerprint.svg"] {
+    content: url("icons/usercontext-fingerprint.svg") !important;
   }
 
   img[src="chrome://browser/skin/firefox-view.svg"] {
@@ -2512,5 +2561,16 @@ treechildren::-moz-tree-image(title, query, folder) {
 
   .submenu-icon:dir(rtl) {
     background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  /* moz-message-bar.css close button inside browser.xhtml (Shadow DOM ::part workaround) */
+  moz-button.close {
+    --proton-msgbar-close: true;
+  }
+
+  @container style(--proton-msgbar-close: true) {
+    .button-background[part="button"] {
+      background-image: url("icons/close.svg") !important;
+    }
   }
 }
