@@ -443,7 +443,7 @@ moz-message-bar {
     --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
     --toolbar-field-background-color-focus: light-dark(#ffffff, rgb(66, 65, 77)) !important;
     --toolbar-field-border-color: transparent !important;
-    --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
+    --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
     --toolbar-field-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --toolbar-field-text-color-focus: light-dark(#000000, #ffffff) !important;
     --lwt-toolbar-field-highlight: Highlight !important;
@@ -607,11 +607,11 @@ moz-message-bar {
     --swgt-note-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
   }
 
-  /* macOS native Proton soft-blue focus ring on the address bar */
-  @media (-moz-platform: macos) {
+  /* Native Proton high-contrast override for address bar focus border (tokens-shared.css:651) */
+  @media (prefers-contrast) {
     :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
     :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
-      --toolbar-field-border-color-focus: light-dark(#80b1f7, #00ddff) !important;
+      --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
     }
   }
 
