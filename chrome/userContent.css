@@ -682,6 +682,27 @@
 @-moz-document url-prefix("about:privatebrowsing") {
   .search-inner-wrapper {
     border-radius: 8px !important;
+    animation: none !important;
+  }
+
+  #private-window-basics {
+    animation: none !important;
+  }
+
+  html.private .container {
+    display: block !important;
+    flex: initial !important;
+    align-items: initial !important;
+    width: auto !important;
+  }
+
+  #private-browsing-myths {
+    display: inline !important;
+    margin-block-start: 0 !important;
+  }
+
+  content-search-handoff-ui {
+    --content-search-handoff-ui-border-radius: 8px !important;
   }
 
   /* Hide Nova fox-tail decoration and Nova onboarding copy/promo */
@@ -731,6 +752,7 @@
 
     content-search-handoff-ui {
       --content-search-handoff-ui-background-color: #321c64 !important;
+      --content-search-handoff-ui-fill: rgb(251, 251, 254) !important;
       --content-search-handoff-ui-border-width: 3px !important;
       --content-search-handoff-ui-unfocused-border-color: rgb(149, 43, 185) !important;
       --content-search-handoff-ui-fakefocus-border-color: #0060df !important;
@@ -758,7 +780,9 @@
     }
 
     #private-browsing-myths:link,
-    #private-browsing-myths:visited {
+    #private-browsing-myths:visited,
+    #private-browsing-myths:link:hover,
+    #private-browsing-myths:link:active {
       color: inherit !important;
     }
   }
