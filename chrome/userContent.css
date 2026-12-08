@@ -13,6 +13,7 @@
 @-moz-document
   url-prefix("about:about"),
   url-prefix("about:addons"),
+  url-prefix("about:asrouter"),
   url-prefix("about:blocked"),
   url-prefix("about:buildconfig"),
   url-prefix("about:cache"),
@@ -77,6 +78,7 @@
   url-prefix("chrome://browser/content/backup/"),
   url-prefix("chrome://browser/content/policies/"),
   url-prefix("chrome://browser/content/aboutlogins/"),
+  url-prefix("chrome://browser/content/asrouter/"),
   url-prefix("chrome://browser/content/genai/") {
 
   /* Universal Proton Geometry & Border Radii (active for all themes, including Linux native & forced-colors) */
@@ -141,16 +143,9 @@
       /* Proton Canvas, Box, and Border Tokens:
          - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
          - Boxes & cards: #ffffff Light / #23222b Dark (preserves field/card contrast on #1c1b22) */
-      --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
-      --background-color-box: light-dark(#ffffff, #23222b) !important;
-      --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
       --in-content-page-background: light-dark(#ffffff, #1c1b22) !important;
       --in-content-box-background: light-dark(#ffffff, #23222b) !important;
       --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
-      --border-color: light-dark(#bfbfc9, #5b5b66) !important;
-      --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
-      --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
-      --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
       --border-color-interactive-hover: var(--border-color-interactive) !important;
       --border-color-interactive-active: var(--border-color-interactive) !important;
       --border-color-interactive-disabled: var(--border-color-interactive) !important;
@@ -184,14 +179,11 @@
       --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
       --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
       --button-border-color-primary: transparent !important;
-      --button-border-color: transparent !important;
       --link-color: var(--color-accent-primary) !important;
       --link-color-hover: var(--color-accent-primary-hover) !important;
       --link-color-active: var(--color-accent-primary-active) !important;
 
       /* Neutral text & buttons (in-content Proton tokens-brand.css & tokens-shared.css values) */
-      --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
-      --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
       --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
       --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
       --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
@@ -211,10 +203,6 @@
       --button-background-color-ghost-active: var(--button-background-color-active) !important;
       --button-background-color-ghost-disabled: transparent !important;
       --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
-      --button-text-color-ghost: currentColor !important;
-      --button-text-color-ghost-hover: currentColor !important;
-      --button-text-color-ghost-active: currentColor !important;
-      --button-text-color-ghost-disabled: currentColor !important;
       --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
 
       /* Toggles */
@@ -230,15 +218,6 @@
       --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
 
       /* Proton Icons, Status & Information Tokens (Neutralizes Nova Violet & Status Colors) */
-      --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
-      --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
-      --icon-color-information: light-dark(#0061e0, #00cadb) !important;
-      --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
-      --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
-      --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
-      --background-color-information: light-dark(#edf5ff, #1c2438) !important;
-      --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
-      --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
       --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
       --icon-color-accent-primary-desaturated: light-dark(#0061e0, #00cadb) !important;
 
@@ -252,10 +231,37 @@
       --card-header-background-color: transparent !important;
       --card-header-background-color-hover: var(--button-background-color-hover) !important;
       --card-header-background-color-active: var(--button-background-color-active) !important;
-      --card-header-border-color: transparent !important;
       --card-header-text-color: var(--button-text-color) !important;
-      --card-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
       --card-border: 1px solid var(--card-border-color) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --background-color-box: light-dark(#ffffff, #23222b) !important;
+        --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+        --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+        --button-border-color: transparent !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --button-text-color-ghost: currentColor !important;
+        --button-text-color-ghost-hover: currentColor !important;
+        --button-text-color-ghost-active: currentColor !important;
+        --button-text-color-ghost-disabled: currentColor !important;
+        --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+        --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+        --icon-color-information: light-dark(#0061e0, #00cadb) !important;
+        --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+        --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+        --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+        --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+        --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+        --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+        --card-header-border-color: transparent !important;
+        --card-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      }
     }
 
     /* Preserve custom AMO theme ntp_background when [lwt-newtab] is set by contentTheme.js */
@@ -483,12 +489,32 @@
   .category {
     border-radius: var(--button-border-radius, 8px) !important;
   }
+
+  /* Proton container identity palette (usercontext.css): Nova swaps
+     --identity-icon-color for --identity-color in settings, Firefox View, ... */
+  @media not (forced-colors) {
+    :is(
+      .identity-color-blue,
+      .identity-color-cyan,
+      .identity-color-green,
+      .identity-color-yellow,
+      .identity-color-orange,
+      .identity-color-red,
+      .identity-color-pink,
+      .identity-color-purple,
+      .identity-color-violet,
+      .identity-color-gray
+    ) {
+      --identity-color: var(--identity-icon-color) !important;
+    }
+  }
 }
 
 /* Force plain Proton canvas on internal pages (#1c1b22 dark; excludes about:newtab / about:home for wallpapers and about:firefoxview / about:privatebrowsing which keep #2b2a33) */
 @-moz-document
   url-prefix("about:about"),
   url-prefix("about:addons"),
+  url-prefix("about:asrouter"),
   url-prefix("about:blocked"),
   url-prefix("about:buildconfig"),
   url-prefix("about:cache"),
@@ -547,7 +573,8 @@
   url-prefix("chrome://browser/content/profiles/"),
   url-prefix("chrome://browser/content/backup/"),
   url-prefix("chrome://browser/content/policies/"),
-  url-prefix("chrome://browser/content/aboutlogins/") {
+  url-prefix("chrome://browser/content/aboutlogins/"),
+  url-prefix("chrome://browser/content/asrouter/") {
 
   @media not ((forced-colors) or (-moz-native-theme)) {
     html:not([dialogroot], [subdialog]),
@@ -571,15 +598,24 @@
   }
 
   addon-card[expanded] .addon-card-message,
-  addon-card[expanded] .update-postponed-bar {
+  addon-card[expanded] .update-postponed-bar,
+  .update-postponed-bar:has(+ .addon-card-message:not([hidden])) {
     border-radius: 0 !important;
     margin-bottom: 0 !important;
   }
 
-  /* Hide Nova promo cards */
+  /* Hide Nova promo cards (#empty-addons-promo is an addons-promo too) */
   addons-promo,
   .addons-promo-container {
     display: none !important;
+  }
+
+  /* Proton footers & empty-list message hidden by Nova (aboutaddons.css),
+     honoring [hidden], .hide-amo-link and a non-empty list */
+  :is([is="recommended-footer"], [is="recommended-extensions-footer"], [is="recommended-themes-footer"]) > .amo-link-container:not([hidden], .hide-amo-link .amo-link-container),
+  [is="recommended-themes-footer"] > .theme-recommendation:not([hidden]),
+  #empty-addons-message:not([hidden], section:not(:empty) ~ #empty-addons-message) {
+    display: block !important;
   }
 
   .discopane-notice,
@@ -624,22 +660,14 @@
     }
   }
 
-  /* Restore Proton container identity palette, list icon fill & color swatches in settings */
-  @media not (forced-colors) {
-    :is(
-      .identity-color-blue,
-      .identity-color-cyan,
-      .identity-color-green,
-      .identity-color-yellow,
-      .identity-color-orange,
-      .identity-color-red,
-      .identity-color-pink,
-      .identity-color-purple,
-      .identity-color-violet,
-      .identity-color-gray
-    ) {
-      --identity-color: var(--identity-icon-color) !important;
-    }
+  /* Container editor dialogs (container-editor.css): Proton circle icons, not Nova dots */
+  .container-editor .color-swatches .userContext-icon {
+    background-image: var(--identity-icon) !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    margin: 0 !important;
   }
 
   .containers-identity-item {
@@ -667,12 +695,29 @@
       background: light-dark(#ffffff, #2b2a33) !important;
       background-image: none !important;
     }
+  }
 
-    /* Utility button hover states */
-    button.utility-button {
-      --button-background-color-hover: var(--fxview-element-background-hover) !important;
-      --button-background-color-active: var(--fxview-element-background-active) !important;
-      --button-text-color-hover: var(--fxview-text-color-hover) !important;
+  /* Button hover states match the page (firefoxview.css, Proton on :root;
+     --fxview-* already carry the HCM values) */
+  :root {
+    --button-background-color-hover: var(--fxview-element-background-hover) !important;
+    --button-background-color-active: var(--fxview-element-background-active) !important;
+    --button-text-color-hover: var(--fxview-text-color-hover) !important;
+  }
+
+  /* Recently closed empty state alignment (Shadow DOM parts) */
+  fxview-empty-state.recentlyclosed {
+    --proton-fxview-recentlyclosed: true;
+  }
+
+  @container style(--proton-fxview-recentlyclosed: true) {
+    .image-container[part="image-container"] {
+      margin-inline-start: 50px !important;
+      min-width: 150px !important;
+    }
+
+    .main[part="main"] {
+      padding-inline-start: 50px !important;
     }
   }
 }

@@ -1,7 +1,9 @@
 /* ==========================================================================
-   FIREFOX PROTON THEME (Overrides NOVA UI when browser.nova.enabled is true)
+   FIREFOX PROTON THEME (Overrides the Nova UI with native Proton values)
+   Not gated on the temporary rollout pref browser.nova.enabled: rules mirror
+   Proton, so they stay valid once Nova becomes mandatory.
    Target: Firefox Profile chrome/userChrome.css
-   Full Support: Light Theme & Dark Theme (macOS & All Platforms)
+   Full Support: Light, Dark, System, HCM & prefers-contrast (macOS, Windows, Linux)
    ========================================================================== */
 
 /* 1. IMPORT PROTON ICONS */
@@ -20,14 +22,14 @@
 
 @media not ((forced-colors) or (-moz-native-theme)) {
   :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView),
+  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
     color-scheme: dark !important;
   }
 
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
     color-scheme: light !important;
   }
 }
@@ -41,11 +43,12 @@
 #TabsToolbar,
 #PersonalToolbar,
 toolbar,
-menupopup:not(#ContentSelectDropdownPopup),
-panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel),
+menupopup:not(:where(#ContentSelectDropdownPopup)),
+panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel, #link-preview-panel)),
 .urlbarView,
 #urlbar,
-.urlbar {
+.urlbar,
+#searchbar {
   /* Border Radii (Proton conservative radii, not Nova 24px pills) */
   --border-radius-xsmall: 2px !important;
   --border-radius-small: 4px !important;
@@ -136,9 +139,25 @@ panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightCon
   --urlbarview-separator-margin-inline: 0.4em !important;
 }
 
-/* Panel / popover corners: Proton 8px instead of Nova 24px pills */
-panel[type="arrow"] {
+/* Panel / popover corners: Proton 8px instead of Nova 24px pills
+   (#link-preview-panel computes its own radius inline, LinkPreview.sys.mjs) */
+panel[type="arrow"]:not(:where(.tooltip-xul-wrapper, #link-preview-panel)) {
   --panel-border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+/* Native menu corners (popup.css / menu.css, unchanged by Nova): 6px, 12px on
+   macOS Tahoe, 0 under Windows 11 Mica (the backdrop draws the corners).
+   .toolbar-menupopup inherits its parent panel radius (panelUI-shared.css). */
+menupopup:not(:where([type="arrow"], #ContentSelectDropdownPopup, .toolbar-menupopup, .toolbar-menupopup menupopup)) {
+  --panel-border-radius: 6px !important;
+
+  @media (-moz-platform: macos) and (-moz-mac-tahoe-theme) {
+    --panel-border-radius: 12px !important;
+  }
+
+  @media (-moz-windows-mica-popups) {
+    --panel-border-radius: 0px !important;
+  }
 }
 
 #customizationui-widget-panel,
@@ -350,11 +369,12 @@ moz-message-bar {
     #TabsToolbar,
     #PersonalToolbar,
     toolbar,
-    menupopup:not(#ContentSelectDropdownPopup),
-    panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel),
+    menupopup:not(:where(#ContentSelectDropdownPopup)),
+    panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)),
     .urlbarView,
     #urlbar,
-    .urlbar
+    .urlbar,
+    #searchbar
   ) {
     /* Proton Accent Colors (Blue #0061e0 in Light, Cyan #00cadb/#00ddff in Dark - NOT Nova violet) */
     --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
@@ -374,11 +394,7 @@ moz-message-bar {
     --color-gray-80: #23222b !important;
     --color-gray-90: #1c1b22 !important;
     --color-gray-100: #15141a !important;
-    --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
-    --text-color-deemphasized: light-dark(#5b5b66, #bfbfc9) !important;
     --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
-    --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
-    --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
     --border-color-interactive-hover: var(--border-color-interactive) !important;
     --border-color-interactive-active: var(--border-color-interactive) !important;
     --border-color-interactive-disabled: var(--border-color-interactive) !important;
@@ -387,7 +403,6 @@ moz-message-bar {
     --card-header-background-color: transparent !important;
     --card-header-background-color-hover: var(--button-background-color-hover) !important;
     --card-header-background-color-active: var(--button-background-color-active) !important;
-    --card-header-border-color: transparent !important;
     --trustpanel-highlight-bg: light-dark(rgba(0, 97, 224, 0.08), rgba(0, 202, 219, 0.12)) !important;
 
     /* Canvas, Box & Sidebar Backdrops:
@@ -395,13 +410,10 @@ moz-message-bar {
        - Box/Cards: PURE WHITE (#ffffff) Light / Proton #23222b Dark
        - Tabpanel: PURE WHITE (#ffffff) Light / Proton #2b2a33 Dark
        - Chrome Inputs: PURE WHITE (#ffffff) Light / Proton #42414d Dark */
-    --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
-    --background-color-box: light-dark(#ffffff, #23222b) !important;
     --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
     --input-background-color: light-dark(#ffffff, #42414d) !important;
     --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
     --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
-    --sidebar-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
 
     /* Focus Outline (Proton Blue #0061e0 in Light, Cyan #00ddff in Dark - NOT Nova Purple) */
     --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
@@ -440,11 +452,7 @@ moz-message-bar {
     /* Address Bar Field Background:
        - Unfocused: Soft gray capsule rgba(0, 0, 0, 0.05) in Light, native dark capsule rgba(0, 0, 0, 0.3) in Dark
        - Focused: PURE WHITE (#ffffff) with Proton Blue outline in Light, #42414d in Dark */
-    --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
     --toolbar-field-background-color-focus: light-dark(#ffffff, rgb(66, 65, 77)) !important;
-    --toolbar-field-border-color: transparent !important;
-    --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
-    --toolbar-field-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --toolbar-field-text-color-focus: light-dark(#000000, #ffffff) !important;
     --lwt-toolbar-field-highlight: Highlight !important;
     --lwt-toolbar-field-highlight-text: HighlightText !important;
@@ -480,7 +488,6 @@ moz-message-bar {
     --button-background-color: light-dark(rgba(207, 207, 216, 0.33), rgba(0, 0, 0, 0.33)) !important;
     --button-background-color-hover: light-dark(rgba(207, 207, 216, 0.66), rgba(207, 207, 216, 0.2)) !important;
     --button-background-color-active: light-dark(rgb(207, 207, 216), rgba(207, 207, 216, 0.4)) !important;
-    --button-border-color: transparent !important;
     --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
     --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
@@ -495,14 +502,11 @@ moz-message-bar {
     --button-background-color-ghost-active: color-mix(in srgb, currentColor 18%, transparent) !important;
     --button-background-color-ghost-disabled: transparent !important;
     --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
-    --button-text-color-ghost-hover: currentColor !important;
-    --button-text-color-ghost-active: currentColor !important;
     --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
 
     /* Menus & Subviews (.subviewbutton & panelUI items neutral hover) */
     --button-background-color-menu-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
     --button-background-color-menu-active: color-mix(in srgb, currentColor 18%, transparent) !important;
-    --button-text-color-menu: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --button-text-color-menu-hover: currentColor !important;
 
     /* Base Proton Palette Tokens (replaces Nova dark hex tokens with native Proton OKLCH design system) */
@@ -579,17 +583,6 @@ moz-message-bar {
     --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
 
     /* Information Banners, Status, Error & Destructive Tokens (Authentic Proton Palette) */
-    --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
-    --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
-    --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
-    --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
-    --icon-color-information: var(--color-accent-primary) !important;
-    --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
-    --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
-    --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
-    --background-color-information: light-dark(#edf5ff, #1c2438) !important;
-    --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
-    --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
     --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
     --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
     --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
@@ -605,6 +598,37 @@ moz-message-bar {
     --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
     --swgt-note-background: light-dark(#edf5ff, rgba(0, 202, 219, 0.12)) !important;
     --swgt-note-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+
+    /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+    @media not (prefers-contrast) {
+      --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --text-color-deemphasized: light-dark(#5b5b66, #bfbfc9) !important;
+      --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+      --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+      --card-header-border-color: transparent !important;
+      --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+      --background-color-box: light-dark(#ffffff, #23222b) !important;
+      --sidebar-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
+      --toolbar-field-border-color: transparent !important;
+      --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
+      --toolbar-field-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-border-color: transparent !important;
+      --button-text-color-ghost-hover: currentColor !important;
+      --button-text-color-ghost-active: currentColor !important;
+      --button-text-color-menu: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+      --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+      --icon-color-information: var(--color-accent-primary) !important;
+      --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+      --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+      --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+      --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+      --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+      --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+    }
   }
 
   /* Native Proton high-contrast override for address bar focus border (tokens-shared.css:651) */
@@ -688,12 +712,16 @@ moz-message-bar {
     --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
     --promo-border-radius: var(--border-radius-medium, 8px) !important;
     --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
-    --background-color-box-info: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
     /* Inherited tokens that pierce the Shadow DOM of <sync-promo> -> <moz-promo type="vibrant"> */
     --color-violet-desaturated-10: rgb(240, 240, 244) !important;
     --color-violet-desaturated-70: rgb(43, 42, 51) !important;
     --color-violet-80: rgb(21, 20, 26) !important;
     --color-violet-0: rgb(251, 251, 254) !important;
+
+    /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+    @media not (prefers-contrast) {
+      --background-color-box-info: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
+    }
   }
 
   /* AMO Lightweight Themes: restore Proton blue/cyan links & focus outline (browser-colors.css) */
@@ -730,12 +758,6 @@ moz-message-bar {
     #tabbrowser-tabpanels .browserContainer
   ) {
     background-image: none !important;
-  }
-
-  /* Neutralizes macOS native Cocoa vibrancy / translucency from Firefox Nova */
-  :root#main-window:is([theme-in-app], :not([lwtheme])) #navigator-toolbox::after {
-    display: none !important;
-    appearance: none !important;
   }
 
   :root#main-window:is([theme-in-app], :not([lwtheme])),
@@ -778,8 +800,17 @@ moz-message-bar {
   }
 }
 
+/* Windows 11 Mica (menu.css): the backdrop draws the menu border, so undo the
+   Section 2b --panel-border-color. :not(#ContentSelectDropdownPopup) keeps an
+   ID in the selector so it outranks the Section 2b :is(#navigator-toolbox, ...) */
+@media (-moz-windows-mica-popups) and (not ((forced-colors) or (-moz-native-theme))) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup):not(:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup)) {
+    --panel-border-color: transparent !important;
+  }
+}
+
 /* Restore Proton private browsing backdrop gradient after Section 2b so it is never overwritten */
-@media not (forced-colors) {
+@media not ((forced-colors) or (prefers-contrast)) {
   :root[privatebrowsingmode="temporary"],
   :root#main-window[privatebrowsingmode="temporary"]:is([theme-in-app], :not([lwtheme])) {
     --tabpanel-background-color: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
@@ -831,7 +862,7 @@ moz-message-bar {
 }
 
 /* Restore Proton native labeled indicator (purple badge + text) */
-:root[privatebrowsingmode] #TabsToolbar .private-browsing-indicator-with-label {
+:root[privatebrowsingmode="temporary"] #TabsToolbar .private-browsing-indicator-with-label {
   display: flex !important;
   align-items: center !important;
   margin-inline: 8px !important;
@@ -839,12 +870,12 @@ moz-message-bar {
 }
 
 /* When vertical tabs / tabs-hidden is used, show in nav-bar without label */
-:root[privatebrowsingmode] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label {
+:root[privatebrowsingmode="temporary"] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label {
   display: flex !important;
   margin-inline-end: 12px !important;
 }
 
-:root[privatebrowsingmode] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label > .private-browsing-indicator-label {
+:root[privatebrowsingmode="temporary"] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label > .private-browsing-indicator-label {
   display: none !important;
 }
 
@@ -853,8 +884,8 @@ moz-message-bar {
   display: none !important;
 }
 
-/* Ensure it is hidden when not in private browsing */
-:root:not([privatebrowsingmode]) .private-browsing-indicator-with-label {
+/* Ensure it is hidden outside temporary private browsing (permanent PBM included) */
+:root:not([privatebrowsingmode="temporary"]) .private-browsing-indicator-with-label {
   display: none !important;
 }
 
@@ -908,6 +939,9 @@ moz-message-bar {
   :root[theme-in-app] #TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon {
     border: none !important;
     background-image: none !important;
+    /* Nova clips the color layer to border-area; with no border it would vanish */
+    background-clip: padding-box !important;
+    background-origin: padding-box !important;
     background-color: var(--tab-background-color-selected) !important;
   }
 }
@@ -919,9 +953,13 @@ moz-message-bar {
   padding: 6px !important;
   box-sizing: border-box !important;
   border-radius: calc(var(--tab-border-radius, 8px) - 3px) !important;
-  background-color: transparent !important;
-  border: none !important;
-  outline: none !important;
+
+  /* Keep close-icon.css outline/border in HCM and prefers-contrast */
+  @media not ((forced-colors) or (prefers-contrast)) {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+  }
 }
 
 #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tabbrowser-tab .tab-close-button > .toolbarbutton-icon {
@@ -2028,21 +2066,23 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
 
 /* App menu items border radius */
 .panel-subview-body .subviewbutton,
-menupopup:not(#ContentSelectDropdownPopup) menuitem,
-menupopup:not(#ContentSelectDropdownPopup) menu {
+menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem,
+menupopup:not(:where(#ContentSelectDropdownPopup)) menu {
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
 }
 
+/* Pages styling their own <option>s get edge-to-edge items (global-shared.css
+   drops the arrowscrollbox padding): keep them square */
 #ContentSelectDropdownPopup[customoptionstyling="true"] :is(menuitem, menucaption) {
   border-radius: 0 !important;
 }
 
 /* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menuitem:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menu:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menuitem[_moz-menuactive]:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menu[_moz-menuactive]:not([disabled]) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem:hover:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menu:hover:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem[_moz-menuactive]:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menu[_moz-menuactive]:not([disabled]) {
     background-color: light-dark(rgb(240, 240, 244), rgb(56, 54, 65)) !important;
     color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
   }
@@ -2123,6 +2163,11 @@ menupopup:not(#ContentSelectDropdownPopup) menu {
 @media not -moz-pref("sidebar.verticalTabs") {
   :root {
     --sidebar-launcher-button-padding-inline: var(--space-medium, 12px) !important;
+  }
+
+  /* sidebar.css: Proton compact density uses --space-xsmall */
+  :root[uidensity="compact"] {
+    --sidebar-launcher-button-padding-inline: 4px !important;
   }
 }
 
@@ -2237,7 +2282,6 @@ sidebar-opentabs-preview {
 
   /* Universal Proton sidebar geometry (active for all themes including AMO and native Linux) */
   :root,
-  :root.nova-tokens,
   sidebar-history,
   sidebar-bookmarks,
   sidebar-opentabs,
@@ -2285,9 +2329,12 @@ sidebar-opentabs-preview {
 
   /* Neutralize Nova gradient outline/border on active tab rows & pinned tabs in sidebar-opentabs / sidebar-history */
   sidebar-tab-row[current] {
-    outline: none !important;
-    border: none !important;
     background: var(--tab-background-color-selected) !important;
+
+    @media not ((forced-colors) or (prefers-contrast)) {
+      outline: none !important;
+      border: none !important;
+    }
   }
 
   .pinned-tabs moz-button.selected {
@@ -2296,9 +2343,12 @@ sidebar-opentabs-preview {
 
   @container style(--proton-sidebar-pinned-selected: true) {
     .button-background[part="button"] {
-      outline: none !important;
-      border: none !important;
       background: var(--tab-background-color-selected) !important;
+
+      @media not ((forced-colors) or (prefers-contrast)) {
+        outline: none !important;
+        border: none !important;
+      }
     }
   }
 
@@ -2332,7 +2382,6 @@ sidebar-opentabs-preview {
   /* Guard sidebar palette against forced-colors, -moz-native-theme, and AMO [lwt-sidebar] themes */
   @media not ((forced-colors) or (-moz-native-theme)) {
     :root,
-    :root.nova-tokens,
     :root:-moz-window-inactive,
     body,
     body:-moz-window-inactive,
@@ -2348,21 +2397,16 @@ sidebar-opentabs-preview {
     }
 
     :root:not([lwt-sidebar]):not([style*="--sidebar-background-color"]),
-    :root.nova-tokens:not([lwt-sidebar]):not([style*="--sidebar-background-color"]),
-    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"],
-    :root.nova-tokens[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
+    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
       --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
     }
 
     :root:not([lwt-sidebar]):not([style*="--sidebar-text-color"]),
-    :root.nova-tokens:not([lwt-sidebar]):not([style*="--sidebar-text-color"]),
-    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"],
-    :root.nova-tokens[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
+    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
       --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
     }
 
-    :root,
-    :root.nova-tokens {
+    :root {
       --sidebar-box-background: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05)) !important;
       --sidebar-box-color: currentColor !important;
       --sidebar-box-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.24)) !important;
@@ -2371,7 +2415,6 @@ sidebar-opentabs-preview {
     }
 
     :root:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])),
-    :root.nova-tokens:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])),
     :root:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])) :is(
       sidebar-history,
       sidebar-bookmarks,
@@ -2708,11 +2751,171 @@ tab-split-view-wrapper {
 
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message {
   margin: 0 var(--info-bar-margin, 4px) var(--info-bar-margin, 4px) !important;
-  border-block-start: var(--border-width, 1px) solid var(--message-bar-border-color) !important;
-  border-block-end: var(--border-width, 1px) solid var(--message-bar-border-color) !important;
-  --info-bar-background-color: light-dark(var(--color-white, #ffffff), rgb(66, 65, 77)) !important;
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message:first-of-type {
   margin-block-start: var(--info-bar-margin, 4px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. PROTON INFOBARS (infobar.css: Nova makes them flat, square, shadowless
+       and hides the gradient accent stripe)
+   -------------------------------------------------------------------------- */
+notification-message.infobar {
+  --proton-infobar: true;
+  --message-bar-border-radius: var(--border-radius-small, 4px) !important;
+  --message-bar-close-margin-block-start: 0px !important;
+  --message-bar-close-margin-inline-end: 0px !important;
+  --message-bar-container-padding-block: var(--space-small, 8px) !important;
+  --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+  --message-bar-content-padding-block: 0 !important;
+  --message-bar-content-padding-inline: 0 !important;
+  --message-bar-icon-container-align-items: center !important;
+  --message-bar-icon-container-border: none !important;
+  --message-bar-icon-container-border-color: transparent !important;
+  --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-height: min-content !important;
+  --message-bar-icon-container-margin-block-start: 0px !important;
+  --message-bar-icon-container-margin-block-start-offset: 2px !important;
+  --message-bar-icon-container-padding: 0px !important;
+  --message-bar-icon-container-padding-block-start: 0px !important;
+  border: var(--message-bar-border-width, 1px) solid var(--message-bar-border-color) !important;
+  border-radius: var(--message-bar-border-radius) !important;
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    --info-bar-background-color: light-dark(var(--color-white, #ffffff), rgb(66, 65, 77)) !important;
+    --info-bar-box-shadow: 0 1px 2px rgba(58, 57, 68, 0.1) !important;
+  }
+}
+
+notification-message.infobar::before {
+  display: block !important;
+}
+
+@container style(--proton-infobar: true) {
+  .icon-container {
+    align-self: auto !important;
+    margin-block-start: calc(var(--message-bar-icon-container-margin-block-start) + var(--message-bar-icon-container-margin-block-start-offset)) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. SYSTEM THEME (-moz-native-theme): browser.css swaps the native header
+       bar color for a 5% tint under Nova; restore browser-colors.css values
+   -------------------------------------------------------------------------- */
+@media (-moz-native-theme) and (not (forced-colors)) {
+  :root#main-window:not([lwtheme]) {
+    --toolbox-background-color: -moz-headerbar !important;
+    --toolbox-background-color-inactive: -moz-headerbarinactive !important;
+    --tabs-navbar-separator-color: ThreeDShadow !important;
+
+    &[customtitlebar] {
+      --toolbox-background-color: ActiveCaption !important;
+      --toolbox-background-color-inactive: InactiveCaption !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. URLBAR RESULTS & LEGACY SEARCH BAR (view-proton.css, dynamic-results.css,
+       urlbar.css)
+   -------------------------------------------------------------------------- */
+/* Without rich suggestions Proton keeps icons flush (view-nova.css always
+   centers them in a 28px box) */
+@media not -moz-pref("browser.urlbar.richSuggestions.featureGate") {
+  :root,
+  .urlbarView-row {
+    --urlbarview-favicon-margin-start: 0px !important;
+    --urlbarview-favicon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline, 4px)) !important;
+  }
+
+  .urlbarView-row {
+    --urlbarview-icon-margin-start: 0px !important;
+    --urlbarview-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline, 4px)) !important;
+  }
+}
+
+.urlbarView-dynamic-calculator-action::before,
+.urlbarView-dynamic-unitConversion-action::before {
+  content: "\2014" !important;
+}
+
+#searchbar {
+  outline: none !important;
+  padding-inline-end: 0 !important;
+  /* Not --urlbar-input-container-border: Section 2a forces it transparent */
+  border: 1px solid var(--toolbar-field-border-color) !important;
+}
+
+#searchbar:focus-within {
+  outline: var(--focus-outline) !important;
+  outline-color: var(--toolbar-field-border-color-focus) !important;
+  border-color: transparent !important;
+}
+
+#TabsToolbar #searchbar:not(:focus-within) {
+  border-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   16. TAB GROUP DRAG FEEDBACK & SIDEBAR SPLITTER (tabs.css, sidebar.css)
+   -------------------------------------------------------------------------- */
+.tab-group-label[dragover-groupTarget] {
+  box-shadow: color-mix(in oklab, var(--tab-group-color) 30%, transparent) 0 0 0 var(--tab-group-label-highlight-thickness, 3px) !important;
+}
+
+@media not (forced-colors) {
+  #tabbrowser-tabs[movingtab-group] .tab-background[dragover-groupTarget] {
+    background-color: light-dark(var(--dragover-tab-group-color-pale), var(--dragover-tab-group-color)) !important;
+    color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+    outline: var(--tab-border) !important;
+    outline-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+  }
+}
+
+/* Proton never overlaps the splitter on Linux (narrow GTK scrollbars) */
+@media (-moz-platform: linux) {
+  #sidebar-launcher-splitter {
+    margin-inline: 0 !important;
+  }
+}
+
+/* Container editor color swatches: Proton circle icons, not Nova dots */
+.container-editor .color-swatches .userContext-icon {
+  background-image: var(--identity-icon) !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. LINUX WITHOUT CSD TRANSPARENCY (popup.css): no alpha channel, so popups
+       must stay square. Kept last to win over every radius set above.
+   -------------------------------------------------------------------------- */
+@media (-moz-platform: linux) and (not (-moz-gtk-csd-transparency-available)) {
+  menupopup,
+  panel:not(:where(.autoscroller)),
+  panel[type="arrow"],
+  #tab-preview-panel,
+  #tab-note-preview-panel,
+  #tabgroup-preview-panel {
+    --panel-border-radius: 0px !important;
+  }
+
+  #customizationui-widget-panel,
+  #identity-popup,
+  #permission-popup,
+  #protections-popup,
+  .webextension-popup-browser,
+  #tab-preview-panel,
+  #tab-note-preview-panel,
+  #tabgroup-preview-panel {
+    border-radius: 0 !important;
+  }
 }

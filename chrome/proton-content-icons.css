@@ -7,6 +7,7 @@
 @-moz-document
   url-prefix("about:about"),
   url-prefix("about:addons"),
+  url-prefix("about:asrouter"),
   url-prefix("about:blocked"),
   url-prefix("about:buildconfig"),
   url-prefix("about:cache"),
@@ -72,6 +73,7 @@
   url-prefix("chrome://browser/content/backup/"),
   url-prefix("chrome://browser/content/policies/"),
   url-prefix("chrome://browser/content/aboutlogins/"),
+  url-prefix("chrome://browser/content/asrouter/"),
   url-prefix("chrome://browser/content/genai/") {
 
   /* ------------------------------------------------------------------------
@@ -1837,5 +1839,36 @@
     .search-handoff-button {
       background-image: url("icons/search-glass.svg") !important;
     }
+  }
+}
+
+/* about:asrouter (ASRouterAdmin.css): Nova glyphs in .icon.icon-* spans */
+@-moz-document url-prefix("about:asrouter"), url-prefix("chrome://browser/content/asrouter/") {
+  .asrouter-admin .icon.icon-info {
+    background-image: url("icons/info.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-warning {
+    background-image: url("icons/warning.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-dismiss {
+    background-image: url("icons/close.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-reset {
+    background-image: url("icons/arrow-counterclockwise-16.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-arrowhead-down {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-arrowhead-forward {
+    background-image: url("icons/arrow-right-12.svg") !important;
+  }
+
+  .asrouter-admin .icon.icon-arrowhead-forward:dir(rtl) {
+    background-image: url("icons/arrow-left-12.svg") !important;
   }
 }
