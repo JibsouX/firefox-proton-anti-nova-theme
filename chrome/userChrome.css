@@ -20,14 +20,14 @@
 
 @media not ((forced-colors) or (-moz-native-theme)) {
   :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup, panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView),
+  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup, panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
     color-scheme: dark !important;
   }
 
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup, panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(#ContentSelectDropdownPopup), panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel), .urlbarView) {
     color-scheme: light !important;
   }
 }
@@ -41,7 +41,7 @@
 #TabsToolbar,
 #PersonalToolbar,
 toolbar,
-menupopup,
+menupopup:not(#ContentSelectDropdownPopup),
 panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel),
 .urlbarView,
 #urlbar,
@@ -350,7 +350,7 @@ moz-message-bar {
     #TabsToolbar,
     #PersonalToolbar,
     toolbar,
-    menupopup,
+    menupopup:not(#ContentSelectDropdownPopup),
     panel:not(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel),
     .urlbarView,
     #urlbar,
@@ -2028,17 +2028,21 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
 
 /* App menu items border radius */
 .panel-subview-body .subviewbutton,
-menupopup menuitem,
-menupopup menu {
+menupopup:not(#ContentSelectDropdownPopup) menuitem,
+menupopup:not(#ContentSelectDropdownPopup) menu {
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+}
+
+#ContentSelectDropdownPopup[customoptionstyling="true"] :is(menuitem, menucaption) {
+  border-radius: 0 !important;
 }
 
 /* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menuitem:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menu:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menuitem[_moz-menuactive]:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menu[_moz-menuactive]:not([disabled]) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menuitem:hover:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menu:hover:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menuitem[_moz-menuactive]:not([disabled]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup) menu[_moz-menuactive]:not([disabled]) {
     background-color: light-dark(rgb(240, 240, 244), rgb(56, 54, 65)) !important;
     color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
   }
