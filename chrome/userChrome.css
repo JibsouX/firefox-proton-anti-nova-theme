@@ -2033,7 +2033,7 @@ menupopup menu {
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
 }
 
-/* Context menus, panel subviews, text selection & native controls (Proton colors guarded for AMO/native/HCM) */
+/* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
 @media not ((forced-colors) or (-moz-native-theme)) {
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menuitem:hover:not([disabled]),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup menu:hover:not([disabled]),
@@ -2050,12 +2050,6 @@ menupopup menu {
 
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:active:not([disabled]) {
     background-color: var(--button-background-color-menu-active) !important;
-  }
-
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) ::selection,
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))::selection {
-    background-color: light-dark(rgba(0, 97, 224, 0.3), rgba(0, 202, 219, 0.35)) !important;
-    color: currentColor !important;
   }
 
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) input[type="checkbox"]:checked,
