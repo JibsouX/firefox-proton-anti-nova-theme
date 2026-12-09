@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 ## What's Covered
 
 ### Design System & Themes
-- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars), while respecting custom AMO themes, Linux GTK/system themes, and High Contrast (`forced-colors` / `prefers-contrast`) modes.
+- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes, Linux GTK/system themes, and High Contrast (`forced-colors` / `prefers-contrast`) modes.
 - **Classic Proton Colors:** Replaces Nova's violet tints and pastel gradients with Proton's neutral surfaces, signature blue/cyan accents, and authentic 50% translucent address bar focus ring across macOS, Windows, and Linux.
 - **Balanced Proportions:** Reverts Nova's heavily rounded pill shapes and oversized popups back to Proton's tighter, more restrained corners, and restores square web viewport corners (plus classic Split View styling).
 - **UI Densities & Platforms:** Designed and tested primarily on macOS, with full cross-platform support for Windows, Linux, and Normal, Compact, and Touch densities.
@@ -46,8 +46,8 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 - Dynamically adapts icon colors to your active theme while preserving colored states (such as bookmarked stars, active downloads, translation indicators, and security icons).
 
 ### Menus, Chrome, Internal Pages & PDF Viewer
-- **Browser Chrome:** Restores the classic Firefox Account banner in the application menu, Proton-styled context menus, Trust Panel, Downloads panel, Findbar, Sidebar cards/splitters, docked DevTools border, Picture-in-Picture controls, and the labeled Private Browsing indicator.
-- **Internal Pages:** Applies Proton styling to built-in pages such as Settings (`about:preferences`), Add-ons (`about:addons`), New Tab / Home (`about:newtab`, `about:home`), Firefox View, Private Browsing (`about:privatebrowsing` with centered layout, classic gradient backdrop, and Proton search glass), Keyboard Shortcuts, and diagnostic pages—while intentionally leaving `about:blank`, Reader Mode, and Developer Tools untouched.
+- **Browser Chrome:** Restores the classic Firefox Account banner in the application menu, native OS context menus alongside Proton-styled panels/popups, floating infobars, Trust Panel, Downloads panel, Findbar, Sidebar cards/splitters, docked DevTools border, Picture-in-Picture controls, and the labeled Private Browsing indicator.
+- **Internal Pages:** Applies Proton styling to built-in pages such as Settings (`about:preferences`), Add-ons (`about:addons`), New Tab / Home (`about:newtab`, `about:home`), Firefox View, Private Browsing (`about:privatebrowsing` with centered layout, classic gradient backdrop, and Proton search glass), Keyboard Shortcuts, and diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.)—while intentionally leaving `about:blank`, Reader Mode, and Developer Tools untouched.
 - **Built-in PDF Viewer (`PDF.js`):** Restores the classic `32px` Proton PDF toolbar, `2px` buttons and zoom dropdown (with native Proton dropdown arrow), doorhanger arrows, responsive toolbar breakpoints, findbar, sidebar/thumbnails, signature cards, dialogs, vertical highlight color picker, comments, and sliders across all PDFs (`https://`, `file://`, `blob:`, `data:`).
 
 ---
@@ -67,12 +67,23 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
    - Find the **Profile Folder** row and click **Open Folder** (or **Show in Finder** on macOS).
 
 3. **Install the theme:**
-   - Download the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases).
-   - Copy the entire `chrome/` folder into your Firefox profile folder.
+   - Go to the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), scroll down to **Assets**, and download **`chrome.zip`** (or download the repository ZIP from the green **`<> Code`** button).
+   - Unzip it and copy the `chrome/` folder into your Firefox profile folder.
    - *(Already have your own `userChrome.css` or `userContent.css`? See the [subfolder `@import` setup](#advanced-using-alongside-existing-custom-css) below instead of overwriting your files.)*
 
 4. **Restart Firefox:**
    - Fully quit and relaunch Firefox for all changes to take effect.
+
+---
+
+### Optional (Windows only): Prevent the brief Nova flash at startup
+
+On Windows, Firefox draws a native placeholder window (**Skeleton UI**) before `userChrome.css` is loaded, which can cause Nova's UI to flash for a split second on startup. (macOS and Linux do not use Skeleton UI.)
+
+To disable it:
+1. Open `about:config` in Firefox.
+2. Search for **`browser.startup.preXulSkeletonUI`** and set it to **`false`**.
+3. Restart Firefox.
 
 ---
 
