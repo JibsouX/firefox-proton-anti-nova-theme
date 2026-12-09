@@ -140,11 +140,15 @@
     content: url("icons/arrows-updown.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/audio-muted.svg"] {
+  img[src="chrome://global/skin/media/audio-muted.svg"],
+
+  img[src="resource://content-accessible/media/audio-muted.svg"] {
     content: url("icons/audio-muted.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/audio.svg"] {
+  img[src="chrome://global/skin/media/audio.svg"],
+
+  img[src="resource://content-accessible/media/audio.svg"] {
     content: url("icons/audio.svg") !important;
   }
 
@@ -546,7 +550,9 @@
     content: url("icons/page-portrait.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/pause-fill.svg"] {
+  img[src="chrome://global/skin/media/pause-fill.svg"],
+
+  img[src="resource://content-accessible/media/pause-fill.svg"] {
     content: url("icons/pause-fill.svg") !important;
   }
 
@@ -582,7 +588,9 @@
     content: url("icons/picture-in-picture-exit-fullscreen-button.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/picture-in-picture-open.svg"] {
+  img[src="chrome://global/skin/media/picture-in-picture-open.svg"],
+
+  img[src="resource://content-accessible/media/picture-in-picture-open.svg"] {
     content: url("icons/picture-in-picture-open.svg") !important;
   }
 
@@ -590,7 +598,9 @@
     content: url("icons/pin.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/play-fill.svg"] {
+  img[src="chrome://global/skin/media/play-fill.svg"],
+
+  img[src="resource://content-accessible/media/play-fill.svg"] {
     content: url("icons/play-fill.svg") !important;
   }
 

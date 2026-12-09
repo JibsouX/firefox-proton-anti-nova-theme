@@ -765,6 +765,19 @@
     margin-block-start: 4px !important;
   }
 
+  /* opentabs-tab-row.css pinned container line (Firefox 162+): undo the Nova
+     centered 16px tab-style line */
+  .fxview-tab-row-pinned-context-line {
+    inset-block-start: 0 !important;
+    inset-inline: calc(var(--border-radius-small, 4px) / 2) !important;
+    width: auto !important;
+    height: 2px !important;
+    margin-inline: 0 !important;
+    border: none !important;
+    border-radius: var(--border-radius-xsmall, 2px) !important;
+    background: var(--identity-icon-color) !important;
+  }
+
   @media not ((forced-colors) or (-moz-native-theme)) {
     .sticky-container,
     #view-content,

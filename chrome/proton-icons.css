@@ -253,10 +253,6 @@
   background-image: url("icons/notification-fill-12.svg") !important;
 }
 
-#mini-window-restore-button {
-  list-style-image: url("icons/open-in-new.svg") !important;
-}
-
 #mini-window-close-button,
 #mini-window-close-button .toolbarbutton-icon,
 #smartwindow-ask-button-inner[aria-expanded="true"],
@@ -433,13 +429,6 @@ menulist:not([native]) {
   list-style-image: url("icons/error.svg") !important;
 }
 
-.select-translations-panel-copy-button {
-  list-style-image: url("icons/edit-copy.svg") !important;
-}
-
-.select-translations-panel-copy-button.copied {
-  list-style-image: url("icons/check.svg") !important;
-}
 
 #alltabs-button,
 #alltabs-button .toolbarbutton-icon {
@@ -1376,14 +1365,6 @@ treechildren::-moz-tree-image(title, query, folder) {
   list-style-image: url("icons/check-filled.svg") !important;
 }
 
-.report-broken-site-view button.arrow-button {
-  background-image: url("icons/arrow-right.svg") !important;
-}
-
-.report-broken-site-view button.arrow-button:dir(rtl) {
-  background-image: url("icons/arrow-left.svg") !important;
-}
-
 #report-broken-site-panel-preview-items details > summary {
   background-image: url("icons/arrow-down.svg") !important;
 }
@@ -1717,11 +1698,15 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/arrows-updown.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/audio-muted.svg"] {
+  img[src="chrome://global/skin/media/audio-muted.svg"],
+
+  img[src="resource://content-accessible/media/audio-muted.svg"] {
     content: url("icons/audio-muted.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/audio.svg"] {
+  img[src="chrome://global/skin/media/audio.svg"],
+
+  img[src="resource://content-accessible/media/audio.svg"] {
     content: url("icons/audio.svg") !important;
   }
 
@@ -2078,7 +2063,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/page-portrait.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/pause-fill.svg"] {
+  img[src="chrome://global/skin/media/pause-fill.svg"],
+
+  img[src="resource://content-accessible/media/pause-fill.svg"] {
     content: url("icons/pause-fill.svg") !important;
   }
 
@@ -2114,7 +2101,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/picture-in-picture-exit-fullscreen-button.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/picture-in-picture-open.svg"] {
+  img[src="chrome://global/skin/media/picture-in-picture-open.svg"],
+
+  img[src="resource://content-accessible/media/picture-in-picture-open.svg"] {
     content: url("icons/picture-in-picture-open.svg") !important;
   }
 
@@ -2122,7 +2111,9 @@ treechildren::-moz-tree-image(title, query, folder) {
     content: url("icons/pin.svg") !important;
   }
 
-  img[src="chrome://global/skin/media/play-fill.svg"] {
+  img[src="chrome://global/skin/media/play-fill.svg"],
+
+  img[src="resource://content-accessible/media/play-fill.svg"] {
     content: url("icons/play-fill.svg") !important;
   }
 
@@ -2650,5 +2641,29 @@ treechildren::-moz-tree-image(title, query, folder) {
   /* Tab groups list in AppMenu / All Tabs panel: restore Proton chiclet instead of Nova tab-group-label-22.svg */
   img.tab-group-row-icon {
     content: url("icons/tab-group-chicklet.svg") !important;
+  }
+
+  /* Translations copy button (moz-button iconsrc edit-copy.svg): keep the
+     .copied check feedback over the img[src] edit-copy rule above */
+  .select-translations-panel-copy-button.copied {
+    --proton-copy-state: copied;
+  }
+
+  @container style(--proton-copy-state: copied) {
+    img[src="chrome://global/skin/icons/edit-copy.svg"] {
+      content: url("icons/check.svg") !important;
+    }
+  }
+
+  /* Report Broken Site arrow buttons (moz-button iconsrc arrow-right.svg):
+     panelUI-shared.css swaps to arrow-left in RTL via --button-icon-content */
+  .report-broken-site-view moz-button.arrow-button:-moz-locale-dir(rtl) {
+    --proton-rbs-arrow: rtl;
+  }
+
+  @container style(--proton-rbs-arrow: rtl) {
+    img[src="chrome://global/skin/icons/arrow-right.svg"] {
+      content: url("icons/arrow-left.svg") !important;
+    }
   }
 }

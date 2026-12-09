@@ -1382,7 +1382,8 @@ tab-group[collapsed] {
   margin-block-start: 0 !important;
 }
 
-.tab-group-editor-swatch {
+/* Firefox 161 markup (<input> + swatch label) */
+.tab-group-editor-panel input + .tab-group-editor-swatch {
   box-sizing: content-box !important;
   width: 16px !important;
   height: 16px !important;
@@ -1400,6 +1401,17 @@ tab-group[collapsed] {
 .tab-group-editor-panel input:focus-visible + .tab-group-editor-swatch {
   outline: 1px solid var(--focus-outline-color) !important;
   outline-offset: 1px !important;
+}
+
+/* Firefox 162+ markup (moz-visual-picker): the picker item draws the ring and
+   rounds the slotted swatch; undo Nova circle ring and 20px swatch */
+.tab-group-editor-swatches moz-visual-picker-item {
+  --visual-picker-item-border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+.tab-group-editor-swatches moz-visual-picker-item > .tab-group-editor-swatch {
+  inline-size: 16px !important;
+  block-size: 16px !important;
 }
 
 /* 6. Tab group chiclets in menus & tab-groups-list: colored Proton 16px rounded square */
@@ -2752,7 +2764,13 @@ findbar .findbar-closebutton {
   outline-width: var(--focus-outline-width, 2px) !important;
 }
 
-#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer split-view-footer {
+/* Firefox 162+: the selection ring moved to ::after and Nova pulls it over the
+   (removed) container border */
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected::after {
+  outline-offset: 0 !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer :is(split-view-footer, address-footer) {
   inset-block-end: 0 !important;
   inset-inline-end: 0 !important;
 }
