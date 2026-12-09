@@ -128,21 +128,11 @@ html[mozdisallowselectionprint]:has(> head > link[href="resource://pdf.js/web/vi
   /* ----------------------------------------------------------------------
      2. ROOT PDF.JS PROTON VARIABLES & DENSITY MODES
      ---------------------------------------------------------------------- */
-  --button-disabled-opacity: 0.4 !important;
-  --hover-filter: brightness(0.9) !important;
-  --button-signature-active-bg: light-dark(#cfcfd8, #5b5b66) !important;
-  --button-signature-hover-bg: light-dark(#e0e0e6, #52525e) !important;
-
   --toolbar-height: 32px !important;
   --toolbar-horizontal-padding: 1px !important;
   --toolbar-vertical-padding: 2px !important;
   --toolbar-icon-opacity: 0.7 !important;
   --doorhanger-icon-opacity: 0.9 !important;
-
-  @media (prefers-color-scheme: dark) {
-    --button-disabled-opacity: 0.6 !important;
-    --hover-filter: brightness(1.4) !important;
-  }
 
   /* Proton declares these unconditionally and viewer.css HCM block does not
      redefine them: they must stay valid in forced-colors too. */
@@ -161,6 +151,14 @@ html[mozdisallowselectionprint]:has(> head > link[href="resource://pdf.js/web/vi
 
   /* Redefined by viewer.css HCM block (or HCM-specific in base Proton). */
   @media not (forced-colors: active) {
+    --button-disabled-opacity: 0.4 !important;
+    --hover-filter: brightness(0.9) !important;
+    --button-signature-active-bg: light-dark(#cfcfd8, #5b5b66) !important;
+    --button-signature-hover-bg: light-dark(#e0e0e6, #52525e) !important;
+    @media (prefers-color-scheme: dark) {
+      --button-disabled-opacity: 0.6 !important;
+      --hover-filter: brightness(1.4) !important;
+    }
     --button-secondary-hover-border-color: var(--button-secondary-hover-bg-color) !important;
     --button-secondary-active-border-color: var(--button-secondary-bg-color) !important;
     --main-color: light-dark(rgb(12 12 13), rgb(249 249 250)) !important;

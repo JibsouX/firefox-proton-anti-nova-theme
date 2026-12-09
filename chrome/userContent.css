@@ -85,6 +85,106 @@
   :root,
   :root.nova-tokens,
   html.private {
+    /* Proton color ramp (tokens-shared.css tokens-foundation), theme-independent */
+    --color-blue-0: oklch(97% 0.05 260) !important;
+    --color-blue-10: oklch(90% 0.13 260) !important;
+    --color-blue-20: oklch(83% 0.17 260) !important;
+    --color-blue-30: oklch(76% 0.2 260) !important;
+    --color-blue-40: oklch(69% 0.22 260) !important;
+    --color-blue-50: oklch(62% 0.24 260) !important;
+    --color-blue-60: oklch(55% 0.24 260) !important;
+    --color-blue-70: oklch(48% 0.2 260) !important;
+    --color-blue-80: oklch(41% 0.17 260) !important;
+    --color-blue-90: oklch(34% 0.14 260) !important;
+    --color-cyan-0: oklch(97% 0.05 205) !important;
+    --color-cyan-10: oklch(90% 0.07 205) !important;
+    --color-cyan-20: oklch(83% 0.11 205) !important;
+    --color-cyan-30: oklch(76% 0.14 205) !important;
+    --color-cyan-40: oklch(69% 0.19 205) !important;
+    --color-cyan-50: oklch(62% 0.21 205) !important;
+    --color-cyan-60: oklch(55% 0.21 205) !important;
+    --color-cyan-70: oklch(48% 0.2 205) !important;
+    --color-cyan-80: oklch(41% 0.17 205) !important;
+    --color-cyan-90: oklch(34% 0.14 205) !important;
+    --color-gray-0: #fbfbfe !important;
+    --color-gray-20: #f0f0f4 !important;
+    --color-gray-30: #bac2ca !important;
+    --color-gray-50: #bfbfc9 !important;
+    --color-gray-60: #8f8f9d !important;
+    --color-gray-70: #5b5b66 !important;
+    --color-gray-80: #23222b !important;
+    --color-gray-90: #1c1b22 !important;
+    --color-green-0: oklch(97% 0.05 145) !important;
+    --color-green-10: oklch(90% 0.1 145) !important;
+    --color-green-20: oklch(83% 0.14 145) !important;
+    --color-green-30: oklch(76% 0.17 145) !important;
+    --color-green-40: oklch(69% 0.19 145) !important;
+    --color-green-50: oklch(62% 0.21 145) !important;
+    --color-green-60: oklch(55% 0.21 145) !important;
+    --color-green-70: oklch(48% 0.2 145) !important;
+    --color-green-80: oklch(41% 0.17 145) !important;
+    --color-green-90: oklch(34% 0.14 145) !important;
+    --color-orange-0: oklch(97% 0.05 50) !important;
+    --color-orange-10: oklch(90% 0.1 50) !important;
+    --color-orange-20: oklch(86% 0.14 50) !important;
+    --color-orange-30: oklch(79% 0.17 50) !important;
+    --color-orange-40: oklch(72% 0.19 50) !important;
+    --color-orange-50: oklch(65% 0.21 50) !important;
+    --color-orange-60: oklch(58% 0.21 50) !important;
+    --color-orange-70: oklch(48% 0.2 50) !important;
+    --color-orange-80: oklch(41% 0.17 50) !important;
+    --color-orange-90: oklch(34% 0.14 50) !important;
+    --color-pink-0: oklch(97% 0.05 360) !important;
+    --color-pink-10: oklch(90% 0.1 360) !important;
+    --color-pink-20: oklch(83% 0.14 360) !important;
+    --color-pink-30: oklch(76% 0.17 360) !important;
+    --color-pink-40: oklch(69% 0.19 360) !important;
+    --color-pink-50: oklch(62% 0.21 360) !important;
+    --color-pink-60: oklch(55% 0.21 360) !important;
+    --color-pink-70: oklch(48% 0.2 360) !important;
+    --color-pink-80: oklch(41% 0.17 360) !important;
+    --color-pink-90: oklch(34% 0.14 360) !important;
+    --color-purple-0: oklch(97% 0.05 315) !important;
+    --color-purple-10: oklch(90% 0.1 315) !important;
+    --color-purple-20: oklch(83% 0.14 315) !important;
+    --color-purple-30: oklch(76% 0.17 315) !important;
+    --color-purple-40: oklch(69% 0.19 315) !important;
+    --color-purple-50: oklch(62% 0.21 315) !important;
+    --color-purple-60: oklch(55% 0.21 315) !important;
+    --color-purple-70: oklch(48% 0.2 315) !important;
+    --color-purple-80: oklch(41% 0.17 315) !important;
+    --color-purple-90: oklch(34% 0.14 315) !important;
+    --color-red-0: oklch(97% 0.05 15) !important;
+    --color-red-10: oklch(90% 0.1 15) !important;
+    --color-red-20: oklch(83% 0.14 15) !important;
+    --color-red-30: oklch(76% 0.17 15) !important;
+    --color-red-40: oklch(69% 0.19 15) !important;
+    --color-red-50: oklch(62% 0.21 15) !important;
+    --color-red-60: oklch(55% 0.21 15) !important;
+    --color-red-70: oklch(48% 0.2 15) !important;
+    --color-red-80: oklch(41% 0.17 15) !important;
+    --color-red-90: oklch(34% 0.14 15) !important;
+    --color-violet-0: oklch(97% 0.05 290) !important;
+    --color-violet-10: oklch(90% 0.13 290) !important;
+    --color-violet-20: oklch(83% 0.17 290) !important;
+    --color-violet-30: oklch(76% 0.2 290) !important;
+    --color-violet-40: oklch(69% 0.22 290) !important;
+    --color-violet-50: oklch(62% 0.24 290) !important;
+    --color-violet-60: oklch(55% 0.24 290) !important;
+    --color-violet-70: oklch(48% 0.2 290) !important;
+    --color-violet-80: oklch(41% 0.17 290) !important;
+    --color-violet-90: oklch(34% 0.14 290) !important;
+    --color-yellow-0: oklch(97% 0.05 90) !important;
+    --color-yellow-10: oklch(93% 0.1 90) !important;
+    --color-yellow-20: oklch(86% 0.14 90) !important;
+    --color-yellow-30: oklch(79% 0.2 90) !important;
+    --color-yellow-40: oklch(72% 0.22 90) !important;
+    --color-yellow-50: oklch(65% 0.24 90) !important;
+    --color-yellow-60: oklch(58% 0.24 90) !important;
+    --color-yellow-70: oklch(51% 0.23 90) !important;
+    --color-yellow-80: oklch(41% 0.2 90) !important;
+    --color-yellow-90: oklch(34% 0.17 90) !important;
+
     --border-radius-xsmall: 2px !important;
     --border-radius-small: 4px !important;
     --border-radius-medium: 8px !important;
@@ -115,30 +215,7 @@
     :root.nova-tokens,
     html.private {
       /* Native Proton Neutral Gray Palette (neutralizes Nova's darker #121114 / #252428 grays) */
-      --color-gray-0: #fbfbfe !important;
-      --color-gray-20: #f0f0f4 !important;
-      --color-gray-50: #bfbfc9 !important;
-      --color-gray-60: #8f8f9d !important;
-      --color-gray-70: #5b5b66 !important;
-      --color-gray-80: #23222b !important;
-      --color-gray-90: #1c1b22 !important;
       --color-gray-100: #15141a !important;
-      --color-red-10: oklch(90% 0.1 15) !important;
-      --color-red-20: oklch(83% 0.14 15) !important;
-      --color-red-30: oklch(76% 0.17 15) !important;
-      --color-red-60: oklch(55% 0.21 15) !important;
-      --color-red-70: oklch(48% 0.2 15) !important;
-      --color-red-80: oklch(41% 0.17 15) !important;
-      --color-green-20: oklch(83% 0.14 145) !important;
-      --color-green-30: oklch(76% 0.17 145) !important;
-      --color-green-40: oklch(69% 0.19 145) !important;
-      --color-green-50: oklch(62% 0.21 145) !important;
-      --color-green-60: oklch(55% 0.21 145) !important;
-      --color-green-70: oklch(48% 0.2 145) !important;
-      --color-yellow-20: oklch(86% 0.14 90) !important;
-      --color-yellow-60: oklch(58% 0.24 90) !important;
-      --color-violet-30: oklch(76% 0.2 290) !important;
-      --color-violet-70: oklch(48% 0.2 290) !important;
 
       /* Proton Canvas, Box, and Border Tokens:
          - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
@@ -778,6 +855,23 @@
     display: inline-block !important;
   }
 
+  /* Proton info box geometry: Nova resets it outside its prefers-contrast
+     guards, so restore it in every mode (colors stay guarded below) */
+  html.private .info-border {
+    border-radius: var(--border-radius-medium, 8px) !important;
+    margin-block: 64px 0 !important;
+    padding: 17px !important;
+  }
+
+  html.private .info {
+    background-color: var(--color-black-alpha-20) !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+    padding: 20px 20px 25px !important;
+    text-align: start !important;
+  }
+
   @media not ((forced-colors) or (prefers-contrast)) {
     :root,
     html.private {
@@ -807,20 +901,12 @@
     }
 
     html.private .info-border {
-      border-radius: var(--border-radius-medium, 8px) !important;
-      margin-block: 64px 0 !important;
-      padding: 17px !important;
       box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
       background: rgba(149, 43, 185, 0.5) !important;
     }
 
     html.private .info {
       background-color: #321c64 !important;
-      background-image: none !important;
-      border: 1px solid transparent !important;
-      border-radius: var(--border-radius-small, 4px) !important;
-      padding: 20px 20px 25px !important;
-      text-align: start !important;
       color: inherit !important;
       box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
     }

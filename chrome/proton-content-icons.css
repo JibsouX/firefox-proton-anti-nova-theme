@@ -1055,6 +1055,17 @@
   url-prefix("about:settings"),
   url-prefix("chrome://browser/content/preferences/"),
   url-prefix("chrome://browser/content/backup/") {
+  /* menulist.css dropmarker (shadow DOM, non-native menulists only) */
+  menulist:not([native]) {
+    --proton-menulist-dropmarker: true;
+  }
+
+  @container style(--proton-menulist-dropmarker: true) {
+    dropmarker {
+      content: url("icons/arrow-down-12.svg") !important;
+    }
+  }
+
   #blocklistsTree > treechildren::-moz-tree-image(selectionCol, checked) {
     list-style-image: url("icons/check.svg") !important;
   }

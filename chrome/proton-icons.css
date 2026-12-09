@@ -149,8 +149,8 @@
   list-style-image: url("icons/import.svg") !important;
 }
 
-:root:not([fxastatus="signedin"]) #fxa-toolbar-menu-button,
-:root:not([fxastatus="signedin"]) #fxa-toolbar-menu-button .toolbarbutton-icon {
+:root[fxastatus="not_configured"] #fxa-toolbar-menu-button,
+:root[fxastatus="not_configured"] #fxa-toolbar-menu-button .toolbarbutton-icon {
   list-style-image: url("icons/avatar-empty.svg") !important;
 }
 
@@ -383,6 +383,64 @@
   list-style-image: url("icons/close-12.svg") !important;
 }
 
+/* close-icon.css (doorhanger, #sidebar-close, #UITourTooltipClose); tab, all-tabs
+   and findbar close buttons keep their dedicated rules */
+.close-icon:not(.tab-close-button, .all-tabs-close-button, .findbar-closebutton),
+.close-icon:not(.tab-close-button, .all-tabs-close-button, .findbar-closebutton) > .toolbarbutton-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+/* tree.css twisties (Library, page info) */
+treechildren::-moz-tree-twisty {
+  list-style-image: url("icons/arrow-right-12.svg") !important;
+}
+
+treechildren:-moz-locale-dir(rtl)::-moz-tree-twisty(closed) {
+  list-style-image: url("icons/arrow-left-12.svg") !important;
+}
+
+treechildren::-moz-tree-twisty(open) {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Edit bookmark panel / dialog folder & tags expanders */
+:is(#editBookmarkPanel, #bookmarkpropertiesdialog) .expander-up {
+  list-style-image: url("icons/arrow-up.svg") !important;
+}
+
+:is(#editBookmarkPanel, #bookmarkpropertiesdialog) .expander-down {
+  list-style-image: url("icons/arrow-down.svg") !important;
+}
+
+/* menulist.css dropmarker (shadow DOM, non-native menulists only) */
+menulist:not([native]) {
+  --proton-menulist-dropmarker: true;
+}
+
+@container style(--proton-menulist-dropmarker: true) {
+  dropmarker {
+    content: url("icons/arrow-down-12.svg") !important;
+  }
+}
+
+/* Legacy searchbar history entries */
+.search-panel-tree > .autocomplete-richlistitem[originaltype="fromhistory"] > .ac-type-icon {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+/* Translations panel */
+.translations-panel-error-icon {
+  list-style-image: url("icons/error.svg") !important;
+}
+
+.select-translations-panel-copy-button {
+  list-style-image: url("icons/edit-copy.svg") !important;
+}
+
+.select-translations-panel-copy-button.copied {
+  list-style-image: url("icons/check.svg") !important;
+}
+
 #alltabs-button,
 #alltabs-button .toolbarbutton-icon {
   list-style-image: url("icons/search-tabs.svg") !important;
@@ -499,8 +557,14 @@
     }
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):is([privatebrowsingmode], [lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+  :root:is([theme-in-app], :not([lwtheme])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
     list-style-image: url("icons/bookmark-starred-dark.svg") !important;
+  }
+
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root:is([theme-in-app], :not([lwtheme]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+      list-style-image: url("icons/bookmark-starred-dark.svg") !important;
+    }
   }
 
   :root:is([theme-in-app], :not([lwtheme])):not([privatebrowsingmode]):is([lwt-toolbar="light"], [lwtheme-brighttext="false"]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
@@ -541,8 +605,17 @@
   }
 }
 
-:root:is([privatebrowsingmode], [lwt-toolbar="dark"], [lwtheme-brighttext]) #urlbar-revert-button {
+:root:is([lwt-toolbar="dark"], [lwtheme-brighttext]) #urlbar-revert-button {
   list-style-image: url("icons/urlbar-revert-dark.svg") !important;
+}
+
+/* Private windows are dark only when Firefox makes them dark
+   (LightweightThemeConsumer.sys.mjs shouldMakePrivateWindowDark: temporary
+   PBM, browser.theme.dark-private-windows, theme with a dark variant) */
+@media -moz-pref("browser.theme.dark-private-windows") {
+  :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) #urlbar-revert-button {
+    list-style-image: url("icons/urlbar-revert-dark.svg") !important;
+  }
 }
 
 :root:not([privatebrowsingmode]):is([lwt-toolbar="light"], [lwtheme-brighttext="false"]) #urlbar-revert-button {
@@ -1269,7 +1342,7 @@ treechildren::-moz-tree-image(title, query, folder) {
   background-image: url("icons/circle.svg") !important;
 }
 
-:root[fxastatus="signedin"]:not([style*="--avatar-image-url"]) :is(#fxa-avatar-image, #fxa-menu-account-fxa-avatar, .fxa-menu-manage-account-avatar) {
+:root:not([fxastatus="not_configured"]):not([style*="--avatar-image-url"]) :is(#fxa-avatar-image, #fxa-menu-account-fxa-avatar, .fxa-menu-manage-account-avatar) {
   list-style-image: url("icons/avatar.svg") !important;
 }
 

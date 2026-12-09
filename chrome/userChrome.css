@@ -21,8 +21,6 @@
 }
 
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-  :root[privatebrowsingmode]:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
     color-scheme: dark !important;
@@ -31,6 +29,16 @@
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
     color-scheme: light !important;
+  }
+
+  /* Private windows are dark only when Firefox makes them dark
+     (LightweightThemeConsumer.sys.mjs shouldMakePrivateWindowDark: temporary
+     PBM, browser.theme.dark-private-windows, theme with a dark variant) */
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]):is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+    :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]):is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
+      color-scheme: dark !important;
+    }
   }
 }
 
@@ -361,6 +369,109 @@ moz-message-bar {
    2b. PROTON PALETTE, SURFACES & IMAGES (Built-in / Default Themes only;
        preserves custom AMO themes and Linux/macOS native system themes)
    -------------------------------------------------------------------------- */
+/* Proton color ramp (tokens-shared.css tokens-foundation): Nova redefines
+   these in tokens-foundation-nova; the palette is theme-independent. */
+:root {
+  --color-blue-0: oklch(97% 0.05 260) !important;
+  --color-blue-10: oklch(90% 0.13 260) !important;
+  --color-blue-20: oklch(83% 0.17 260) !important;
+  --color-blue-30: oklch(76% 0.2 260) !important;
+  --color-blue-40: oklch(69% 0.22 260) !important;
+  --color-blue-50: oklch(62% 0.24 260) !important;
+  --color-blue-60: oklch(55% 0.24 260) !important;
+  --color-blue-70: oklch(48% 0.2 260) !important;
+  --color-blue-80: oklch(41% 0.17 260) !important;
+  --color-blue-90: oklch(34% 0.14 260) !important;
+  --color-cyan-0: oklch(97% 0.05 205) !important;
+  --color-cyan-10: oklch(90% 0.07 205) !important;
+  --color-cyan-20: oklch(83% 0.11 205) !important;
+  --color-cyan-30: oklch(76% 0.14 205) !important;
+  --color-cyan-40: oklch(69% 0.19 205) !important;
+  --color-cyan-50: oklch(62% 0.21 205) !important;
+  --color-cyan-60: oklch(55% 0.21 205) !important;
+  --color-cyan-70: oklch(48% 0.2 205) !important;
+  --color-cyan-80: oklch(41% 0.17 205) !important;
+  --color-cyan-90: oklch(34% 0.14 205) !important;
+  --color-gray-0: #fbfbfe !important;
+  --color-gray-20: #f0f0f4 !important;
+  --color-gray-30: #bac2ca !important;
+  --color-gray-50: #bfbfc9 !important;
+  --color-gray-60: #8f8f9d !important;
+  --color-gray-70: #5b5b66 !important;
+  --color-gray-80: #23222b !important;
+  --color-gray-90: #1c1b22 !important;
+  --color-green-0: oklch(97% 0.05 145) !important;
+  --color-green-10: oklch(90% 0.1 145) !important;
+  --color-green-20: oklch(83% 0.14 145) !important;
+  --color-green-30: oklch(76% 0.17 145) !important;
+  --color-green-40: oklch(69% 0.19 145) !important;
+  --color-green-50: oklch(62% 0.21 145) !important;
+  --color-green-60: oklch(55% 0.21 145) !important;
+  --color-green-70: oklch(48% 0.2 145) !important;
+  --color-green-80: oklch(41% 0.17 145) !important;
+  --color-green-90: oklch(34% 0.14 145) !important;
+  --color-orange-0: oklch(97% 0.05 50) !important;
+  --color-orange-10: oklch(90% 0.1 50) !important;
+  --color-orange-20: oklch(86% 0.14 50) !important;
+  --color-orange-30: oklch(79% 0.17 50) !important;
+  --color-orange-40: oklch(72% 0.19 50) !important;
+  --color-orange-50: oklch(65% 0.21 50) !important;
+  --color-orange-60: oklch(58% 0.21 50) !important;
+  --color-orange-70: oklch(48% 0.2 50) !important;
+  --color-orange-80: oklch(41% 0.17 50) !important;
+  --color-orange-90: oklch(34% 0.14 50) !important;
+  --color-pink-0: oklch(97% 0.05 360) !important;
+  --color-pink-10: oklch(90% 0.1 360) !important;
+  --color-pink-20: oklch(83% 0.14 360) !important;
+  --color-pink-30: oklch(76% 0.17 360) !important;
+  --color-pink-40: oklch(69% 0.19 360) !important;
+  --color-pink-50: oklch(62% 0.21 360) !important;
+  --color-pink-60: oklch(55% 0.21 360) !important;
+  --color-pink-70: oklch(48% 0.2 360) !important;
+  --color-pink-80: oklch(41% 0.17 360) !important;
+  --color-pink-90: oklch(34% 0.14 360) !important;
+  --color-purple-0: oklch(97% 0.05 315) !important;
+  --color-purple-10: oklch(90% 0.1 315) !important;
+  --color-purple-20: oklch(83% 0.14 315) !important;
+  --color-purple-30: oklch(76% 0.17 315) !important;
+  --color-purple-40: oklch(69% 0.19 315) !important;
+  --color-purple-50: oklch(62% 0.21 315) !important;
+  --color-purple-60: oklch(55% 0.21 315) !important;
+  --color-purple-70: oklch(48% 0.2 315) !important;
+  --color-purple-80: oklch(41% 0.17 315) !important;
+  --color-purple-90: oklch(34% 0.14 315) !important;
+  --color-red-0: oklch(97% 0.05 15) !important;
+  --color-red-10: oklch(90% 0.1 15) !important;
+  --color-red-20: oklch(83% 0.14 15) !important;
+  --color-red-30: oklch(76% 0.17 15) !important;
+  --color-red-40: oklch(69% 0.19 15) !important;
+  --color-red-50: oklch(62% 0.21 15) !important;
+  --color-red-60: oklch(55% 0.21 15) !important;
+  --color-red-70: oklch(48% 0.2 15) !important;
+  --color-red-80: oklch(41% 0.17 15) !important;
+  --color-red-90: oklch(34% 0.14 15) !important;
+  --color-violet-0: oklch(97% 0.05 290) !important;
+  --color-violet-10: oklch(90% 0.13 290) !important;
+  --color-violet-20: oklch(83% 0.17 290) !important;
+  --color-violet-30: oklch(76% 0.2 290) !important;
+  --color-violet-40: oklch(69% 0.22 290) !important;
+  --color-violet-50: oklch(62% 0.24 290) !important;
+  --color-violet-60: oklch(55% 0.24 290) !important;
+  --color-violet-70: oklch(48% 0.2 290) !important;
+  --color-violet-80: oklch(41% 0.17 290) !important;
+  --color-violet-90: oklch(34% 0.14 290) !important;
+  --color-yellow-0: oklch(97% 0.05 90) !important;
+  --color-yellow-10: oklch(93% 0.1 90) !important;
+  --color-yellow-20: oklch(86% 0.14 90) !important;
+  --color-yellow-30: oklch(79% 0.2 90) !important;
+  --color-yellow-40: oklch(72% 0.22 90) !important;
+  --color-yellow-50: oklch(65% 0.24 90) !important;
+  --color-yellow-60: oklch(58% 0.24 90) !important;
+  --color-yellow-70: oklch(51% 0.23 90) !important;
+  --color-yellow-80: oklch(41% 0.2 90) !important;
+  --color-yellow-90: oklch(34% 0.17 90) !important;
+}
+
 @media not ((forced-colors) or (-moz-native-theme)) {
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(
@@ -369,7 +480,7 @@ moz-message-bar {
     #TabsToolbar,
     #PersonalToolbar,
     toolbar,
-    menupopup:not(:where(#ContentSelectDropdownPopup)),
+    menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup),
     panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)),
     .urlbarView,
     #urlbar,
@@ -386,13 +497,6 @@ moz-message-bar {
     --link-color-active: var(--color-accent-primary-active) !important;
 
     /* Global Neutral Typography, Grays & Interactive Borders (Proton - NOT Nova violet-desaturated) */
-    --color-gray-0: #fbfbfe !important;
-    --color-gray-20: #f0f0f4 !important;
-    --color-gray-50: #bfbfc9 !important;
-    --color-gray-60: #8f8f9d !important;
-    --color-gray-70: #5b5b66 !important;
-    --color-gray-80: #23222b !important;
-    --color-gray-90: #1c1b22 !important;
     --color-gray-100: #15141a !important;
     --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
     --border-color-interactive-hover: var(--border-color-interactive) !important;
@@ -408,9 +512,8 @@ moz-message-bar {
     /* Canvas, Box & Sidebar Backdrops:
        - Canvas & Sidebar: PURE WHITE (#ffffff) Light / Proton #1c1b22 Dark
        - Box/Cards: PURE WHITE (#ffffff) Light / Proton #23222b Dark
-       - Tabpanel: PURE WHITE (#ffffff) Light / Proton #2b2a33 Dark
+       - Tabpanel: left to content-area.css (Proton #f9f9fb / #2b2a33, -moz-content-prefers-color-scheme)
        - Chrome Inputs: PURE WHITE (#ffffff) Light / Proton #42414d Dark */
-    --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
     --input-background-color: light-dark(#ffffff, #42414d) !important;
     --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
     --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
@@ -459,7 +562,6 @@ moz-message-bar {
 
     /* Toolbar Icons Color (Proton Slate Gray #5b5b66 in Light Mode, #fbfbfe in Dark) */
     --toolbarbutton-icon-fill: light-dark(#5b5b66, #fbfbfe) !important;
-    --toolbarbutton-icon-fill-hover: light-dark(#15141a, #ffffff) !important;
     --toolbarbutton-icon-fill-active: light-dark(#15141a, #ffffff) !important;
     --toolbarbutton-icon-fill-attention: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
     --toolbarbutton-icon-fill-attention-text: light-dark(#f0f0f4, #1c1b22) !important;
@@ -508,39 +610,6 @@ moz-message-bar {
     --button-background-color-menu-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
     --button-background-color-menu-active: color-mix(in srgb, currentColor 18%, transparent) !important;
     --button-text-color-menu-hover: currentColor !important;
-
-    /* Base Proton Palette Tokens (replaces Nova dark hex tokens with native Proton OKLCH design system) */
-    --color-blue-0: oklch(97% 0.05 260) !important;
-    --color-blue-20: oklch(83% 0.17 260) !important;
-    --color-blue-70: oklch(48% 0.2 260) !important;
-
-    --color-purple-0: oklch(97% 0.05 315) !important;
-    --color-purple-20: oklch(83% 0.14 315) !important;
-    --color-purple-70: oklch(48% 0.2 315) !important;
-
-    --color-cyan-0: oklch(97% 0.05 205) !important;
-    --color-cyan-20: oklch(83% 0.11 205) !important;
-    --color-cyan-70: oklch(48% 0.2 205) !important;
-
-    --color-orange-0: oklch(97% 0.05 50) !important;
-    --color-orange-20: oklch(86% 0.14 50) !important;
-    --color-orange-70: oklch(48% 0.2 50) !important;
-
-    --color-yellow-0: oklch(97% 0.05 90) !important;
-    --color-yellow-20: oklch(86% 0.14 90) !important;
-    --color-yellow-70: oklch(51% 0.23 90) !important;
-
-    --color-pink-0: oklch(97% 0.05 360) !important;
-    --color-pink-20: oklch(83% 0.14 360) !important;
-    --color-pink-70: oklch(48% 0.2 360) !important;
-
-    --color-green-0: oklch(97% 0.05 145) !important;
-    --color-green-20: oklch(83% 0.14 145) !important;
-    --color-green-70: oklch(48% 0.2 145) !important;
-
-    --color-red-0: oklch(97% 0.05 15) !important;
-    --color-red-20: oklch(83% 0.14 15) !important;
-    --color-red-70: oklch(48% 0.2 15) !important;
 
     /* Neutral Grey Shadows & Urlbar / UrlbarView Colors */
     --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45)) !important;
@@ -647,9 +716,16 @@ moz-message-bar {
     }
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([privatebrowsingmode], [lwt-toolbar="dark"], [lwtheme-brighttext]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([privatebrowsingmode], [lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#urlbar, .urlbar) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#urlbar, .urlbar) {
     --urlbar-icon-fill-opacity: 1 !important;
+  }
+
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#urlbar, .urlbar) {
+      --urlbar-icon-fill-opacity: 1 !important;
+    }
   }
 
   /* Web Components Color Tokens in Chrome UI (targets hosts to override Shadow DOM :host Nova blocks) */
@@ -796,21 +872,12 @@ moz-message-bar {
   }
 
   :root#main-window:is([theme-in-app], :not([lwtheme])) #tabbrowser-tabpanels .browserContainer {
-    background: var(--tabpanel-background-color, light-dark(#ffffff, #2b2a33)) padding-box !important;
-  }
-}
-
-/* Windows 11 Mica (menu.css): the backdrop draws the menu border, so undo the
-   Section 2b --panel-border-color. :not(#ContentSelectDropdownPopup) keeps an
-   ID in the selector so it outranks the Section 2b :is(#navigator-toolbox, ...) */
-@media (-moz-windows-mica-popups) and (not ((forced-colors) or (-moz-native-theme))) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(#ContentSelectDropdownPopup):not(:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup)) {
-    --panel-border-color: transparent !important;
+    background: var(--tabpanel-background-color, #f9f9fb) padding-box !important;
   }
 }
 
 /* Restore Proton private browsing backdrop gradient after Section 2b so it is never overwritten */
-@media not ((forced-colors) or (prefers-contrast)) {
+@media not (forced-colors) {
   :root[privatebrowsingmode="temporary"],
   :root#main-window[privatebrowsingmode="temporary"]:is([theme-in-app], :not([lwtheme])) {
     --tabpanel-background-color: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
@@ -835,22 +902,11 @@ moz-message-bar {
     -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
     fill: var(--toolbarbutton-icon-fill, #5b5b66) !important;
   }
-
-  :root:is([theme-in-app], :not([lwtheme])) :is(#navigator-toolbox, toolbar, #nav-bar, #TabsToolbar, #PersonalToolbar, #customization-palette)
-    :is(.toolbarbutton-1, toolbarbutton):not([starred]):not([attention]):not(.private-browsing-indicator-button):not(.titlebar-button):not(.tab-close-button):hover
-    :is(.toolbarbutton-icon, .urlbar-icon):not(#urlbar-revert-button):not(#star-button[starred]),
-  :root:is([theme-in-app], :not([lwtheme])) #page-action-buttons :is(.urlbar-page-action:not([readeractive]):not([translationsactive]), #star-button-box):hover image:not([starred]):not(#translations-button-circle-arrows) {
-    fill: var(--toolbarbutton-icon-fill-hover, #15141a) !important;
-  }
 }
 
 /* Disable Nova flame hover animation box and keep static Proton icon fill on #fire-button */
 #fire-button > .toolbarbutton-animatable-box {
   display: none !important;
-}
-
-#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-icon {
-  fill: var(--toolbarbutton-icon-fill-hover, currentColor) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2066,8 +2122,8 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
 
 /* App menu items border radius */
 .panel-subview-body .subviewbutton,
-menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem,
-menupopup:not(:where(#ContentSelectDropdownPopup)) menu {
+menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menuitem,
+menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menu {
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
 }
 
@@ -2079,14 +2135,6 @@ menupopup:not(:where(#ContentSelectDropdownPopup)) menu {
 
 /* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menu:hover:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menuitem[_moz-menuactive]:not([disabled]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) menupopup:not(:where(#ContentSelectDropdownPopup)) menu[_moz-menuactive]:not([disabled]) {
-    background-color: light-dark(rgb(240, 240, 244), rgb(56, 54, 65)) !important;
-    color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
-  }
-
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:not([disabled]) {
     background-color: var(--button-background-color-menu-hover) !important;
     color: var(--button-text-color-menu-hover) !important;
@@ -2837,6 +2885,16 @@ notification-message.infobar::before {
     --urlbarview-icon-margin-start: 0px !important;
     --urlbarview-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline, 4px)) !important;
   }
+}
+
+/* view-proton.css aligns row content on the text baseline and spaces action
+   button icons by 0.4em (view-nova.css: center / --space-medium) */
+.urlbarView-row-inner {
+  align-items: baseline !important;
+}
+
+.urlbarView-action-btn > img {
+  margin-inline-end: 0.4em !important;
 }
 
 .urlbarView-dynamic-calculator-action::before,
