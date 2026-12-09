@@ -79,7 +79,8 @@
   url-prefix("chrome://browser/content/policies/"),
   url-prefix("chrome://browser/content/aboutlogins/"),
   url-prefix("chrome://browser/content/asrouter/"),
-  url-prefix("chrome://browser/content/genai/") {
+  url-prefix("chrome://browser/content/genai/"),
+  url-prefix("chrome://browser/content/screenshots/") {
 
   /* Universal Proton Geometry & Border Radii (active for all themes, including Linux native & forced-colors) */
   :root,
@@ -1027,6 +1028,68 @@
   @media not ((forced-colors) or (-moz-native-theme)) {
     .downloadProgress {
       background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SCREENSHOTS OVERLAY (Cmd/Ctrl+Shift+S selection UI on web pages)
+   overlay.css lives in an insertAnonymousContent shadow tree of the web page,
+   so no @-moz-document prefix can match it. Scoped by the overlay-only
+   --screenshots-* custom properties set on its host plus the overlay IDs:
+   regular websites are never matched. Nova tokens are resolved on the host,
+   so every consumed token is redeclared on #screenshots-component.
+   -------------------------------------------------------------------------- */
+@container style(--screenshots-highest-layer: 4) {
+  #screenshots-component {
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 16px !important;
+    --border-radius-xlarge: 16px !important;
+    --button-border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    #screenshots-component {
+      --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+      --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+      --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+      --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+
+      --button-background-color-primary: var(--color-accent-primary) !important;
+      --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+      --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
+      --button-text-color-primary-hover: var(--button-text-color-primary) !important;
+      --button-text-color-primary-active: var(--button-text-color-primary-hover) !important;
+      --button-border-color-primary: transparent !important;
+      --button-border-color-primary-hover: var(--button-border-color-primary) !important;
+      --button-border-color-primary-active: var(--button-border-color-primary) !important;
+
+      --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-text-color-hover: var(--button-text-color) !important;
+      --button-text-color-active: var(--button-text-color) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --button-border-color: transparent !important;
+        --button-border-color-hover: var(--button-border-color) !important;
+        --button-border-color-active: var(--button-border-color) !important;
+        --button-border-color-ghost: var(--button-border-color) !important;
+        --button-border: var(--border-width) solid var(--button-border-color) !important;
+        --button-text-color-ghost: currentColor !important;
+      }
     }
   }
 }

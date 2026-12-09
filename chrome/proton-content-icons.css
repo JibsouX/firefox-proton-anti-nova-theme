@@ -74,7 +74,8 @@
   url-prefix("chrome://browser/content/policies/"),
   url-prefix("chrome://browser/content/aboutlogins/"),
   url-prefix("chrome://browser/content/asrouter/"),
-  url-prefix("chrome://browser/content/genai/") {
+  url-prefix("chrome://browser/content/genai/"),
+  url-prefix("chrome://browser/content/screenshots/") {
 
   /* ------------------------------------------------------------------------
      1. <img> Icons Across Shadow DOM & Light DOM (moz-page-nav-button,
@@ -1891,5 +1892,25 @@
 
   .asrouter-admin .icon.icon-arrowhead-forward:dir(rtl) {
     background-image: url("icons/arrow-left-12.svg") !important;
+  }
+}
+
+/* Screenshots overlay icons (in-page shadow tree, <img> without src: set by
+   overlay.css content). Same overlay-only scope as userContent.css. */
+@container style(--screenshots-highest-layer: 4) {
+  #screenshots-component #cancel > img {
+    content: url("icons/close.svg") !important;
+  }
+
+  #screenshots-component #copy > img {
+    content: url("icons/edit-copy.svg") !important;
+  }
+
+  #screenshots-component #download > img {
+    content: url("icons/downloads.svg") !important;
+  }
+
+  #screenshots-component #pop > img {
+    content: url("icons/open-in-new.svg") !important;
   }
 }
