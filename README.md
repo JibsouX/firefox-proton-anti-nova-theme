@@ -1,12 +1,17 @@
 # Firefox Proton Anti-Nova Theme
 
-A faithful CSS theme and icon pack that restores Firefox's classic **Proton** interface and iconography on modern Firefox builds where the **Nova** redesign is enabled by default.
+A faithful CSS theme and icon pack that restores Firefox's classic **Proton** interface and iconography on modern Firefox builds where the **Nova** redesign is mandatory (**Firefox 162+**) or enabled by default.
+
+> [!IMPORTANT]
+> **Firefox 162+ Notice:** Starting with **Firefox 162.0**, `browser.nova.enabled` and `browser.newtabpage.activity-stream.nova.enabled` are **locked to `true`** in `about:config`—native Proton fallback is no longer available in Firefox itself, and Mozilla has begun removing native Proton paths from built-in icons.
+>
+> Because this theme does **not** rely on those preferences and bundles its own local 227-icon Proton SVG pack, it continues restoring Proton seamlessly on Firefox 162+.
 
 ---
 
 ## About This Project
 
-Mozilla's **Nova** redesign introduces pill-shaped buttons, wider corner radii, violet accent tints, translucent backgrounds, and redesigned icons across Firefox—including its built-in PDF viewer. As the `browser.nova.enabled` and `pdfjs.enableNova` preferences are phased out and Nova becomes mandatory, **Firefox Proton Anti-Nova Theme** provides a clean, self-contained way to keep the familiar **Proton** look and feel.
+Mozilla's **Nova** redesign introduces pill-shaped buttons, wider corner radii, violet accent tints, translucent backgrounds, and redesigned icons across Firefox—including its built-in PDF viewer. Now that Firefox 162 has locked Nova on and phased out the native Proton fallback, **Firefox Proton Anti-Nova Theme** provides a clean, self-contained way to keep the familiar **Proton** look and feel.
 
 **What it does:**
 - Restores the classic Proton visual language across the entire browser interface (`userChrome.css`).
