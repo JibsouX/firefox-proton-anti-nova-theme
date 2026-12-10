@@ -308,6 +308,9 @@
       --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
       --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
 
+      /* Popup / dialog border */
+      --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+
       /* Proton Card Tokens (Neutralizes Nova gray accordion header & restore Proton white card + 1px border) */
       --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
       --card-header-background-color: transparent !important;
@@ -656,6 +659,9 @@
       --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
       --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
       --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+      /* Popup / dialog border */
+      --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
 
       /* Proton Card Tokens (Neutralizes Nova gray accordion header & restore Proton white card + 1px border) */
       --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
@@ -1007,10 +1013,20 @@
 
   .logo-and-wordmark .wordmark {
     display: inline-block !important;
+    margin-inline-start: 15px !important;
   }
 
-  /* Proton info box geometry: Nova resets it outside its prefers-contrast
-     guards, so restore it in every mode (colors stay guarded below) */
+  /* Info title (hidden by aboutPrivateBrowsing.js under Nova) */
+  html.private #info-title[hidden] {
+    display: block !important;
+  }
+
+  /* Search field height */
+  .search-inner-wrapper {
+    height: 52px !important;
+  }
+
+  /* Info box geometry, all modes (colors guarded below) */
   html.private .info-border {
     border-radius: var(--border-radius-medium, 8px) !important;
     margin-block: 64px 0 !important;
@@ -1084,6 +1100,32 @@
       background: var(--background-color-canvas, light-dark(#ffffff, #1c1b22)) !important;
       background-image: none !important;
     }
+
+    /* Backup picker flair colors */
+    .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered.backup {
+      background-color: var(--picker-backup-flair-background) !important;
+      color: var(--picker-backup-flair-color) !important;
+    }
+  }
+
+  /* Picker flair badges: small radius, pinned to the top end corner */
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair {
+    border-radius: var(--border-radius-small) !important;
+    right: 1px !important;
+    top: -10px !important;
+    align-content: normal !important;
+  }
+
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered {
+    border-radius: 8px 8px 0 0 !important;
+    right: unset !important;
+    top: unset !important;
+  }
+
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered.backup {
+    border-radius: 10px 10px 0 0 !important;
+    padding-inline: var(--space-small) !important;
+    width: 100% !important;
   }
 }
 
@@ -1275,10 +1317,74 @@
     }
   }
 
-  /* Pocket / Recommended stories cards */
+  /* Story cards radius */
   .card-outer,
   .ds-card-grid .ds-card {
     border-radius: 8px !important;
+  }
+
+  :is(.ds-card-grid, .widgets-row-ad-cell) .ds-card.sections-card-ui:not(.placeholder) {
+    border-radius: var(--border-radius-large, 16px) !important;
+  }
+
+  /* Story cards outside sections: flush image, 16px text block, excerpt shown */
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .ds-card-link {
+    gap: inherit !important;
+    padding: 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .img-wrapper > .ds-image.img > img {
+    border-radius: var(--border-radius-large, 16px) var(--border-radius-large, 16px) 0 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta {
+    padding: var(--space-large, 16px) !important;
+    min-height: auto !important;
+    gap: normal !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .info-wrap .title {
+    font-size: var(--font-size-root) !important;
+    margin-block-end: var(--space-small, 8px) !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .excerpt {
+    display: -webkit-box !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .sections-card-footer {
+    margin-block-start: var(--space-small, 8px) !important;
+    min-height: 28px !important;
+    padding-inline-end: 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder):is(:hover, :focus-within, .active) {
+    box-shadow: 0 2px 14px 0 var(--newtab-section-card-box-shadow-color) !important;
+  }
+
+  /* "..." button: Proton top corner (space-small), small radius */
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .card-stp-button-hover-background .card-stp-button-position-wrapper {
+    inset-inline-end: var(--space-small, 8px) !important;
+    inset-block-end: auto !important;
+  }
+
+  /* Card "..." button: 32px square, host and inner background matched */
+  .nova-enabled .ds-card .context-menu-position-container .context-menu-button {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+    --button-size-icon-small: var(--button-size-icon) !important;
+    --button-border-radius: var(--border-radius-small, 4px) !important;
+  }
+
+  /* Source logo: small radius, 8px gap */
+  .nova-enabled .ds-card.sections-card-ui .sections-card-footer .source-wrapper {
+    gap: 0 !important;
+  }
+
+  .nova-enabled .ds-card.sections-card-ui .sections-card-footer .source-wrapper img {
+    border-radius: var(--border-radius-small, 4px) !important;
+    margin-inline-end: var(--space-small, 8px) !important;
   }
 
   /* Customize popups (context menus keep the native Proton
@@ -1298,6 +1404,26 @@
     .customize-menu.nova-enabled {
       box-shadow: 0 2px 14px var(--newtab-inner-box-shadow-color, rgba(0, 0, 0, 0.1)) !important;
     }
+
+    /* Widget cards: no border (kept 1px transparent for layout), card shadow on hover */
+    .nova-enabled :is(.lists, .focus-timer, .weather-forecast-widget, .clocks-widget) {
+      border-color: transparent !important;
+    }
+
+    .nova-enabled :is(.lists, .focus-timer, .weather-forecast-widget, .clocks-widget):is(:hover, :focus-within) {
+      border-color: transparent !important;
+      box-shadow: var(--card-box-shadow) !important;
+    }
+
+    /* Timer play icon: accent color (set on the host, inherited by the shadow img) */
+    .nova-enabled .focus-timer .progress-circle-wrapper:not(.is-active) .focus-timer-play-button {
+      --button-icon-fill: var(--color-accent-primary) !important;
+    }
+  }
+
+  /* Picture of the day: scroll under the sticky search band */
+  .nova-enabled .picture-of-the-day {
+    isolation: isolate !important;
   }
 }
 
@@ -1331,13 +1457,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   SCREENSHOTS OVERLAY (Cmd/Ctrl+Shift+S selection UI on web pages)
-   overlay.css lives in an insertAnonymousContent shadow tree of the web page,
-   so no @-moz-document prefix can match it. Scoped by the overlay-only
-   --screenshots-* custom properties set on its host plus the overlay IDs:
-   regular websites are never matched. Nova tokens are resolved on the host,
-   so every consumed token is redeclared on #screenshots-component.
+   8. SCREENSHOTS OVERLAY (Cmd/Ctrl+Shift+S)
    -------------------------------------------------------------------------- */
+/* Anonymous content of the web page: scoped by the overlay-only
+   --screenshots-* properties and IDs, never matches regular websites */
 @container style(--screenshots-highest-layer: 4) {
   #screenshots-component {
     --border-radius-xsmall: 2px !important;

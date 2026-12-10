@@ -575,6 +575,7 @@ moz-message-bar {
     --panel-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
     --panel-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+    --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
 
     /* Primary Buttons (Proton Blue #0061e0 in Light, Cyan #00cadb in Dark) */
     --button-background-color-primary: var(--color-accent-primary) !important;
@@ -614,7 +615,7 @@ moz-message-bar {
     /* Neutral Grey Shadows & Urlbar / UrlbarView Colors */
     --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45)) !important;
     --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
-    --urlbar-icon-fill-opacity: 0.72 !important;
+    --urlbar-icon-fill-opacity: 0.9 !important;
     --urlbar-box-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
     --urlbar-box-background-color-focus: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1)) !important;
     --urlbar-box-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
@@ -890,15 +891,12 @@ moz-message-bar {
 
 /* --------------------------------------------------------------------------
    4. TOOLBAR ICONS COLOR (Proton Slate Gray #5b5b66 - NOT Pure Black)
+   Address bar icons keep currentColor + --urlbar-icon-fill-opacity.
    -------------------------------------------------------------------------- */
 @media not ((forced-colors) or (-moz-native-theme)) {
   :root:is([theme-in-app], :not([lwtheme])) :is(#navigator-toolbox, toolbar, #nav-bar, #TabsToolbar, #PersonalToolbar, #customization-palette)
     :is(.toolbarbutton-1, toolbarbutton):not([starred]):not([attention]):not(.private-browsing-indicator-button):not(.titlebar-button):not(.tab-close-button)
-    :is(.toolbarbutton-icon, .urlbar-icon, #downloads-indicator-icon):not(#urlbar-revert-button):not(#star-button[starred]),
-  :root:is([theme-in-app], :not([lwtheme])) #page-action-buttons :is(.urlbar-page-action:not([readeractive]):not([translationsactive]), #star-button-box) image:not([starred]):not(#translations-button-circle-arrows),
-  :root:is([theme-in-app], :not([lwtheme])) #tracking-protection-icon-container image,
-  :root:is([theme-in-app], :not([lwtheme])) #identity-box:not(.notSecure):not(.mixedActiveContent):not(.httpsOnlyErrorPage):not(.weakCipher):not(.certErrorPage):not(.mixedDisplayContent):not(.mixedDisplayContentLoadedActiveBlocked):not(.certUserOverridden) image:not(.sharing-icon[sharing]):not(#password-notification-icon[extraAttr="attention"]),
-  :root:is([theme-in-app], :not([lwtheme])) .searchmode-switcher-dropmarker {
+    :is(.toolbarbutton-icon, #downloads-indicator-icon):not(#urlbar-revert-button):not(#star-button[starred]) {
     -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
     fill: var(--toolbarbutton-icon-fill, #5b5b66) !important;
   }
@@ -1135,9 +1133,9 @@ moz-message-bar {
   }
 }
 
-/* ==========================================================================
-   TAB GROUPS (Native Proton style)
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   5b. TAB GROUPS
+   -------------------------------------------------------------------------- */
 
 /* 1. Tab group label pill: Symmetrical rounded rectangle (Proton height & 4px padding) */
 .tab-group-label {
@@ -1766,8 +1764,11 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   color: var(--urlbarview-text-color-selected) !important;
 }
 
-.urlbarView-row:not([selected]) .urlbarView-action {
-  color: var(--urlbarview-text-color-action) !important;
+/* Grey action text only without scotchBonnet (view-proton.css) */
+@media not -moz-pref("browser.urlbar.scotchBonnet.enableOverride") {
+  .urlbarView-row:not(:hover, [selected], [sponsored]) .urlbarView-title:not(:empty) ~ .urlbarView-action {
+    color: var(--urlbarview-text-color-action) !important;
+  }
 }
 
 /* Restore Proton unmasked favicons & 12px bookmark/pinned type badges (view-nova.css -> view-proton.css) */
@@ -1802,9 +1803,71 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   color: light-dark(var(--tab-group-color-pale, #ffffff), #15141a) !important;
 }
 
-/* "Switch to tab" chiclet: discreet Proton border instead of currentColor */
-.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) .urlbarView-action {
-  border-color: var(--border-color-deemphasized) !important;
+/* Action buttons: 1px border (container color on top), dimmed tab group hover */
+.urlbarView-action-btn {
+  border: 1px solid transparent !important;
+}
+
+.urlbarView-action-btn.urlbarView-userContext {
+  border-top-color: var(--identity-tab-color) !important;
+}
+
+.urlbarView-action-btn[data-action^="tabgroup-"]:not([aria-disabled="true"]):hover {
+  background-color: var(--tab-group-color) !important;
+  opacity: 0.8 !important;
+}
+
+/* Switch to tab / remote tab / clipboard chiclets (view-proton.css), including
+   the container and tab group chips (.urlbarView-switchToTab-accessory) */
+.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > :is(.urlbarView-action, .urlbarView-switchToTab-accessory) {
+  padding: 4px 8px !important;
+  margin-block: -2px !important;
+  border: 1px solid var(--border-color-deemphasized) !important;
+  color: inherit !important;
+}
+
+:root[uidensity="compact"] .urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > :is(.urlbarView-action, .urlbarView-switchToTab-accessory) {
+  padding-block: 3px !important;
+}
+
+/* Tab icon inside "Switch to tab": 16px at 4px, text after favicon + 8px */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action.urlbarView-switchToTab {
+  padding-inline-start: calc(var(--urlbarview-favicon-size, 16px) + 8px) !important;
+  background-position: 4px center !important;
+}
+
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action.urlbarView-switchToTab:dir(rtl) {
+  background-position: right 4px center !important;
+}
+
+/* Container chip: name with a colored top border, icon only in [wrap] mode */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  width: auto !important;
+  border-top: 4px solid var(--identity-tab-color) !important;
+  fill: currentColor !important;
+}
+
+:root[uidensity="compact"] .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  border-top-width: 3px !important;
+}
+
+.urlbarView-results:not([wrap]) > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context[style*="--user-context-icon"] {
+  background-image: none !important;
+}
+
+.urlbarView-results:not([wrap]) > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context[style*="--user-context-icon"]::before {
+  content: attr(title) !important;
+}
+
+.urlbarView-results[wrap] > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  width: 14px !important;
+  box-sizing: content-box !important;
+  background-position: center !important;
+}
+
+/* Tab group chip keeps the 1px border of the other Proton chiclets */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-tab-group-container {
+  color: light-dark(var(--tab-group-color-pale, #ffffff), #15141a) !important;
 }
 
 .urlbarView-button:where(:not(:empty):not(.urlbarView-button-result-menu)),
@@ -2220,6 +2283,11 @@ menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup
   }
 }
 
+/* Expand-on-hover launcher: Proton hairline border */
+:root[sidebar-expand-on-hover] #sidebar-container {
+  --sidebar-launcher-border: 0.01px solid var(--sidebar-border-color) !important;
+}
+
 @media not -moz-pref("sidebar.verticalTabs") {
   :root {
     --sidebar-launcher-button-padding-inline: var(--space-medium, 12px) !important;
@@ -2593,6 +2661,15 @@ findbar .findbar-textbox {
   padding: 2px 5px !important;
 }
 
+/* Fixed-height row and focused field shadow */
+findbar .findbar-container {
+  height: var(--findbar-container-height) !important;
+}
+
+findbar .findbar-textbox:focus {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23) !important;
+}
+
 findbar .findbar-find-previous,
 findbar .findbar-find-next {
   border-radius: var(--border-radius-small, 4px) !important;
@@ -2824,8 +2901,7 @@ tab-split-view-wrapper {
 }
 
 /* --------------------------------------------------------------------------
-   13. PROTON INFOBARS (infobar.css: Nova makes them flat, square, shadowless
-       and hides the gradient accent stripe)
+   13. INFOBARS (radius, shadow & accent stripe)
    -------------------------------------------------------------------------- */
 notification-message.infobar {
   --proton-infobar: true;
@@ -2870,8 +2946,7 @@ notification-message.infobar::before {
 }
 
 /* --------------------------------------------------------------------------
-   14. SYSTEM THEME (-moz-native-theme): browser.css swaps the native header
-       bar color for a 5% tint under Nova; restore browser-colors.css values
+   14. SYSTEM THEME (-moz-native-theme header bar colors)
    -------------------------------------------------------------------------- */
 @media (-moz-native-theme) and (not (forced-colors)) {
   :root#main-window:not([lwtheme]) {
@@ -2887,8 +2962,7 @@ notification-message.infobar::before {
 }
 
 /* --------------------------------------------------------------------------
-   15. URLBAR RESULTS & LEGACY SEARCH BAR (view-proton.css, dynamic-results.css,
-       urlbar.css)
+   15. URLBAR RESULTS & LEGACY SEARCH BAR
    -------------------------------------------------------------------------- */
 /* Without rich suggestions Proton keeps icons flush (view-nova.css always
    centers them in a 28px box) */
@@ -2905,10 +2979,37 @@ notification-message.infobar::before {
   }
 }
 
-/* view-proton.css aligns row content on the text baseline and spaces action
-   button icons by 0.4em (view-nova.css: center / --space-medium) */
-.urlbarView-row-inner {
+/* Baseline-aligned rows and 0.4em action icon spacing; rich rows stay centered */
+.urlbarView-row:not([type="rich-search"], [type="tip"], [icon-size], [top-pick-type]) > .urlbarView-row-inner {
   align-items: baseline !important;
+}
+
+/* Square icons for rich search suggestions and small top picks */
+.urlbarView-row:is([type="rich-search"], [top-pick-type="small"]) {
+  --urlbarview-icon-border-radius: 0px !important;
+}
+
+/* Non-rich rows: favicon and type badge pinned to the title line
+   (badge image, size and colors: Section 6) */
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) {
+  --omni-urlbarview-favicon-offset: max(0px, (1.4em - var(--urlbarview-favicon-size, 16px)) / 2);
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-favicon {
+  align-self: flex-start !important;
+  margin-block-start: var(--omni-urlbarview-favicon-offset) !important;
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-type-icon {
+  align-self: flex-start !important;
+  margin-top: calc(var(--omni-urlbarview-favicon-offset) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
+}
+
+/* [wrap] mode: URL 2px below the title */
+@media screen and (min-height: 600px) {
+  .urlbarView-results[wrap] > .urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [pinned]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-url {
+    margin-top: 2px !important;
+  }
 }
 
 .urlbarView-action-btn > img {
@@ -2971,8 +3072,7 @@ notification-message.infobar::before {
 }
 
 /* --------------------------------------------------------------------------
-   17. LINUX WITHOUT CSD TRANSPARENCY (popup.css): no alpha channel, so popups
-       must stay square. Kept last to win over every radius set above.
+   17. LINUX WITHOUT CSD TRANSPARENCY (square popups, kept last)
    -------------------------------------------------------------------------- */
 @media (-moz-platform: linux) and (not (-moz-gtk-csd-transparency-available)) {
   menupopup,

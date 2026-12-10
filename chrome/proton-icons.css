@@ -938,6 +938,10 @@ treechildren::-moz-tree-image(title, query, folder) {
 /* --------------------------------------------------------------------------
    8. Picture-in-Picture Floating Player (player.xhtml)
    -------------------------------------------------------------------------- */
+:root[windowtype="Toolkit:PictureInPicture"] #close {
+  background-image: url("icons/close.svg") !important;
+}
+
 :root[windowtype="Toolkit:PictureInPicture"] #unpip {
   background-image: url("icons/picture-in-picture-closed.svg") !important;
 }
@@ -2665,5 +2669,106 @@ treechildren::-moz-tree-image(title, query, folder) {
     img[src="chrome://global/skin/icons/arrow-right.svg"] {
       content: url("icons/arrow-left.svg") !important;
     }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Shield Animation, Dialogs, Alerts, Extensions & Print Preview
+   -------------------------------------------------------------------------- */
+
+/* Trust panel shield animation: identity-block.css keyframes copied under new
+   names (author @keyframes win over user ones of the same name) */
+@keyframes omni-scale-secure-shield-down {
+  from {
+    scale: 1;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  to {
+    scale: 0.75;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+}
+
+@keyframes omni-scale-secure-shield-up {
+  from {
+    scale: 0.75;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  99% {
+    scale: 1;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  to {
+    list-style-image: url("icons/trust-icon-active.svg");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #trust-icon-container.has-blocked-trackers.entry-page:not(.breached, .insecure) #trust-icon {
+    animation-name: omni-scale-secure-shield-down, omni-scale-secure-shield-up !important;
+  }
+}
+
+/* Dropdown arrow of non-list <select> (global-shared.css) */
+select:where(:not([size], [multiple], .dropdownToolbarButton > select, .dropdown-selector > select, .browser-style)) {
+  background-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Firefox notification alerts (alert.css) */
+#alertSettings {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+/* XUL dialog message bars (global.css) */
+.message-icon:not(img) {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+/* Translations panel gear (panel.css) */
+.translations-panel-settings-gear-icon > image {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+/* Library "Organize" menu button (organizer-shared.css --menuitem-icon) */
+#organizeButton > .menu-icon {
+  content: url("icons/settings.svg") !important;
+}
+
+/* WebRTC screen sharing indicators */
+#display-share-icon {
+  background-image: url("icons/screen.svg") !important;
+}
+
+#webRTC-sharingScreen-menu > .menu-icon {
+  content: url("icons/screen.svg") !important;
+}
+
+/* Extension install / extension pages (notification-icons, panel, identity-block) */
+.install-icon,
+.site-information-popup[connection="extension"] .identity-popup-security-connection,
+#urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box #identity-icon,
+#identity-box[pageproxystate="valid"].extensionPage #identity-icon {
+  list-style-image: url("icons/extension.svg") !important;
+}
+
+/* Print preview (print.css): also in proton-content-icons.css */
+@-moz-document url-prefix("chrome://global/content/print.html") {
+  #printer-picker {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/print.svg") !important;
+  }
+
+  #printer-picker[output="pdf"] {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/page-portrait.svg") !important;
+  }
+
+  #more-settings > summary > .twisty {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+
+  #more-settings[open] > summary > .twisty {
+    background-image: url("icons/arrow-up-12.svg") !important;
   }
 }

@@ -1000,6 +1000,45 @@
   input:-moz-revealed::-moz-reveal {
     background-image: url("icons/eye-slash.svg") !important;
   }
+
+  /* global.css message bars in XUL subdialogs (img.message-icon uses src) */
+  .message-icon:not(img) {
+    list-style-image: url("icons/info.svg") !important;
+  }
+
+  /* common-shared.css: extension-controlled notices (about:preferences) */
+  .addons-icon {
+    list-style-image: url("icons/extension.svg") !important;
+  }
+
+  /* Dropdown arrow of non-list <select> (common-shared.css) */
+  select:where(:not([size], [multiple], .dropdownToolbarButton > select, .dropdown-selector > select, .browser-style)) {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+
+  /* about:protections settings link */
+  #protection-settings {
+    background-image: url("icons/settings.svg") !important;
+  }
+}
+
+/* Print preview (print.css): also in proton-icons.css (sheet depends on the docshell) */
+@-moz-document url-prefix("chrome://global/content/print.html") {
+  #printer-picker {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/print.svg") !important;
+  }
+
+  #printer-picker[output="pdf"] {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/page-portrait.svg") !important;
+  }
+
+  #more-settings > summary > .twisty {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+
+  #more-settings[open] > summary > .twisty {
+    background-image: url("icons/arrow-up-12.svg") !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
