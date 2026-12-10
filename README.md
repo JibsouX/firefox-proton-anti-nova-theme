@@ -8,13 +8,13 @@ A faithful CSS theme and icon pack that restores Firefox's classic **Proton** in
 | :--- | :--- |
 | 1. [About This Project](#about-this-project) | Overview of what the theme restores and how it works |
 | 2. [Preview](#preview) | Video walkthrough of the theme |
-| 3. [What's Covered](#whats-covered) | Full list of restored Proton UI, icons, Screenshots & PDF.js features |
+| 3. [What's Covered](#whats-covered) | Full list of restored Proton UI, icons, New Tab, Screenshots & PDF.js features |
 | 4. [**Installation**](#installation) | **Required `about:config` flags** & step-by-step setup |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ [Windows Startup Tip](#optional-windows-only-prevent-the-brief-nova-flash-at-startup) | Disable the brief Nova flash on startup (Skeleton UI) |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ [Advanced (`@import`)](#advanced-using-alongside-existing-custom-css) | Use alongside your own `userChrome.css` / `userContent.css` |
 | 5. [**Troubleshooting**](#troubleshooting) | **Fix solid black icons**, startup cache & common setup issues |
 | 6. [Updating & Uninstalling](#updating--uninstalling) | How to update cleanly or revert to default Firefox |
-| 7. [Notes & License](#notes--license) | Technical notes & MPL-2.0 license |
+| 7. [Notes & License](#notes--license) | Known Firefox 162+ limitations, technical notes & MPL-2.0 license |
 
 > [!IMPORTANT]
 > **Firefox 162+ Notice:** Starting with **Firefox 162.0**, `browser.nova.enabled` and `browser.newtabpage.activity-stream.nova.enabled` are **locked to `true`** in `about:config`—native Proton fallback is no longer available in Firefox itself, and Mozilla has begun removing native Proton paths from built-in icons.
@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 ## What's Covered
 
 ### Design System & Themes
-- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes, Linux GTK/system themes, and High Contrast (`forced-colors` / `prefers-contrast`) modes.
+- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes (preserving theme colors and `icons_attention` while neutralizing Nova violet leaks), Linux GTK/system themes (with full Proton colors on internal pages without needing to disable `browser.theme.native-theme`), and High Contrast (`forced-colors` / `prefers-contrast`) modes.
 - **Classic Proton Colors:** Replaces Nova's violet tints and pastel gradients with Proton's neutral surfaces, signature blue/cyan accents, and authentic 50% translucent address bar focus ring across macOS, Windows, and Linux.
 - **Balanced Proportions:** Reverts Nova's heavily rounded pill shapes and oversized popups back to Proton's tighter, more restrained corners, and restores square web viewport corners (plus classic Split View styling).
 - **UI Densities & Platforms:** Designed and tested primarily on macOS, with full cross-platform support for Windows, Linux, and Normal, Compact, and Touch densities.
@@ -57,16 +57,17 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 - **Hover Previews:** Restores compact Proton styling for both single-tab previews and tab group hover menus.
 
 ### Address Bar & Search
-- **Classic Megabar:** Restores Proton's translucent focus outline, clean expansion geometry, neutral drop shadow, flat search engine switcher, and properly sized/colored active Translation badges.
-- **Results Dropdown (`UrlbarView`):** Restores Proton's top separator line, classic title/URL separator, unmasked favicons with `12px` bookmark/pinned badges, selection highlights, and Proton-styled tab group and switch-to-tab badges.
+- **Classic Megabar:** Restores Proton's translucent focus outline, clean expansion geometry, neutral drop shadow, native icon contrast, flat search engine switcher, and properly sized/colored active Translation badges.
+- **Results Dropdown (`UrlbarView`):** Restores Proton's top separator line, classic title/URL separator, title-aligned favicons and `12px` bookmark/pinned badges (including two-line wrap mode), square rich-suggestion icons, Actions mode buttons, selection highlights, and Proton-styled switch-to-tab, container name, and tab group chips.
 
 ### Complete Proton Icon Pack
-- Includes a curated local set of **227 pure Proton SVG icons** covering navigation controls, toolbar buttons, sidebar toggles (left and right positions), tab strip actions, address bar controls, search sources, findbar buttons, context/application menus, container pickers, and internal Firefox pages.
-- Dynamically adapts icon colors to your active theme while preserving colored states (such as bookmarked stars, active downloads, translation indicators, and security icons).
+- Includes a curated local set of **227 pure Proton SVG icons** covering navigation controls, toolbar buttons, sidebar toggles (left and right positions), tab strip actions, address bar controls, search sources, findbar buttons, context/application menus, container pickers, doorhangers (passwords, saved cards, extensions, WebRTC), print preview, and internal Firefox pages.
+- Dynamically adapts icon colors to your active theme while preserving colored states (such as bookmarked stars, active downloads, translation indicators, saved credit card brand logos, and security icons).
 
 ### Menus, Chrome, Internal Pages & PDF Viewer
-- **Browser Chrome:** Restores the classic Firefox Account banner in the application menu, native OS context menus alongside Proton-styled panels/popups, floating infobars, Trust Panel, Downloads panel, Findbar, Sidebar cards/splitters, docked DevTools border, Picture-in-Picture controls, and the labeled Private Browsing indicator.
-- **Internal Pages & Screenshots:** Applies Proton styling to built-in pages such as Settings (`about:preferences`), Add-ons (`about:addons`), New Tab / Home (`about:newtab`, `about:home`), Firefox View, Private Browsing (`about:privatebrowsing` with centered layout, classic gradient backdrop, and Proton search glass), Keyboard Shortcuts, diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.), and the built-in **Screenshots** overlay & preview modal (`⌘+Shift+S` / `Ctrl+Shift+S`)—while intentionally leaving regular websites, `about:blank`, Reader Mode, and Developer Tools untouched.
+- **Browser Chrome & Extension Popups:** Restores the classic Firefox Account banner in the application menu, native OS context menus alongside Proton-styled panels/popups, `8px` extension popup corners while preserving dynamic extension backgrounds, floating infobars, Trust Panel, Downloads panel, Findbar (height, focus outline & shadow), Sidebar cards/splitters (including expand-on-hover hairline borders and `8px` bookmark rows), docked DevTools border, Picture-in-Picture controls (including audio toggle and speed slider track), and the labeled Private Browsing indicator.
+- **New Tab & Home (`about:newtab`, `about:home`):** Restores Proton's `120px` shortcut columns, fixed `64px` tiles, and rounded hover cards, aligns story cards, `…` buttons, widget frames, and the idle Focus Timer play button with Proton, fixes Picture of the Day stacking under the sticky search bar, and preserves custom user wallpapers by default.
+- **Internal Pages & Screenshots:** Applies Proton styling across built-in pages—including Settings (`about:preferences`), Add-ons (`about:addons`), Firefox View, Private Browsing (`about:privatebrowsing` with restored info title, `52px` search bar, classic gradient backdrop, and Proton search glass), Onboarding (`about:welcome` flair badges and controls), Keyboard Shortcuts, diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.), and the built-in **Screenshots** overlay & preview modal (`⌘+Shift+S` / `Ctrl+Shift+S`)—while leaving regular websites, `about:blank`, Reader Mode, and Developer Tools untouched.
 - **Built-in PDF Viewer (`PDF.js`):** Restores the classic `32px` Proton PDF toolbar, `2px` buttons and zoom dropdown (with native Proton dropdown arrow), doorhanger arrows, responsive toolbar breakpoints, findbar, sidebar/thumbnails, signature cards, dialogs, vertical highlight color picker, comments, and sliders across all PDFs (`https://`, `file://`, `blob:`, `data:`).
 
 ---
@@ -163,5 +164,7 @@ All internal `@import` directives (`proton-icons.css`, `proton-content-icons.css
 
 ## Notes & License
 
+- **Known Limitations on Firefox 162+:** Some elements are rebuilt by Firefox's JavaScript and cannot be reverted through CSS alone—namely the internal layout of the New Tab Focus Timer and Weather widgets, the new Clocks widget, updated `about:privatebrowsing` text strings, the redesigned `about:preferences` DOM layout, and in-page HTML5 video controls / web Picture-in-Picture overlays.
+- **Intentional Additions Kept:** The Light/Dark/System mode switcher and theme picker in `about:addons` are intentionally kept available and styled with Proton corner radii.
 - Built against Firefox's native Proton design tokens and SVG assets.
 - Original Firefox icons and derived styles are subject to the **Mozilla Public License 2.0 (MPL-2.0)**.
