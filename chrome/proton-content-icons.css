@@ -1041,6 +1041,14 @@
   }
 }
 
+/* Saved cards list (manageDialog.css): also in proton-icons.css (sheet depends on the docshell) */
+@-moz-document url-prefix("chrome://formautofill/content/") {
+  #credit-cards:not(.branded) > option::before,
+  #credit-cards.branded > option:not([cc-type="amex"], [cc-type="cartebancaire"], [cc-type="diners"], [cc-type="discover"], [cc-type="jcb"], [cc-type="mastercard"], [cc-type="mir"], [cc-type="unionpay"], [cc-type="visa"])::before {
+    background-image: url("icons/icon-credit-card-generic.svg") !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    3. about:addons (aboutaddons.css, mlmodel, shortcuts)
    -------------------------------------------------------------------------- */
@@ -1129,35 +1137,43 @@
     background-image: url("icons/warning.svg") !important;
   }
 
-  .sync-engine-bookmarks.sync-engine-image {
+  .sync-engine-bookmarks.sync-engine-image,
+  .sync-engine-bookmarks .checkbox-icon {
     list-style-image: url("icons/bookmark.svg") !important;
   }
 
-  .sync-engine-history.sync-engine-image {
+  .sync-engine-history.sync-engine-image,
+  .sync-engine-history .checkbox-icon {
     list-style-image: url("icons/history.svg") !important;
   }
 
-  .sync-engine-tabs.sync-engine-image {
+  .sync-engine-tabs.sync-engine-image,
+  .sync-engine-tabs .checkbox-icon {
     list-style-image: url("icons/synced-tabs.svg") !important;
   }
 
-  .sync-engine-passwords.sync-engine-image {
+  .sync-engine-passwords.sync-engine-image,
+  .sync-engine-passwords .checkbox-icon {
     list-style-image: url("icons/login.svg") !important;
   }
 
-  .sync-engine-addons.sync-engine-image {
+  .sync-engine-addons.sync-engine-image,
+  .sync-engine-addons .checkbox-icon {
     list-style-image: url("icons/extension.svg") !important;
   }
 
-  .sync-engine-prefs.sync-engine-image {
+  .sync-engine-prefs.sync-engine-image,
+  .sync-engine-prefs .checkbox-icon {
     list-style-image: url("icons/settings.svg") !important;
   }
 
-  .sync-engine-addresses.sync-engine-image {
+  .sync-engine-addresses.sync-engine-image,
+  .sync-engine-addresses .checkbox-icon {
     list-style-image: url("icons/formfill-anchor.svg") !important;
   }
 
-  .sync-engine-creditcards.sync-engine-image {
+  .sync-engine-creditcards.sync-engine-image,
+  .sync-engine-creditcards .checkbox-icon {
     list-style-image: url("icons/icon-credit-card-generic.svg") !important;
   }
 
@@ -1348,6 +1364,14 @@
 
   .fxview-tab-row-button[soundplaying="true"]:not(moz-button),
   .opentabs-tab-row[soundplaying="true"] .fxview-tab-row-button {
+    background-image: url("icons/audio.svg") !important;
+  }
+
+  .fxview-tab-row-pinned-media-button[muted="true"] {
+    background-image: url("icons/audio-muted.svg") !important;
+  }
+
+  .fxview-tab-row-pinned-media-button[soundplaying="true"] {
     background-image: url("icons/audio.svg") !important;
   }
 
@@ -1579,6 +1603,14 @@
    8. about:home, about:newtab & about:welcome
    -------------------------------------------------------------------------- */
 @-moz-document url-prefix("about:home"), url-prefix("about:newtab"), url-prefix("about:welcome") {
+  .onboardingContainer .animation-play-pause-button::before {
+    background-image: url("icons/pause-fill.svg") !important;
+  }
+
+  .onboardingContainer .animation-play-pause-button.paused::before {
+    background-image: url("icons/play-fill.svg") !important;
+  }
+
   .icon.icon-bookmark-added {
     background-image: url("icons/bookmark.svg") !important;
   }

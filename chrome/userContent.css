@@ -833,7 +833,6 @@
   .addons-promo-container {
     display: none !important;
   }
-
   /* Proton footers & empty-list message hidden by Nova (aboutaddons.css),
      honoring [hidden], .hide-amo-link and a non-empty list */
   :is([is="recommended-footer"], [is="recommended-extensions-footer"], [is="recommended-themes-footer"]) > .amo-link-container:not([hidden], .hide-amo-link .amo-link-container),
@@ -1511,6 +1510,19 @@
         --button-border: var(--border-width) solid var(--button-border-color) !important;
         --button-text-color-ghost: currentColor !important;
       }
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. EXTENSION POPUPS (extension-popup-panel.css)
+   -------------------------------------------------------------------------- */
+/* Popups are capped at 800x600 (ExtensionPopups.sys.mjs); Linux without
+   CSD transparency keeps square corners */
+@-moz-document url-prefix("moz-extension://") {
+  @media (max-width: 800px) and (max-height: 600px) and (not ((-moz-platform: linux) and (not (-moz-gtk-csd-transparency-available)))) {
+    body {
+      border-radius: 8px !important;
     }
   }
 }

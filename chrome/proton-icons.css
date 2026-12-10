@@ -964,6 +964,14 @@ treechildren::-moz-tree-image(title, query, folder) {
   background-image: url("icons/play-fill.svg") !important;
 }
 
+:root[windowtype="Toolkit:PictureInPicture"] #controls.muted #audio {
+  background-image: url("icons/audio-muted.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #controls:not(.muted) #audio {
+  background-image: url("icons/audio.svg") !important;
+}
+
 :root[windowtype="Toolkit:PictureInPicture"] #playbackRate {
   background-image: url("icons/playback-speed-button.svg") !important;
 }
@@ -1110,6 +1118,17 @@ treechildren::-moz-tree-image(title, query, folder) {
 #default-notification-icon,
 .notification-anchor-icon:not(.geo-icon, .loopback-network-icon, .local-network-icon, .xr-icon, .autoplay-media-icon, .install-icon, .indexedDB-icon, .desktop-notification-icon, .camera-icon, .microphone-icon, .screen-icon, .speaker-icon, .service-icon, .drm-icon, .persistent-storage-icon, #canvas-notification-icon, #password-notification-icon, #webauthn-notification-icon, #identity-credential-notification-icon, #credential-chooser-notification-icon) {
   list-style-image: url("icons/info-filled.svg") !important;
+}
+
+#password-notification-icon,
+#identity-credential-notification-icon,
+#credential-chooser-notification-icon {
+  list-style-image: url("icons/login.svg") !important;
+}
+
+/* Save card doorhanger (formautofill.css) */
+#autofill-credit-card-notification popupnotificationcontent > .desc-message-box > image {
+  list-style-image: url("icons/icon-credit-card-generic.svg") !important;
 }
 
 .focus-tab-by-prompt-icon {
@@ -2770,5 +2789,13 @@ select:where(:not([size], [multiple], .dropdownToolbarButton > select, .dropdown
 
   #more-settings[open] > summary > .twisty {
     background-image: url("icons/arrow-up-12.svg") !important;
+  }
+}
+
+/* Saved cards list (manageDialog.css): also in proton-content-icons.css */
+@-moz-document url-prefix("chrome://formautofill/content/") {
+  #credit-cards:not(.branded) > option::before,
+  #credit-cards.branded > option:not([cc-type="amex"], [cc-type="cartebancaire"], [cc-type="diners"], [cc-type="discover"], [cc-type="jcb"], [cc-type="mastercard"], [cc-type="mir"], [cc-type="unionpay"], [cc-type="visa"])::before {
+    background-image: url("icons/icon-credit-card-generic.svg") !important;
   }
 }

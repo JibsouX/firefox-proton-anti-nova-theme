@@ -481,7 +481,7 @@ moz-message-bar {
     #PersonalToolbar,
     toolbar,
     menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup),
-    panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)),
+    panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel, [style*="--panel-background-color"])),
     .urlbarView,
     #urlbar,
     .urlbar,
@@ -811,6 +811,40 @@ moz-message-bar {
   @media not (prefers-contrast) {
     :root[lwtheme]:not([theme-in-app]) {
       --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+    }
+
+    /* AMO themes: Proton values for the tokens Nova changes there
+       (accent, text, icon fill and panels keep their tokens-platform.css values) */
+    :root[lwtheme]:not([theme-in-app]) {
+      --toolbarbutton-icon-fill-attention-text: light-dark(var(--color-gray-20), var(--color-gray-90)) !important;
+      --button-background-color: color-mix(in srgb, currentColor 13%, transparent) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-primary-disabled: var(--button-background-color-primary) !important;
+      --button-border-color: transparent !important;
+      --card-header-background-color: transparent !important;
+      --border-color-interactive: color-mix(in srgb, currentColor 15%, var(--color-gray-60)) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --border-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --text-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+      --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
+      --icon-color-information: light-dark(var(--color-blue-60), var(--color-blue-20)) !important;
+      --icon-color-critical: light-dark(var(--color-red-60), var(--color-red-20)) !important;
+      --icon-color-success: light-dark(var(--color-green-60), var(--color-green-20)) !important;
+      --icon-color-warning: light-dark(var(--color-yellow-60), var(--color-yellow-20)) !important;
+      --background-color-information: light-dark(var(--color-blue-0), var(--color-blue-90)) !important;
+      --background-color-critical: light-dark(var(--color-red-0), var(--color-red-90)) !important;
+      --background-color-success: light-dark(var(--color-green-0), var(--color-green-90)) !important;
+      --background-color-warning: light-dark(var(--color-yellow-0), var(--color-yellow-90)) !important;
+    }
+
+    /* Theme-provided icons_attention color is set inline: keep it */
+    :root[lwtheme]:not([theme-in-app]):not([style*="--toolbarbutton-icon-fill-attention:"]) {
+      --toolbarbutton-icon-fill-attention: light-dark(var(--color-blue-60), var(--color-cyan-30)) !important;
     }
   }
 }
@@ -2492,6 +2526,10 @@ sidebar-opentabs-preview {
     --border-radius-circle: var(--border-radius-small, 4px) !important;
   }
 
+  sidebar-bookmark-row {
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
   sidebar-history,
   sidebar-bookmarks,
   sidebar-opentabs,
@@ -2668,6 +2706,8 @@ findbar .findbar-container {
 
 findbar .findbar-textbox:focus {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23) !important;
+  border-color: transparent !important;
+  outline-color: var(--toolbar-field-border-color-focus) !important;
 }
 
 findbar .findbar-find-previous,
@@ -2696,7 +2736,7 @@ findbar .findbar-closebutton {
 }
 
 @media not (forced-colors) {
-  :root[windowtype="Toolkit:PictureInPicture"] .slider::-moz-range-track {
+  :root[windowtype="Toolkit:PictureInPicture"] #playback-rate-slider::-moz-range-track {
     background-color: var(--color-gray-70, #5b5b66) !important;
   }
 }
