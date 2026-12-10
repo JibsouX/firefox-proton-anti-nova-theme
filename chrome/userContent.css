@@ -210,10 +210,14 @@
     --info-bar-margin: 4px !important;
   }
 
-  /* Color Tokens & Backgrounds (excludes forced-colors / native system theme) */
-  @media not ((forced-colors) or (-moz-native-theme)) {
-    :root,
-    :root.nova-tokens,
+  /* Color Tokens & Backgrounds (excludes forced-colors). In-content pages
+     load tokens-brand.css, which ignores (-moz-native-theme): they keep the
+     brand colors even with the Linux GTK theme, so only XUL dialogs (see the
+     mirrored block below) keep the native-theme guard, scoped on :root only
+     (component selectors must stay bare to match inside shadow trees). */
+  @media not (forced-colors) {
+    :root:where(:not(window), #contentAreaDownloadsView),
+    :root.nova-tokens:where(:not(window), #contentAreaDownloadsView),
     html.private {
       /* Native Proton Neutral Gray Palette (neutralizes Nova's darker #121114 / #252428 grays) */
       --color-gray-100: #15141a !important;
@@ -343,8 +347,8 @@
     }
 
     /* Preserve custom AMO theme ntp_background when [lwt-newtab] is set by contentTheme.js */
-    :root:not([lwt-newtab]),
-    :root.nova-tokens:not([lwt-newtab]) {
+    :root:not([lwt-newtab]):where(:not(window), #contentAreaDownloadsView),
+    :root.nova-tokens:not([lwt-newtab]):where(:not(window), #contentAreaDownloadsView) {
       --newtab-background-color: light-dark(#ffffff, #2b2a33) !important;
     }
 
@@ -365,8 +369,7 @@
     moz-message-bar:is(:not([type]), [type="info"]),
     .discopane-notice:is(:not([type]), [type="info"]) {
       --message-bar-background-color: var(--background-color-information) !important;
-      --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
-      --message-bar-icon-color: light-dark(#0061e0, #00cadb) !important;
+      --message-bar-icon-color: var(--icon-color-information) !important;
       --message-bar-icon-background-color: var(--background-color-information) !important;
     }
   }
@@ -491,7 +494,7 @@
     --input-color-space-padding-inline: var(--space-medium) !important;
   }
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     moz-toggle {
       --toggle-background-color-pressed: var(--color-accent-primary) !important;
       --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
@@ -553,6 +556,143 @@
     panel-list {
       --panel-list-border-color: var(--border-color-deemphasized) !important;
       --panel-list-box-shadow: var(--popup-box-shadow) !important;
+    }
+  }
+
+  /* XUL dialogs (preferences/dialogs/*.xhtml, fxaPairDevice.xhtml): they
+     load only global.css -> tokens-platform.css, whose colors Firefox drops
+     under (-moz-native-theme) (Linux GTK theme). Mirror of the :root color
+     tokens above for those documents: keep in sync. Component rules stay
+     bare selectors above so they keep reaching shadow trees. about:downloads
+     is a XUL window too but loads in-content/common.css, so it stays with
+     the pages above. */
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    :root:where(window:not(#contentAreaDownloadsView)) {
+      /* Native Proton Neutral Gray Palette (neutralizes Nova's darker #121114 / #252428 grays) */
+      --color-gray-100: #15141a !important;
+
+      /* Proton Canvas, Box, and Border Tokens:
+         - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
+         - Boxes & cards: #ffffff Light / #23222b Dark (preserves field/card contrast on #1c1b22) */
+      --in-content-page-background: light-dark(#ffffff, #1c1b22) !important;
+      --in-content-box-background: light-dark(#ffffff, #23222b) !important;
+      --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+      --table-border-color: color-mix(in srgb, currentColor 41%, transparent) !important;
+      --table-row-background-color-alternate: light-dark(#f0f0f4, #23222b) !important;
+      --input-background-color: light-dark(#ffffff, #42414d) !important;
+      --input-background-color-disabled: var(--button-background-color-disabled) !important;
+
+      /* Neutralize Nova gradient tokens across native pages (keeps custom New Tab wallpapers working) */
+      --toolbox-background-gradient: none !important;
+      --toolbox-background-gradient-leading: transparent !important;
+      --toolbox-background-gradient-trailing: transparent !important;
+      --fxview-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --fxview-background-color-secondary: light-dark(#ffffff, #42414d) !important;
+      --mr-welcome-background-gradient: none !important;
+      --mr-smart-window-background-gradient: none !important;
+
+      /* Proton Accent Colors (Replaces Nova Violet with Proton Blue & Cyan) */
+      --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+      --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+      --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+      --color-accent-primary-selected: var(--color-accent-primary) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+
+      /* Primary buttons, checkboxes, radio buttons, toggles and links */
+      --button-background-color-primary: var(--color-accent-primary) !important;
+      --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+      --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+      --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
+      --button-border-color-primary: transparent !important;
+      --link-color: var(--color-accent-primary) !important;
+      --link-color-hover: var(--color-accent-primary-hover) !important;
+      --link-color-active: var(--color-accent-primary-active) !important;
+
+      /* Neutral text & buttons (in-content Proton tokens-brand.css & tokens-shared.css values) */
+      --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
+      --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+      --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+      --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+      --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+      --button-background-color-ghost-disabled: transparent !important;
+      --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+      --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
+
+      /* Toggles */
+      --toggle-background-color-pressed: var(--color-accent-primary) !important;
+      --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+      --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+
+      /* Proton Icons, Status & Information Tokens (Neutralizes Nova Violet & Status Colors) */
+      --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+      --icon-color-accent-primary-desaturated: light-dark(#0061e0, #00cadb) !important;
+
+      /* Promo Banners */
+      --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+      --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+      /* Proton Card Tokens (Neutralizes Nova gray accordion header & restore Proton white card + 1px border) */
+      --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      --card-header-background-color: transparent !important;
+      --card-header-background-color-hover: var(--button-background-color-hover) !important;
+      --card-header-background-color-active: var(--button-background-color-active) !important;
+      --card-header-text-color: var(--button-text-color) !important;
+      --card-border: 1px solid var(--card-border-color) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --background-color-box: light-dark(#ffffff, #23222b) !important;
+        --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+        --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+        --button-border-color: transparent !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --button-text-color-ghost: currentColor !important;
+        --button-text-color-ghost-hover: currentColor !important;
+        --button-text-color-ghost-active: currentColor !important;
+        --button-text-color-ghost-disabled: currentColor !important;
+        --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+        --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+        --icon-color-information: light-dark(#0061e0, #00cadb) !important;
+        --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+        --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+        --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+        --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+        --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+        --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+        --card-header-border-color: transparent !important;
+        --card-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      }
     }
   }
 
@@ -654,7 +794,7 @@
   url-prefix("chrome://browser/content/aboutlogins/"),
   url-prefix("chrome://browser/content/asrouter/") {
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     html:not([dialogroot], [subdialog]),
     html:not([dialogroot], [subdialog]) > body {
       background-color: light-dark(#ffffff, #1c1b22) !important;
@@ -728,7 +868,7 @@
     display: none !important;
   }
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     .ai-controls-description,
     moz-card.ai-controls-description {
       --ai-controls-description-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
@@ -779,7 +919,7 @@
     background: var(--identity-icon-color) !important;
   }
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     .sticky-container,
     #view-content,
     .main-container {
@@ -938,7 +1078,7 @@
    4b. ABOUT:WELCOME
    -------------------------------------------------------------------------- */
 @-moz-document url-prefix("about:welcome") {
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     .screen,
     .container {
       background: var(--background-color-canvas, light-dark(#ffffff, #1c1b22)) !important;
@@ -972,9 +1112,167 @@
     border-radius: 8px !important;
   }
 
-  /* Top sites / shortcuts tiles */
+  /* Top sites / shortcuts tiles (Proton tile radius: --border-radius-large) */
   .top-site-outer .tile {
-    border-radius: 8px !important;
+    border-radius: var(--border-radius-large, 16px) !important;
+  }
+
+  /* Shortcuts layout (activity-stream.css): undo the .nova-enabled grid.
+     Proton: 120px cells, 64px tiles that never grow, rounded hover card,
+     3/6/8 columns. Columns follow the Nova content-grid container (the page
+     sidebars narrow it) so 120px cells always fit; the extra-row slots
+     (.nova-hide-for-xs / -s) are kept in sync with the column count. */
+  .nova-enabled .top-sites-list {
+    grid-template-columns: repeat(3, auto) !important;
+    column-gap: normal !important;
+    row-gap: var(--space-small) !important;
+  }
+
+  .nova-enabled .top-sites-list .nova-hide-for-xs,
+  .nova-enabled .top-sites-list .nova-hide-for-s {
+    display: none !important;
+  }
+
+  @container content-grid (inline-size >= 688px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(6, auto) !important;
+    }
+  }
+
+  @container content-grid (inline-size >= 928px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(8, auto) !important;
+    }
+
+    .nova-enabled .top-sites-list .nova-hide-for-xs {
+      display: inline-block !important;
+    }
+  }
+
+  @container content-grid (inline-size >= 1168px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(var(--top-sites-max-per-row, 8), auto) !important;
+    }
+
+    .nova-enabled .top-sites-list .nova-hide-for-s {
+      display: inline-block !important;
+    }
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer {
+    width: 120px !important;
+    margin-block-end: var(--space-medium) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .top-site-button {
+    display: block !important;
+    grid-template-rows: none !important;
+    padding: var(--space-large) var(--space-large) var(--space-small) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .tile {
+    align-self: auto !important;
+    width: calc(var(--size-item-large, 32px) * 2) !important;
+    height: calc(var(--size-item-large, 32px) * 2) !important;
+    transition: none !important;
+  }
+
+  .nova-enabled .top-site-outer .tile .top-site-icon {
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  .nova-enabled .top-site-outer .top-site-inner > a:focus .tile {
+    outline: none !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer .top-site-button:focus .tile {
+    outline: var(--focus-outline) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .title .title-label,
+  .nova-enabled .top-sites-list .top-site-outer .title.sponsored > .title-label {
+    width: 100px !important;
+    padding: 0 var(--space-xsmall) !important;
+    /* The 100px label is wider than the 88px button content box (120px cell
+       minus 2 x 16px padding) and overflowed to the inline-end only, shifting
+       the text off the tile axis: spread the overflow evenly on both sides */
+    margin-inline: calc((100% - 100px) / 2) !important;
+  }
+
+  .nova-enabled .top-site-outer .context-menu {
+    inset-block-start: calc(var(--space-large) + var(--space-xlarge)) !important;
+  }
+
+  .nova-enabled .top-site-outer .context-menu-button {
+    inset-inline-end: 0 !important;
+    inset-block-start: var(--space-medium) !important;
+    border: 0 !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+  }
+
+  .nova-enabled .top-site-outer .icon-pin-small {
+    inset-block-start: var(--space-small) !important;
+    inset-inline-start: var(--space-small) !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer :is(.context-menu-button, .icon-pin-small) {
+    color-scheme: inherit !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer .context-menu-button:focus-visible::after {
+    content: "" !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .context-menu-button {
+      transition: opacity 200ms !important;
+    }
+
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .icon-pin-small {
+      transition: none !important;
+    }
+  }
+
+  .nova-enabled :is(.add-button-hidden, .add-button-tile .add-button) {
+    inset-block-start: calc(var(--space-large) + var(--size-item-large, 32px)) !important;
+  }
+
+  .nova-enabled .add-button-tile {
+    min-height: 0 !important;
+  }
+
+  .nova-enabled .add-button-tile:only-child {
+    min-height: calc(96px + var(--space-small) * 7) !important;
+  }
+
+  @media not (forced-colors) {
+    /* Proton hover card behind the hovered/focused shortcut */
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) {
+      background: color-mix(in srgb, var(--button-text-color-hover) 14%, transparent) !important;
+    }
+
+    @media (prefers-contrast) {
+      :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) {
+        background: var(--background-color-box) !important;
+      }
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button {
+      fill: var(--newtab-button-text) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:hover {
+      background-color: var(--newtab-button-hover-background) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:hover:active,
+    .nova-enabled .top-site-outer.active .context-menu-button {
+      background-color: var(--newtab-button-active-background) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:focus-visible {
+      background-color: var(--newtab-button-focus-background) !important;
+    }
   }
 
   /* Pocket / Recommended stories cards */
@@ -983,14 +1281,14 @@
     border-radius: 8px !important;
   }
 
-  /* Context menus & customize popups */
-  .context-menu,
+  /* Customize popups (context menus keep the native Proton
+     --border-radius-small: 4px, see the Proton ramp above) */
   .modalOverlay .modal {
     border-radius: 8px !important;
   }
 
   /* Restore neutral text, shadow & Proton accent button on New Tab widgets */
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     .lists {
       --lists-text-color: color-mix(in srgb, var(--text-color) 70%, transparent) !important;
       --lists-button-background: var(--color-accent-primary) !important;
@@ -1012,7 +1310,7 @@
     border-radius: 8px !important;
   }
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     moz-card,
     moz-card.category {
       background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
@@ -1025,7 +1323,7 @@
    7. ABOUT:DOWNLOADS (Standalone Downloads View)
    -------------------------------------------------------------------------- */
 @-moz-document url-prefix("about:downloads") {
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     .downloadProgress {
       background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
     }
@@ -1050,7 +1348,7 @@
     --button-border-radius: var(--border-radius-medium, 8px) !important;
   }
 
-  @media not ((forced-colors) or (-moz-native-theme)) {
+  @media not (forced-colors) {
     #screenshots-component {
       --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
       --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
