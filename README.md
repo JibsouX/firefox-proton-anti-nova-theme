@@ -92,6 +92,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 
 4. **Restart Firefox:**
    - Fully quit and relaunch Firefox for all changes to take effect.
+   - **Windows tip:** Simply closing the window with `X` can sometimes leave a `firefox.exe` process running in the background, preventing the theme from loading. Use **Menu → Exit** (`Ctrl+Shift+Q`) or `about:support` → **Clear startup cache…** to restart cleanly—no Windows reboot needed.
 
 ---
 
@@ -148,7 +149,7 @@ All internal `@import` directives (`proton-icons.css`, `proton-content-icons.css
 ## Troubleshooting
 
 - **Icons appear solid black or missing (e.g., menu zoom `+`/`-` buttons in Dark Mode):** Make sure `svg.context-properties.content.enabled` is set to **`true`** in `about:config`, then restart Firefox.
-- **Changes don't show up after installing or updating:** Make sure `toolkit.legacyUserProfileCustomizations.stylesheets` is set to **`true`**, verify you are using the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), and run `about:support` → **Clear startup cache…**.
+- **Changes don't show up after installing or updating (especially on Windows):** Make sure `toolkit.legacyUserProfileCustomizations.stylesheets` is set to **`true`**, verify you are using the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), and make sure Firefox fully exited—on Windows, a lingering `firefox.exe` background process can prevent stylesheets from reloading. Instead of rebooting Windows, use **Menu → Exit** (`Ctrl+Shift+Q`), check Task Manager for any remaining `firefox.exe` process, or run `about:support` → **Clear startup cache…**.
 - **Brief Nova flash on startup (Windows):** Set `browser.startup.preXulSkeletonUI` to **`false`** in `about:config` (see [Windows Startup Tip](#optional-windows-only-prevent-the-brief-nova-flash-at-startup)).
 
 ---
