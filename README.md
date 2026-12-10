@@ -2,6 +2,20 @@
 
 A faithful CSS theme and icon pack that restores Firefox's classic **Proton** interface and iconography on modern Firefox builds where the **Nova** redesign is mandatory (**Firefox 162+**) or enabled by default.
 
+## Table of Contents
+
+| Section | What's inside |
+| :--- | :--- |
+| 1. [About This Project](#about-this-project) | Overview of what the theme restores and how it works |
+| 2. [Preview](#preview) | Video walkthrough of the theme |
+| 3. [What's Covered](#whats-covered) | Full list of restored Proton UI, icons, Screenshots & PDF.js features |
+| 4. [**Installation**](#installation) | **Required `about:config` flags** & step-by-step setup |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ [Windows Startup Tip](#optional-windows-only-prevent-the-brief-nova-flash-at-startup) | Disable the brief Nova flash on startup (Skeleton UI) |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ [Advanced (`@import`)](#advanced-using-alongside-existing-custom-css) | Use alongside your own `userChrome.css` / `userContent.css` |
+| 5. [**Troubleshooting**](#troubleshooting) | **Fix solid black icons**, startup cache & common setup issues |
+| 6. [Updating & Uninstalling](#updating--uninstalling) | How to update cleanly or revert to default Firefox |
+| 7. [Notes & License](#notes--license) | Technical notes & MPL-2.0 license |
+
 > [!IMPORTANT]
 > **Firefox 162+ Notice:** Starting with **Firefox 162.0**, `browser.nova.enabled` and `browser.newtabpage.activity-stream.nova.enabled` are **locked to `true`** in `about:config`—native Proton fallback is no longer available in Firefox itself, and Mozilla has begun removing native Proton paths from built-in icons.
 >
@@ -52,7 +66,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 
 ### Menus, Chrome, Internal Pages & PDF Viewer
 - **Browser Chrome:** Restores the classic Firefox Account banner in the application menu, native OS context menus alongside Proton-styled panels/popups, floating infobars, Trust Panel, Downloads panel, Findbar, Sidebar cards/splitters, docked DevTools border, Picture-in-Picture controls, and the labeled Private Browsing indicator.
-- **Internal Pages:** Applies Proton styling to built-in pages such as Settings (`about:preferences`), Add-ons (`about:addons`), New Tab / Home (`about:newtab`, `about:home`), Firefox View, Private Browsing (`about:privatebrowsing` with centered layout, classic gradient backdrop, and Proton search glass), Keyboard Shortcuts, and diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.)—while intentionally leaving `about:blank`, Reader Mode, and Developer Tools untouched.
+- **Internal Pages & Screenshots:** Applies Proton styling to built-in pages such as Settings (`about:preferences`), Add-ons (`about:addons`), New Tab / Home (`about:newtab`, `about:home`), Firefox View, Private Browsing (`about:privatebrowsing` with centered layout, classic gradient backdrop, and Proton search glass), Keyboard Shortcuts, diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.), and the built-in **Screenshots** overlay & preview modal (`⌘+Shift+S` / `Ctrl+Shift+S`)—while intentionally leaving regular websites, `about:blank`, Reader Mode, and Developer Tools untouched.
 - **Built-in PDF Viewer (`PDF.js`):** Restores the classic `32px` Proton PDF toolbar, `2px` buttons and zoom dropdown (with native Proton dropdown arrow), doorhanger arrows, responsive toolbar breakpoints, findbar, sidebar/thumbnails, signature cards, dialogs, vertical highlight color picker, comments, and sliders across all PDFs (`https://`, `file://`, `blob:`, `data:`).
 
 ---
@@ -61,11 +75,11 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 
 **Prerequisite:** Use the latest version of Firefox.
 
-1. **Enable custom stylesheets in Firefox:**
+1. **Enable custom stylesheets and SVG icon coloring in Firefox:**
    - Open a new tab and go to `about:config`.
    - Accept the warning if prompted.
    - Search for `toolkit.legacyUserProfileCustomizations.stylesheets` and set it to **`true`**.
-   - Search for `svg.context-properties.content.enabled` and set it to **`true`**.
+   - Search for `svg.context-properties.content.enabled` and set it to **`true`** *(required so Proton icons adapt to your theme colors instead of appearing solid black)*.
 
 2. **Open your Firefox profile folder:**
    - Go to `about:support`.
@@ -128,6 +142,14 @@ All internal `@import` directives (`proton-icons.css`, `proton-content-icons.css
 > **Tip (`git clone`):** You can also clone the repository directly into your profile's `chrome/` folder (`git clone https://github.com/JibsouX/firefox-proton-anti-nova-theme.git`) and update later with `git pull`. In that case, include the repository's `chrome/` directory in your import paths:
 > - `@import url("firefox-proton-anti-nova-theme/chrome/userChrome.css");`
 > - `@import url("firefox-proton-anti-nova-theme/chrome/userContent.css");`
+
+---
+
+## Troubleshooting
+
+- **Icons appear solid black or missing (e.g., menu zoom `+`/`-` buttons in Dark Mode):** Make sure `svg.context-properties.content.enabled` is set to **`true`** in `about:config`, then restart Firefox.
+- **Changes don't show up after installing or updating:** Make sure `toolkit.legacyUserProfileCustomizations.stylesheets` is set to **`true`**, verify you are using the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), and run `about:support` → **Clear startup cache…**.
+- **Brief Nova flash on startup (Windows):** Set `browser.startup.preXulSkeletonUI` to **`false`** in `about:config` (see [Windows Startup Tip](#optional-windows-only-prevent-the-brief-nova-flash-at-startup)).
 
 ---
 
