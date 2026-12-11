@@ -143,8 +143,8 @@ panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighl
   --urlbarview-row-padding-inline: var(--urlbar-icon-padding, 6px) !important;
   --urlbarview-top-pick-icon-size: 52px !important;
   --urlbarview-top-pick-icon-border-radius: var(--border-radius-small, 4px) !important;
-  --urlbarview-separator-char: "\2014" !important;
-  --urlbarview-separator-margin-inline: 0.4em !important;
+  --urlbarview-separator-char: "\2022" / "\2014" !important;
+  --urlbarview-separator-margin-inline: 0.6em !important;
 }
 
 /* Panel / popover corners: Proton 8px instead of Nova 24px pills
@@ -269,7 +269,7 @@ moz-message-bar {
 
 /* UI Density overrides (Proton values from tabs.css & variables.css) */
 :root[uidensity="compact"],
-:root[uidensity="compact"] :is(#TabsToolbar, #urlbar, .urlbar) {
+:root[uidensity="compact"] :is(#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, toolbar, #urlbar, .urlbar, .urlbarView, #searchbar) {
   --tab-min-height: 29px !important;
   --tab-padding-inline: 6px !important;
   --tab-group-line-toolbar-border-distance: 0px !important;
@@ -277,7 +277,7 @@ moz-message-bar {
 }
 
 :root[uidensity="touch"],
-:root[uidensity="touch"] :is(#TabsToolbar, #urlbar, .urlbar) {
+:root[uidensity="touch"] :is(#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, toolbar, #urlbar, .urlbar, .urlbarView, #searchbar) {
   --tab-min-height: 41px !important;
   --tab-group-label-size: 27px !important;
   --urlbar-height: max(34px, 1.4em) !important;
@@ -489,8 +489,8 @@ moz-message-bar {
   ) {
     /* Proton Accent Colors (Blue #0061e0 in Light, Cyan #00cadb/#00ddff in Dark - NOT Nova violet) */
     --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
-    --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
-    --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+    --color-accent-primary-hover: light-dark(#0250bb, var(--color-cyan-20)) !important;
+    --color-accent-primary-active: light-dark(#054096, var(--color-cyan-10)) !important;
     --color-accent-primary-selected: var(--color-accent-primary) !important;
     --link-color: var(--color-accent-primary) !important;
     --link-color-hover: var(--color-accent-primary-hover) !important;
@@ -518,9 +518,8 @@ moz-message-bar {
     --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
     --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
 
-    /* Focus Outline (Proton Blue #0061e0 in Light, Cyan #00ddff in Dark - NOT Nova Purple) */
-    --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
-    --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+    /* Focus Outline (color set below, outside prefers-contrast) */
+    --focus-outline:var(--focus-outline-width) solid var(--focus-outline-color) !important;
 
     /* Window Titlebar & Tabstrip Background (Official Native Proton: rgb(234, 234, 237) / #eaeaed in Light, #1c1b22 in Dark) */
     --toolbox-background-color: light-dark(rgb(234, 234, 237), rgb(28, 27, 34)) !important;
@@ -546,10 +545,10 @@ moz-message-bar {
     --tab-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
     --tab-background-color-selected: light-dark(#ffffff, rgba(106, 106, 120, 0.7)) !important;
     --tab-text-color-selected: light-dark(rgb(21, 20, 26), #ffffff) !important;
-    --tab-box-shadow-selected: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
-    --tab-border-color: transparent !important;
-    --tab-border-color-hover: transparent !important;
-    --tab-border-color-selected: transparent !important;
+    --tab-box-shadow-selected: var(--box-shadow-level-1) !important;
+    --tab-border-color: var(--toolbarbutton-outline-color) !important;
+    --tab-border-color-hover: var(--toolbarbutton-outline-color-hover) !important;
+    --tab-border-color-selected: var(--toolbarbutton-outline-color-selected) !important;
     --lwt-tab-line-color: transparent !important;
 
     /* Address Bar Field Background:
@@ -562,12 +561,12 @@ moz-message-bar {
 
     /* Toolbar Icons Color (Proton Slate Gray #5b5b66 in Light Mode, #fbfbfe in Dark) */
     --toolbarbutton-icon-fill: light-dark(#5b5b66, #fbfbfe) !important;
-    --toolbarbutton-icon-fill-active: light-dark(#15141a, #ffffff) !important;
+    --toolbarbutton-icon-fill-active: var(--toolbarbutton-icon-fill) !important;
     --toolbarbutton-icon-fill-attention: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
     --toolbarbutton-icon-fill-attention-text: light-dark(#f0f0f4, #1c1b22) !important;
 
     /* Toolbar Separators (suppresses Nova purple border, native Proton neutral) */
-    --chrome-content-separator-color: light-dark(rgba(21, 20, 26, 0.1), rgba(251, 251, 254, 0.1)) !important;
+    --chrome-content-separator-color: var(--card-border-color) !important;
     --tabs-navbar-separator-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3)) !important;
     --toolbarseparator-color: var(--text-color-deemphasized) !important;
 
@@ -581,7 +580,6 @@ moz-message-bar {
     --button-background-color-primary: var(--color-accent-primary) !important;
     --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
     --button-background-color-primary-active: var(--color-accent-primary-active) !important;
-    --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
     --button-text-color-primary: light-dark(#ffffff, rgb(43, 42, 51)) !important;
     --button-text-color-primary-hover: var(--button-text-color-primary) !important;
     --button-text-color-primary-active: var(--button-text-color-primary) !important;
@@ -596,36 +594,30 @@ moz-message-bar {
     --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
     --input-background-color-disabled: var(--button-background-color-disabled) !important;
 
-    /* Toolbar & Ghost Buttons Hovers (Neutral in both light & dark) */
-    --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
-    --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 18%, transparent) !important;
-
+    /* Toolbar buttons (ghost hover / active set below, outside prefers-contrast) */
+    --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+    --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
+    --button-background-color-primary-disabled: var(--button-background-color-primary) !important;
     --button-background-color-ghost: transparent !important;
-    --button-background-color-ghost-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
-    --button-background-color-ghost-active: color-mix(in srgb, currentColor 18%, transparent) !important;
     --button-background-color-ghost-disabled: transparent !important;
     --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
     --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
 
-    /* Menus & Subviews (.subviewbutton & panelUI items neutral hover) */
-    --button-background-color-menu-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
-    --button-background-color-menu-active: color-mix(in srgb, currentColor 18%, transparent) !important;
+    /* Menus & Subviews */
     --button-text-color-menu-hover: currentColor !important;
 
-    /* Neutral Grey Shadows & Urlbar / UrlbarView Colors */
-    --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45)) !important;
+    /* Shadows & urlbar / urlbarView colors */
+    --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.13)) !important;
     --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
-    --urlbar-icon-fill-opacity: 0.9 !important;
     --urlbar-box-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
-    --urlbar-box-background-color-focus: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1)) !important;
-    --urlbar-box-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
-    --urlbar-box-background-color-active: color-mix(in srgb, currentColor 18%, transparent) !important;
+    --urlbar-box-background-color-focus: light-dark(var(--button-background-color), color-mix(in srgb, currentColor 16%, transparent)) !important;
+    --urlbar-box-background-color-hover: light-dark(var(--button-background-color-hover), color-mix(in srgb, currentColor 22%, transparent)) !important;
+    --urlbar-box-background-color-active: var(--button-background-color-active) !important;
     --urlbar-box-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
     --urlbar-box-text-color-hover: var(--urlbar-box-text-color) !important;
     --urlbar-box-text-color-active: var(--urlbar-box-text-color) !important;
     --urlbar-box-text-color-focus: var(--urlbar-box-text-color) !important;
 
-    --urlbarview-separator-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
     --urlbarview-action-button-background-color: light-dark(
       color-mix(in srgb, var(--color-gray-20, #e0e0e6) 50%, transparent),
       color-mix(in srgb, currentColor 8.5%, transparent)
@@ -634,11 +626,8 @@ moz-message-bar {
       var(--color-gray-20, #e0e0e6),
       color-mix(in srgb, currentColor 17%, transparent)
     ) !important;
-    --urlbarview-background-color-selected: light-dark(#e0e0e6, rgb(43, 42, 51)) !important;
-    --urlbarview-text-color-selected: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
-    --urlbarview-text-color-secondary: color-mix(in srgb, currentColor 73%, transparent) !important;
     --urlbarview-text-color-action: light-dark(rgb(91, 91, 102), rgb(191, 191, 201)) !important;
-    --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), rgba(255, 255, 255, 0.1)) !important;
+    --panel-icon-fill: currentColor !important;
 
     /* Menu Promos & Banners (Suppresses Nova vibrant purple banners) */
     --panel-banner-item-icon-color: var(--color-accent-primary) !important;
@@ -671,6 +660,18 @@ moz-message-bar {
 
     /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
     @media not (prefers-contrast) {
+      --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+      --chrome-content-separator-color: light-dark(rgba(21, 20, 26, 0.1), rgba(251, 251, 254, 0.06)) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+      --button-background-color-menu-hover: var(--button-background-color-ghost-hover) !important;
+      --button-background-color-menu-active: var(--button-background-color-ghost-active) !important;
+      --urlbarview-separator-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+      --urlbarview-background-color-selected: light-dark(#e0e0e6, rgb(43, 42, 51)) !important;
+      --urlbarview-text-color-selected: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --urlbarview-text-color-secondary: color-mix(in srgb, currentColor 73%, transparent) !important;
+      --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), color-mix(in srgb, currentColor 20%, transparent)) !important;
       --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
       --text-color-deemphasized: light-dark(#5b5b66, #bfbfc9) !important;
       --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
@@ -691,11 +692,11 @@ moz-message-bar {
       --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
       --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
       --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
-      --icon-color-information: var(--color-accent-primary) !important;
+      --icon-color-information: light-dark(var(--color-blue-60), var(--color-blue-20)) !important;
       --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
       --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
       --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
-      --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+      --background-color-information: light-dark(var(--color-blue-0), var(--color-blue-90)) !important;
       --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
       --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
     }
@@ -706,6 +707,14 @@ moz-message-bar {
     :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
     :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
       --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
+    }
+  }
+
+  /* Proton urlbar icon opacity: 0.72, raised to 1 below for dark (urlbar.tokens.css) */
+  @media not (prefers-contrast) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
+      --urlbar-icon-fill-opacity: 0.72 !important;
     }
   }
 
@@ -840,6 +849,16 @@ moz-message-bar {
       --background-color-critical: light-dark(var(--color-red-0), var(--color-red-90)) !important;
       --background-color-success: light-dark(var(--color-green-0), var(--color-green-90)) !important;
       --background-color-warning: light-dark(var(--color-yellow-0), var(--color-yellow-90)) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+      --tab-icon-fill-loading: var(--color-blue-50) !important;
+      --urlbarview-action-button-background-color: color-mix(in srgb, currentColor 8.5%, transparent) !important;
+      --urlbarview-action-button-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+    }
+
+    :root[lwtheme]:not([theme-in-app]) :is(#urlbar, .urlbar) {
+      --urlbar-box-background-color-hover: light-dark(var(--button-background-color-hover), color-mix(in srgb, currentColor 22%, transparent)) !important;
+      --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
     }
 
     /* Theme-provided icons_attention color is set inline: keep it */
@@ -1154,12 +1173,6 @@ moz-message-bar {
 
   :root[lwtheme]:not([theme-in-app]) .tabbrowser-tab[usercontextid] {
     --tab-border-color-selected: var(--lwt-tab-line-color, currentColor) !important;
-  }
-
-  @media not (-moz-native-theme) {
-    :root:is([theme-in-app], :not([lwtheme])) .tabbrowser-tab[usercontextid] {
-      --tab-border-color-selected: transparent !important;
-    }
   }
 
   .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background[multiselected] {
@@ -2814,6 +2827,11 @@ findbar .findbar-closebutton {
       border-bottom-color: var(--toolbar-background-color) !important;
     }
   }
+}
+
+/* No titlebar color fade on window activation (content-area.css) */
+#navigator-toolbox {
+  transition: none !important;
 }
 
 #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
