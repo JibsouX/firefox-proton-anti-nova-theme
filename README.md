@@ -29,8 +29,8 @@ Mozilla's **Nova** redesign introduces pill-shaped buttons, wider corner radii, 
 
 **What it does:**
 - Restores the classic Proton visual language across the entire browser interface (`userChrome.css`).
-- Replaces Nova's icons with the original Proton vector icons across both the browser chrome and internal pages (`proton-icons.css`, `proton-content-icons.css` + `icons/`).
-- Brings internal Firefox pages back in line with Proton's clean styling (`userContent.css`).
+- Replaces Nova's icons with the original Proton vector icons across the browser chrome, modal subdialogs, and internal pages (`proton-icons.css`, `proton-content-icons.css` + `icons/`).
+- Brings internal Firefox pages and modal subdialogs back in line with Proton's clean styling (`userContent.css`, `proton-incontent-colors.css`).
 - Restores the native Proton UI for Firefox's built-in PDF.js viewer (`proton-pdfjs.css`), even with `pdfjs.enableNova` enabled, without affecting regular websites.
 - Works purely through Firefox's built-in user stylesheets—no browser binaries or internal archives need to be modified.
 
@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 ## What's Covered
 
 ### Design System & Themes
-- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes (preserving theme colors and `icons_attention` while neutralizing Nova violet leaks), Linux GTK/system themes (with full Proton colors on internal pages without needing to disable `browser.theme.native-theme`), and High Contrast (`forced-colors` / `prefers-contrast`) modes.
+- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes (preserving theme colors and `icons_attention` while neutralizing Nova violet leaks), Linux GTK/system themes (with full Proton colors on internal pages and modal subdialogs without needing to disable `browser.theme.native-theme`, while standalone OS XUL windows continue respecting GTK), and High Contrast (`forced-colors` / `prefers-contrast`) modes.
 - **Classic Proton Colors:** Replaces Nova's violet tints and pastel gradients with Proton's neutral surfaces, signature blue/cyan accents, and authentic 50% translucent address bar focus ring across macOS, Windows, and Linux.
 - **Balanced Proportions:** Reverts Nova's heavily rounded pill shapes and oversized popups back to Proton's tighter, more restrained corners, and restores square web viewport corners (plus classic Split View styling).
 - **UI Densities & Platforms:** Designed and tested primarily on macOS, with full cross-platform support for Windows, Linux, and Normal, Compact, and Touch densities.
@@ -61,13 +61,13 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 - **Results Dropdown (`UrlbarView`):** Restores Proton's top separator line, classic title/URL separator, title-aligned favicons and `12px` bookmark/pinned badges (including two-line wrap mode), square rich-suggestion icons, Actions mode buttons, selection highlights, and Proton-styled switch-to-tab, container name, and tab group chips.
 
 ### Complete Proton Icon Pack
-- Includes a curated local set of **227 pure Proton SVG icons** covering navigation controls, toolbar buttons, sidebar toggles (left and right positions), tab strip actions, address bar controls, search sources, findbar buttons, context/application menus, container pickers, doorhangers (passwords, saved cards, extensions, WebRTC), print preview, and internal Firefox pages.
+- Includes a curated local set of **227 pure Proton SVG icons** covering navigation controls, toolbar buttons, sidebar toggles (left and right positions), tab strip actions, address bar controls, search sources, findbar buttons, context/application menus, container pickers, doorhangers (passwords, saved cards, extensions, WebRTC), print preview, modal subdialogs, and internal Firefox pages.
 - Dynamically adapts icon colors to your active theme while preserving colored states (such as bookmarked stars, active downloads, translation indicators, saved credit card brand logos, and security icons).
 
 ### Menus, Chrome, Internal Pages & PDF Viewer
 - **Browser Chrome & Extension Popups:** Restores the classic Firefox Account banner in the application menu, native OS context menus alongside Proton-styled panels/popups, `8px` extension popup corners while preserving dynamic extension backgrounds, floating infobars, Trust Panel, Downloads panel, Findbar (height, focus outline & shadow), Sidebar cards/splitters (including expand-on-hover hairline borders and `8px` bookmark rows), docked DevTools border, Picture-in-Picture controls (including audio toggle and speed slider track), and the labeled Private Browsing indicator.
 - **New Tab & Home (`about:newtab`, `about:home`):** Restores Proton's `120px` shortcut columns, fixed `64px` tiles, and rounded hover cards, aligns story cards, `…` buttons, widget frames, and the idle Focus Timer play button with Proton, fixes Picture of the Day stacking under the sticky search bar, and preserves custom user wallpapers by default.
-- **Internal Pages & Screenshots:** Applies Proton styling across built-in pages—including Settings (`about:preferences`), Add-ons (`about:addons`), Firefox View, Private Browsing (`about:privatebrowsing` with restored info title, `52px` search bar, classic gradient backdrop, and Proton search glass), Onboarding (`about:welcome` flair badges and controls), Keyboard Shortcuts, diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.), and the built-in **Screenshots** overlay & preview modal (`⌘+Shift+S` / `Ctrl+Shift+S`)—while leaving regular websites, `about:blank`, Reader Mode, and Developer Tools untouched.
+- **Internal Pages, Modal Subdialogs & Screenshots:** Applies Proton styling across built-in pages—including Settings (`about:preferences`), Add-ons (`about:addons`), Firefox View, Private Browsing (`about:privatebrowsing` with restored info title, `52px` search bar, classic gradient backdrop, and Proton search glass), Onboarding (`about:welcome` flair badges and controls), Keyboard Shortcuts, diagnostic pages (`about:support`, `about:config`, `about:asrouter`, etc.), Preferences and chrome modal subdialogs (Connection Settings, HTTPS-Only/DoH exceptions, Certificates, Clear Data / `Ctrl+Shift+Del`, Saved Addresses & Payment Methods, Print Preview `Ctrl+P`, Bookmark Properties, Forget About This Site, prompts, etc.), and the built-in **Screenshots** overlay & preview modal (`⌘+Shift+S` / `Ctrl+Shift+S`)—while leaving regular websites, `about:blank`, Reader Mode, and Developer Tools untouched.
 - **Built-in PDF Viewer (`PDF.js`):** Restores the classic `32px` Proton PDF toolbar, `2px` buttons and zoom dropdown (with native Proton dropdown arrow), doorhanger arrows, responsive toolbar breakpoints, findbar, sidebar/thumbnails, signature cards, dialogs, vertical highlight color picker, comments, and sliders across all PDFs (`https://`, `file://`, `blob:`, `data:`).
 
 ---
@@ -121,6 +121,7 @@ chrome/
 └── firefox-proton-anti-nova-theme/
     ├── userChrome.css
     ├── userContent.css
+    ├── proton-incontent-colors.css
     ├── proton-icons.css
     ├── proton-content-icons.css
     ├── proton-pdfjs.css
@@ -139,7 +140,7 @@ chrome/
 @import url("firefox-proton-anti-nova-theme/userContent.css");
 ```
 
-All internal `@import` directives (`proton-icons.css`, `proton-content-icons.css`, `proton-pdfjs.css`) and `icons/` paths resolve relative to the theme's own files automatically, keeping your personal rules completely separate.
+All internal `@import` directives (`proton-incontent-colors.css`, `proton-icons.css`, `proton-content-icons.css`, `proton-pdfjs.css`) and `icons/` paths resolve relative to the theme's own files automatically, keeping your personal rules completely separate.
 
 > **Tip (`git clone`):** You can also clone the repository directly into your profile's `chrome/` folder (`git clone https://github.com/JibsouX/firefox-proton-anti-nova-theme.git`) and update later with `git pull`. In that case, include the repository's `chrome/` directory in your import paths:
 > - `@import url("firefox-proton-anti-nova-theme/chrome/userChrome.css");`
@@ -167,4 +168,4 @@ All internal `@import` directives (`proton-icons.css`, `proton-content-icons.css
 - **Known Limitations on Firefox 162+:** Some elements are rebuilt by Firefox's JavaScript and cannot be reverted through CSS alone—namely the internal layout of the New Tab Focus Timer and Weather widgets, the new Clocks widget, updated `about:privatebrowsing` text strings, the redesigned `about:preferences` DOM layout, and in-page HTML5 video controls / web Picture-in-Picture overlays.
 - **Intentional Additions Kept:** The Light/Dark/System mode switcher and theme picker in `about:addons` are intentionally kept available and styled with Proton corner radii.
 - Built against Firefox's native Proton design tokens and SVG assets.
-- Original Firefox icons and derived styles are subject to the **Mozilla Public License 2.0 (MPL-2.0)**.
+- Licensed under the **[Mozilla Public License 2.0 (MPL-2.0)](LICENSE)**.
