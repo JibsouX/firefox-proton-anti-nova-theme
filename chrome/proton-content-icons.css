@@ -75,7 +75,14 @@
   url-prefix("chrome://browser/content/aboutlogins/"),
   url-prefix("chrome://browser/content/asrouter/"),
   url-prefix("chrome://browser/content/genai/"),
-  url-prefix("chrome://browser/content/screenshots/") {
+  url-prefix("chrome://browser/content/screenshots/"),
+  url-prefix("chrome://browser/content/sanitize_v2.xhtml"),
+  url-prefix("chrome://browser/content/search/addEngine.xhtml"),
+  url-prefix("chrome://formautofill/content/"),
+  url-prefix("chrome://pippki/content/"),
+  url-prefix("chrome://mozapps/content/preferences/"),
+  url-prefix("chrome://mozapps/content/update/"),
+  url-prefix("chrome://global/content/appPicker.xhtml") {
 
   /* ------------------------------------------------------------------------
      1. <img> Icons Across Shadow DOM & Light DOM (moz-page-nav-button,

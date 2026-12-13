@@ -8,6 +8,7 @@
 
 /* 1. IMPORT PROTON ICONS */
 @import url("proton-icons.css");
+@import url("proton-incontent-colors.css");
 
 /* --------------------------------------------------------------------------
    2. GLOBAL DESIGN SYSTEM TOKENS & PLATFORM THEME (Proton Values)
@@ -473,8 +474,8 @@ moz-message-bar {
 }
 
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) :is(
     #navigator-toolbox,
     #nav-bar,
     #TabsToolbar,
@@ -704,42 +705,42 @@ moz-message-bar {
 
   /* Native Proton high-contrast override for address bar focus border (tokens-shared.css:651) */
   @media (prefers-contrast) {
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) :is(#urlbar, .urlbar) {
       --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
     }
   }
 
   /* Proton urlbar icon opacity: 0.72, raised to 1 below for dark (urlbar.tokens.css) */
   @media not (prefers-contrast) {
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) :is(#urlbar, .urlbar) {
       --urlbar-icon-fill-opacity: 0.72 !important;
     }
   }
 
   /* Native Proton icon opacity in dark mode (tokens.css) */
   @media (prefers-color-scheme: dark) {
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwt-toolbar="light"]),
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwt-toolbar="light"]) :is(#urlbar, .urlbar) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]):not([lwt-toolbar="light"]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]):not([lwt-toolbar="light"]) :is(#urlbar, .urlbar) {
       --urlbar-icon-fill-opacity: 1 !important;
     }
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#urlbar, .urlbar) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#urlbar, .urlbar) {
     --urlbar-icon-fill-opacity: 1 !important;
   }
 
   @media -moz-pref("browser.theme.dark-private-windows") {
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]),
-    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#urlbar, .urlbar) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog])[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog])[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#urlbar, .urlbar) {
       --urlbar-icon-fill-opacity: 1 !important;
     }
   }
 
   /* Web Components Color Tokens in Chrome UI (targets hosts to override Shadow DOM :host Nova blocks) */
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-toggle {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-toggle {
     --toggle-background-color-pressed: var(--color-accent-primary) !important;
     --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
     --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
@@ -752,46 +753,46 @@ moz-message-bar {
     --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-badge {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-badge {
     --badge-background-color-filled: light-dark(oklch(48% 0.2 145), oklch(69% 0.19 145)) !important;
     --badge-border-color: var(--border-color) !important;
     --badge-text-color: var(--text-color-deemphasized) !important;
     --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-message-bar {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-message-bar {
     --message-bar-background-color-critical: var(--background-color-critical) !important;
     --message-bar-background-color-success: var(--background-color-success) !important;
     --message-bar-background-color-warning: var(--background-color-warning) !important;
     --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-message-bar:is(:not([type]), [type="info"]) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-message-bar:is(:not([type]), [type="info"]) {
     --message-bar-background-color: var(--background-color-information) !important;
     --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
     --message-bar-icon-color: var(--color-accent-primary) !important;
     --message-bar-icon-background-color: var(--background-color-information) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) panel-list {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) panel-list {
     --panel-list-border-color: var(--border-color-deemphasized) !important;
     --panel-list-box-shadow: var(--popup-box-shadow) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-input-color {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-input-color {
     --input-color-background-color: var(--button-background-color-ghost) !important;
     --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
     --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
   }
 
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-select {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) moz-select {
     --select-border-color: var(--button-border-color, transparent) !important;
     --select-border-color-hover: var(--button-border-color-hover, transparent) !important;
     --select-border-color-disabled: var(--button-border-color-disabled, transparent) !important;
   }
 
   /* Nova promos in menus (Help: moz-promo, History/Bookmarks: sync-promo -> Shadow DOM moz-promo) */
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(moz-promo, sync-promo) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([subdialog]) :is(moz-promo, sync-promo) {
     --promo-background-color: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
     --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
     --promo-border-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;

@@ -1666,12 +1666,25 @@ treechildren::-moz-tree-image(title, query, folder) {
 }
 
 /* --------------------------------------------------------------------------
-   14. Chrome Sidebars & Lit Web Components (sidebar/*, megalist/*, genai/*, browser.xhtml)
+   14. Chrome Sidebars, Subdialogs & Lit Web Components (sidebar/*, megalist/*, genai/*, browser.xhtml)
    -------------------------------------------------------------------------- */
 @-moz-document
   url-prefix("chrome://browser/content/sidebar/"),
   url-prefix("chrome://browser/content/browser.xhtml"),
   url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/sanitize_v2.xhtml"),
+  url-prefix("chrome://global/content/print.html"),
+  url-prefix("chrome://global/content/commonDialog.xhtml"),
+  url-prefix("chrome://global/content/selectDialog.xhtml"),
+  url-prefix("chrome://global/content/resetProfile.xhtml"),
+  url-prefix("chrome://mozapps/content/handling/"),
+  url-prefix("chrome://browser/content/places/bookmarkProperties.xhtml"),
+  url-prefix("chrome://browser/content/places/clearDataForSite.xhtml"),
+  url-prefix("chrome://browser/content/migration/"),
+  url-prefix("chrome://browser/content/textrecognition/"),
+  url-prefix("chrome://browser/content/qrcode/"),
+  url-prefix("chrome://browser/content/sharing/"),
+  url-prefix("chrome://browser/content/spotlight.html"),
   url-prefix("chrome://browser/content/genai/") {
   img[src="chrome://browser/skin/controlcenter/3rdpartycookies.svg"] {
     content: url("icons/3rdpartycookies.svg") !important;
@@ -2432,6 +2445,19 @@ treechildren::-moz-tree-image(title, query, folder) {
 @-moz-document
   url-prefix("chrome://browser/content/sidebar/"),
   url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/sanitize_v2.xhtml"),
+  url-prefix("chrome://global/content/print.html"),
+  url-prefix("chrome://global/content/commonDialog.xhtml"),
+  url-prefix("chrome://global/content/selectDialog.xhtml"),
+  url-prefix("chrome://global/content/resetProfile.xhtml"),
+  url-prefix("chrome://mozapps/content/handling/"),
+  url-prefix("chrome://browser/content/places/bookmarkProperties.xhtml"),
+  url-prefix("chrome://browser/content/places/clearDataForSite.xhtml"),
+  url-prefix("chrome://browser/content/migration/"),
+  url-prefix("chrome://browser/content/textrecognition/"),
+  url-prefix("chrome://browser/content/qrcode/"),
+  url-prefix("chrome://browser/content/sharing/"),
+  url-prefix("chrome://browser/content/spotlight.html"),
   url-prefix("chrome://browser/content/genai/") {
   #input[type="search"].with-icon {
     background-image: url("icons/search-textbox.svg") !important;
