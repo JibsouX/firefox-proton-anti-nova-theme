@@ -2243,8 +2243,7 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   display: none !important;
 }
 
-/* App menu items border radius */
-.panel-subview-body .subviewbutton,
+/* Context menu items border radius */
 menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menuitem,
 menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menu {
   border-radius: var(--panel-menuitem-border-radius, 4px) !important;
@@ -2256,17 +2255,8 @@ menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup
   border-radius: 0 !important;
 }
 
-/* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
+/* Native checkboxes & radio buttons (Proton accent guarded for AMO/native/HCM) */
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:not([disabled]) {
-    background-color: var(--button-background-color-menu-hover) !important;
-    color: var(--button-text-color-menu-hover) !important;
-  }
-
-  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:active:not([disabled]) {
-    background-color: var(--button-background-color-menu-active) !important;
-  }
-
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) input[type="checkbox"]:checked,
   :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) input[type="radio"]:checked {
     accent-color: var(--color-accent-primary) !important;
@@ -3005,9 +2995,68 @@ notification-message.infobar::before {
 }
 
 /* --------------------------------------------------------------------------
-   14. SYSTEM THEME (-moz-native-theme header bar colors)
+   14. SYSTEM THEME (-moz-native-theme header bar, buttons & status colors)
    -------------------------------------------------------------------------- */
 @media (-moz-native-theme) and (not (forced-colors)) {
+  /* Proton values for the tokens-foundation-nova layer, still active with the
+     system theme (accent, text and panels keep their system colors). :where()
+     keeps the in-content values of proton-incontent-colors.css on the pages it
+     covers (AI chat sidebar) */
+  :where(:root:not([lwtheme], [subdialog])) {
+    --button-background-color: color-mix(in srgb, currentColor 13%, transparent) !important;
+    --button-background-color-muted: var(--button-background-color) !important;
+    --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+    --button-background-color-muted-active: var(--button-background-color-active) !important;
+    --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+    --button-background-color-primary-disabled: var(--button-background-color-primary) !important;
+    --button-background-color-destructive: light-dark(var(--color-red-60), var(--color-red-30)) !important;
+    --button-background-color-destructive-hover: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+    --button-background-color-destructive-active: light-dark(var(--color-red-80), var(--color-red-10)) !important;
+    --button-text-color-destructive: light-dark(var(--color-white), var(--color-gray-100)) !important;
+    --button-text-color-destructive-disabled: var(--button-text-color-destructive) !important;
+    --button-text-color-destructive-selected: var(--button-text-color-destructive-active) !important;
+    --input-background-color-disabled: var(--button-background-color-disabled) !important;
+    --card-header-background-color: transparent !important;
+    --border-color-interactive-hover: var(--border-color-interactive) !important;
+    --border-color-interactive-active: var(--border-color-interactive) !important;
+    --border-color-interactive-disabled: var(--border-color-interactive) !important;
+    --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
+    --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+    --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+    --tab-icon-fill-loading: var(--color-blue-50) !important;
+  }
+
+  /* Redefined by tokens-prefers-contrast: keep Firefox values there */
+  @media not (prefers-contrast) {
+    :where(:root:not([lwtheme], [subdialog])) {
+      --button-border-color: transparent !important;
+      --border-color-interactive: color-mix(in srgb, currentColor 15%, var(--color-gray-60)) !important;
+      --border-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --text-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+      --icon-color-information: light-dark(var(--color-blue-60), var(--color-blue-20)) !important;
+      --icon-color-critical: light-dark(var(--color-red-60), var(--color-red-20)) !important;
+      --icon-color-success: light-dark(var(--color-green-60), var(--color-green-20)) !important;
+      --icon-color-warning: light-dark(var(--color-yellow-60), var(--color-yellow-20)) !important;
+      --background-color-information: light-dark(var(--color-blue-0), var(--color-blue-90)) !important;
+      --background-color-critical: light-dark(var(--color-red-0), var(--color-red-90)) !important;
+      --background-color-success: light-dark(var(--color-green-0), var(--color-green-90)) !important;
+      --background-color-warning: light-dark(var(--color-yellow-0), var(--color-yellow-90)) !important;
+    }
+
+    /* Status-colored message bars (Nova: neutral box background) */
+    :where(:root:not([lwtheme], [subdialog]) moz-message-bar:is(:not([type]), [type="info"])) {
+      --message-bar-background-color: var(--background-color-information) !important;
+    }
+
+    :where(:root:not([lwtheme], [subdialog]) moz-message-bar) {
+      --message-bar-background-color-critical: var(--background-color-critical) !important;
+      --message-bar-background-color-success: var(--background-color-success) !important;
+      --message-bar-background-color-warning: var(--background-color-warning) !important;
+      --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
+    }
+  }
+
   :root#main-window:not([lwtheme]) {
     --toolbox-background-color: -moz-headerbar !important;
     --toolbox-background-color-inactive: -moz-headerbarinactive !important;
