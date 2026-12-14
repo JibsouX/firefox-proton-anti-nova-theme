@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 ## What's Covered
 
 ### Design System & Themes
-- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes (preserving theme colors and `icons_attention` while neutralizing Nova violet leaks), Linux GTK/system themes (with full Proton colors on internal pages and modal subdialogs without needing to disable `browser.theme.native-theme`, while standalone OS XUL windows continue respecting GTK), and High Contrast (`forced-colors` / `prefers-contrast`) modes.
+- **Full Theme Support:** Works seamlessly with Light Mode, Dark Mode, System Auto, and Private Browsing windows (restoring neutral Proton dark chrome and sidebars while respecting `browser.theme.dark-private-windows`), as well as custom AMO themes (preserving theme colors and `icons_attention` while neutralizing Nova violet leaks), Linux GTK/system themes (restoring Proton chrome tokens, buttons, and status banners under GTK alongside full Proton colors on internal pages and modal subdialogs without needing to disable `browser.theme.native-theme`, while standalone OS XUL windows continue respecting GTK), and High Contrast (`forced-colors` / `prefers-contrast`) modes.
 - **Classic Proton Colors:** Replaces Nova's violet tints and pastel gradients with Proton's neutral surfaces, signature blue/cyan accents, and authentic 50% translucent address bar focus ring across macOS, Windows, and Linux.
 - **Balanced Proportions:** Reverts Nova's heavily rounded pill shapes and oversized popups back to Proton's tighter, more restrained corners, and restores square web viewport corners (plus classic Split View styling).
 - **UI Densities & Platforms:** Designed and tested primarily on macOS, with full cross-platform support for Windows, Linux, and Normal, Compact, and Touch densities.
@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 
 ### Address Bar & Search
 - **Classic Megabar:** Restores Proton's translucent focus outline, clean expansion geometry, neutral drop shadow, native icon contrast, flat search engine switcher, and properly sized/colored active Translation badges.
-- **Results Dropdown (`UrlbarView`):** Restores Proton's top separator line, classic title/URL separator, title-aligned favicons and `12px` bookmark/pinned badges (including two-line wrap mode), square rich-suggestion icons, Actions mode buttons, selection highlights, and Proton-styled switch-to-tab, container name, and tab group chips.
+- **Results Dropdown (`UrlbarView`):** Restores Proton's top separator line, classic title/URL separator, title-aligned favicons with Proton-colored link-type badges (bookmark star, history clock, open/synced tab, and pinned indicators on Firefox 162, adapting automatically for contrast under AMO, Linux GTK, and High Contrast themes, including two-line wrap mode), square rich-suggestion icons, Actions mode buttons, selection highlights, and Proton-styled switch-to-tab, container name, and tab group chips.
 
 ### Complete Proton Icon Pack
 - Includes a curated local set of **227 pure Proton SVG icons** covering navigation controls, toolbar buttons, sidebar toggles (left and right positions), tab strip actions, address bar controls, search sources, findbar buttons, context/application menus, container pickers, doorhangers (passwords, saved cards, extensions, WebRTC), print preview, modal subdialogs, and internal Firefox pages.
@@ -166,6 +166,6 @@ All internal `@import` directives (`proton-incontent-colors.css`, `proton-icons.
 ## Notes & License
 
 - **Known Limitations on Firefox 162+:** Some elements are rebuilt by Firefox's JavaScript and cannot be reverted through CSS alone—namely the internal layout of the New Tab Focus Timer and Weather widgets, the new Clocks widget, updated `about:privatebrowsing` text strings, the redesigned `about:preferences` DOM layout, and in-page HTML5 video controls / web Picture-in-Picture overlays.
-- **Intentional Additions Kept:** The Light/Dark/System mode switcher and theme picker in `about:addons` are intentionally kept available and styled with Proton corner radii.
+- **Intentional Additions Kept:** The Light/Dark/System mode switcher and theme picker in `about:addons` (styled with Proton corner radii) and Firefox 162's address bar link-type badges (bookmark, history, open/synced tab, and pinned—recolored to Proton blue/cyan) are intentionally kept available.
 - Built against Firefox's native Proton design tokens and SVG assets.
 - Licensed under the **[Mozilla Public License 2.0 (MPL-2.0)](LICENSE)**.
