@@ -671,6 +671,7 @@ moz-message-bar {
       --urlbarview-separator-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
       --urlbarview-background-color-selected: light-dark(#e0e0e6, rgb(43, 42, 51)) !important;
       --urlbarview-text-color-selected: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --omni-urlbarview-badge-color-selected: var(--link-color);
       --urlbarview-text-color-secondary: color-mix(in srgb, currentColor 73%, transparent) !important;
       --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), color-mix(in srgb, currentColor 20%, transparent)) !important;
       --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
@@ -1819,29 +1820,10 @@ menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
   }
 }
 
-/* Restore Proton unmasked favicons & 12px bookmark/pinned type badges (view-nova.css -> view-proton.css) */
-.urlbarView-row > .urlbarView-row-inner > .urlbarView-favicon {
-  mask-image: none !important;
-}
-
-.urlbarView-row > .urlbarView-row-inner > .urlbarView-type-icon {
-  width: var(--icon-size-xsmall, 12px) !important;
-  height: var(--icon-size-xsmall, 12px) !important;
-  margin-top: var(--urlbarview-favicon-size, 16px) !important;
-  margin-inline-start: calc(var(--urlbarview-icon-margin-start) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
-  background-size: contain !important;
-  stroke: var(--toolbar-field-background-color-focus) !important;
-  background-image: none !important;
-}
-
-.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-type-icon {
-  background-image: url("chrome://browser/skin/bookmark-12.svg") !important;
-  fill: var(--toolbarbutton-icon-fill-attention) !important;
-}
-
-.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-type-icon {
-  background-image: url("chrome://browser/skin/pin-12.svg") !important;
-  fill: light-dark(rgb(91, 91, 102), rgb(251, 251, 254)) !important;
+/* Favicon type badges (view-nova.css): keep the link color on the neutral Proton
+   selection, text color elsewhere */
+.urlbarView-row[selected] > .urlbarView-row-inner > .urlbarView-type-icon {
+  fill: var(--omni-urlbarview-badge-color-selected, currentColor) !important;
 }
 
 /* Tab group chiclets in urlbar suggestions: Proton palette instead of Nova */
@@ -3098,19 +3080,19 @@ notification-message.infobar::before {
 }
 
 /* Non-rich rows: favicon and type badge pinned to the title line
-   (badge image, size and colors: Section 6) */
-.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) {
+   (24px badge box overlapping the favicon mask, see view-nova.css) */
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]):not([icon-size], [top-pick-type]) {
   --omni-urlbarview-favicon-offset: max(0px, (1.4em - var(--urlbarview-favicon-size, 16px)) / 2);
 }
 
-.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-favicon {
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]):not([icon-size], [top-pick-type]) > .urlbarView-row-inner > .urlbarView-favicon {
   align-self: flex-start !important;
   margin-block-start: var(--omni-urlbarview-favicon-offset) !important;
 }
 
-.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-type-icon {
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]):not([icon-size], [top-pick-type]) > .urlbarView-row-inner > .urlbarView-type-icon {
   align-self: flex-start !important;
-  margin-top: calc(var(--omni-urlbarview-favicon-offset) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
+  margin-top: calc(var(--omni-urlbarview-favicon-offset) + var(--urlbarview-favicon-mask-position, -4px)) !important;
 }
 
 /* [wrap] mode: URL 2px below the title */
