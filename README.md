@@ -84,7 +84,7 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
 
 2. **Open your Firefox profile folder:**
    - Go to `about:support`.
-   - Find the **Profile Folder** row and click **Open Folder** (or **Show in Finder** on macOS).
+   - Find the **Profile Folder** row (called **Profile Directory** on Linux) and click **Open Folder** (Windows), **Show in Finder** (macOS), or **Open Directory** (Linux).
 
 3. **Install the theme:**
    - Go to the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), scroll down to **Assets**, and download **`chrome.zip`** (or download the repository ZIP from the green **`<> Code`** button).
