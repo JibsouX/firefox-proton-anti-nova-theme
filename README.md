@@ -82,9 +82,14 @@ https://github.com/user-attachments/assets/ae886d5d-e59d-487f-9e87-dbf26a0b8484
    - Search for `toolkit.legacyUserProfileCustomizations.stylesheets` and set it to **`true`**.
    - Search for `svg.context-properties.content.enabled` and set it to **`true`** *(required so Proton icons adapt to your theme colors instead of appearing solid black)*.
 
-2. **Open your Firefox profile folder:**
+2. 2. **Open your Firefox profile folder:**
    - Go to `about:support`.
    - Find the **Profile Folder** row (called **Profile Directory** on Linux) and click **Open Folder** (Windows), **Show in Finder** (macOS), or **Open Directory** (Linux).
+   - **Windows (Microsoft Store / MSIX version):** The **Open Folder** button in `about:support` (and `about:profiles`) often fails due to MSIX container virtualization, and `%APPDATA%\Mozilla\Firefox\Profiles\` may be empty. Instead, press `Win+R`, open `%LOCALAPPDATA%\Packages\`, then navigate to:
+     ```text
+     Mozilla.Firefox_<id>\LocalCache\Roaming\Mozilla\Firefox\Profiles\<your-profile>\
+     ```
+     *(Look for the folder starting with `Mozilla.Firefox_` — or `Mozilla.MozillaFirefox_` for standalone MSIX builds. You can check the exact `<your-profile>` name in `about:support` or `about:profiles`.)*
 
 3. **Install the theme:**
    - Go to the [latest release](https://github.com/JibsouX/firefox-proton-anti-nova-theme/releases), scroll down to **Assets**, and download **`chrome.zip`** (or download the repository ZIP from the green **`<> Code`** button).
