@@ -11,7 +11,8 @@ A faithful CSS theme and icon pack that restores Firefox's classic **Proton** in
 | 3. [What's Covered](#whats-covered) | Full list of restored Proton UI, icons, New Tab, Screenshots & PDF.js features |
 | 4. [**Installation**](#installation) | **Required `about:config` flags** & step-by-step setup |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ [Windows Startup Tip](#optional-windows-only-prevent-the-brief-nova-flash-at-startup) | Disable the brief Nova flash on startup (Skeleton UI) |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ [Advanced (`@import`)](#advanced-using-alongside-existing-custom-css) | Use alongside your own `userChrome.css` / `userContent.css` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ [Advanced (`@import`)](#advanced-using-alongside-existing-custom-css) | Use alongside your own `userChrome.css` / `userContent.css` | 
+| &nbsp;&nbsp;&nbsp;&nbsp;↳[Advanced: Local git copy](#advanced-local-git-copy) | Local copy of this git repository |
 | 5. [**Troubleshooting**](#troubleshooting) | **Fix solid black icons**, startup cache & common setup issues |
 | 6. [Updating & Uninstalling](#updating--uninstalling) | How to update cleanly or revert to default Firefox |
 | 7. [Notes & License](#notes--license) | Known Firefox 162+ limitations, technical notes & MPL-2.0 license |
@@ -152,6 +153,96 @@ All internal `@import` directives (`proton-incontent-colors.css`, `proton-icons.
 > - `@import url("firefox-proton-anti-nova-theme/chrome/userContent.css");`
 
 ---
+
+### Advanced: Local git copy
+
+If you are familiar with `git`, are familiar with CLI, and prefer to have the latest copy of this theme without needing to use the ZIP installation method:
+
+1. Backup your profile. This is to ensure that if something horrible goes wrong, you will always have a way to revert back to your previous profile without huge losses.
+2. In the terminal, navigate to your Firefox profile, [initialize](https://stackoverflow.com/a/18999726) that path as a `git` repository,
+```
+$ git init  
+```
+3. Add this repository as the origin,
+```  
+$ git remote add origin https://github.com/JibsouX/firefox-proton-anti-nova-theme.git
+```
+4. Fetch the latest upstream data,
+```
+$ git fetch origin  
+```
+5. Set the HEAD or the index to a known state,
+```
+$ git reset origin/main  
+```
+6. Set the local branch as main and to track origin,
+```
+$ git checkout --track origin/main
+```
+7. Make sure that `git status` reports about changed files.  From there you will need to edit your `.git/info/exclude` to include something like this to [ensure that your local copy only tracks what is part of this repository, without adding new commits](https://stackoverflow.com/a/1753078),
+```
+lock
+.parentlock
+*.bin
+*.dat
+*.db
+*.db-shm
+*.db-wal
+*.ini
+*.js
+*.json
+*.jsonlz4
+*.json.lz4
+*.json.mozlz4
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.txt
+**/bookmarkbackups/
+**/browser-extension-data/
+**/crashes/
+**/datareporting/
+**/extension-dnr/
+**/extension-store-menus/
+**/extension-store/
+**/extensions/
+**/gmp-gmpopenh264/
+**/gmp-widevinecdm/
+**/minidumps/
+**/security_state/
+**/sessionstore-backups/
+**/sessionstore-logs/
+**/settings/
+**/storage/
+**/weave/
+**/saved-telemetry-pings/
+```
+8. Once done, re-run `git status` again so that the contents of this repository, chiefly files in chrome folder appears. Once so you can do something like this,
+```
+$ while read list ; do git restore "$list" ; done < <(git status | awk '/ed:/ { print $2 }')
+```
+
+Now run `git status` again and it should report that your branch is up to date. Whenever upstream changes, you just need to run the following two commands to update it,
+```
+$ git fetch
+$ git merge origin/main
+```
+
+#### Optional: Change upstream repository to yours, should you wish to add your own additional theme
+
+Any changes you make will only be made locally, these cannot be shared with this repository. However, you can create your own remote repository so that not only will you have push access to that, you will also have a backup.
+
+You will need to replace `<URL>` with the path of your `git` repository,
+
+```
+$ git remote set-url --push origin <URL>  
+```
+
+Should you wish to not have any external remote repositories, and to avoid accidental writes, you can use [this](https://stackoverflow.com/questions/7556155/git-set-up-a-fetch-only-remote#comment69588596_7556269),
+```
+$ git remote set-url --push origin -- --read-only--  
+```
 
 ## Troubleshooting
 
