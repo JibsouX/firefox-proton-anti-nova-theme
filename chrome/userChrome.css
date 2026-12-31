@@ -366,6 +366,71 @@ moz-message-bar {
   }
 }
 
+/* Firefox 164+ only sets --tab-group-background-color on groups, their menu items and
+   their urlbar chips (bug 2094333). Restore the --tab-group-color, -invert and -pale
+   variables used throughout this file from the palette above. Not !important on purpose:
+   Firefox 163 and older set them inline, and those values must keep winning. */
+tab-group,
+.tab-group-icon,
+.tab-group-row,
+.urlbarView-tabGroup,
+.urlbarView-tab-group-container,
+.urlbarView-action-btn {
+  &[style*="var(--tab-group-blue)"] {
+    --tab-group-color: var(--tab-group-blue);
+    --tab-group-color-invert: var(--tab-group-blue-invert);
+    --tab-group-color-pale: var(--tab-group-blue-pale);
+  }
+
+  &[style*="var(--tab-group-purple)"] {
+    --tab-group-color: var(--tab-group-purple);
+    --tab-group-color-invert: var(--tab-group-purple-invert);
+    --tab-group-color-pale: var(--tab-group-purple-pale);
+  }
+
+  &[style*="var(--tab-group-cyan)"] {
+    --tab-group-color: var(--tab-group-cyan);
+    --tab-group-color-invert: var(--tab-group-cyan-invert);
+    --tab-group-color-pale: var(--tab-group-cyan-pale);
+  }
+
+  &[style*="var(--tab-group-orange)"] {
+    --tab-group-color: var(--tab-group-orange);
+    --tab-group-color-invert: var(--tab-group-orange-invert);
+    --tab-group-color-pale: var(--tab-group-orange-pale);
+  }
+
+  &[style*="var(--tab-group-yellow)"] {
+    --tab-group-color: var(--tab-group-yellow);
+    --tab-group-color-invert: var(--tab-group-yellow-invert);
+    --tab-group-color-pale: var(--tab-group-yellow-pale);
+  }
+
+  &[style*="var(--tab-group-pink)"] {
+    --tab-group-color: var(--tab-group-pink);
+    --tab-group-color-invert: var(--tab-group-pink-invert);
+    --tab-group-color-pale: var(--tab-group-pink-pale);
+  }
+
+  &[style*="var(--tab-group-green)"] {
+    --tab-group-color: var(--tab-group-green);
+    --tab-group-color-invert: var(--tab-group-green-invert);
+    --tab-group-color-pale: var(--tab-group-green-pale);
+  }
+
+  &[style*="var(--tab-group-red)"] {
+    --tab-group-color: var(--tab-group-red);
+    --tab-group-color-invert: var(--tab-group-red-invert);
+    --tab-group-color-pale: var(--tab-group-red-pale);
+  }
+
+  &[style*="var(--tab-group-gray)"] {
+    --tab-group-color: var(--tab-group-gray);
+    --tab-group-color-invert: var(--tab-group-gray-invert);
+    --tab-group-color-pale: var(--tab-group-gray-pale);
+  }
+}
+
 /* --------------------------------------------------------------------------
    2b. PROTON PALETTE, SURFACES & IMAGES (Built-in / Default Themes only;
        preserves custom AMO themes and Linux/macOS native system themes)
@@ -3143,10 +3208,11 @@ notification-message.infobar::before {
 
 @media not (forced-colors) {
   #tabbrowser-tabs[movingtab-group] .tab-background[dragover-groupTarget] {
-    background-color: light-dark(var(--dragover-tab-group-color-pale), var(--dragover-tab-group-color)) !important;
-    color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+    /* Firefox 164+ no longer sets -pale here; -invert is the same color in light mode */
+    background-color: light-dark(var(--dragover-tab-group-color-pale, var(--dragover-tab-group-color-invert)), var(--dragover-tab-group-color)) !important;
+    color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale, #ffffff)) !important;
     outline: var(--tab-border) !important;
-    outline-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+    outline-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale, #ffffff)) !important;
   }
 }
 
