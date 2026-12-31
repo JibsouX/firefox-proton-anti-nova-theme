@@ -1310,6 +1310,26 @@ treechildren::-moz-tree-image(title, query, folder) {
   list-style-image: url("icons/subtract-circle-fill.svg") !important;
 }
 
+/* The Proton glyphs paint their circle with context-stroke. Firefox 164+ only exposes fill
+   and draws the circle as a background instead (bug 2102500), leaving it solid black.
+   Restore the Proton stroke colors (panelUI-shared.css). */
+#appMenu-zoomReduce-button2,
+#appMenu-zoomEnlarge-button2 {
+  > .toolbarbutton-icon {
+    -moz-context-properties: fill, stroke !important;
+    stroke: var(--button-background-color) !important;
+    background-color: transparent !important;
+  }
+
+  &:not([disabled]):hover > .toolbarbutton-icon {
+    stroke: var(--button-background-color-hover) !important;
+  }
+
+  &:not([disabled]):active:hover > .toolbarbutton-icon {
+    stroke: var(--button-background-color-active) !important;
+  }
+}
+
 #appMenu-fullscreen-button2[checked] {
   list-style-image: url("icons/fullscreen-exit.svg") !important;
 }
